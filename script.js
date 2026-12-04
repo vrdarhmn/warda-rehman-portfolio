@@ -3,17 +3,14 @@
 ========================================================= */
 
 const projects = {
-
   novadesk: {
-    number: "01",
+    number: "MISSION 01",
     category: "AI / AUTOMATION",
-    eyebrow: "FEATURED PROJECT",
+    eyebrow: "FLAGSHIP MISSION",
     title: "NovaDesk",
     subtitle: "AI-Powered Desktop Assistant",
-
     overview:
       "A desktop assistant designed to automate desktop tasks through natural-language and voice interaction.",
-
     features: [
       "GPT-4 integration for natural-language interaction",
       "Desktop task automation through PyAutoGUI",
@@ -21,27 +18,17 @@ const projects = {
       "Text-to-speech for voice interaction",
       "Natural-language control of desktop applications"
     ],
-
-    stack: [
-      "Python",
-      "GPT-4",
-      "PyAutoGUI",
-      "SpeechRecognition",
-      "TTS"
-    ]
+    stack: ["Python", "GPT-4", "PyAutoGUI", "SpeechRecognition", "TTS"]
   },
 
-
   petsearch: {
-    number: "02",
+    number: "MISSION 02",
     category: "AI / SEMANTIC SEARCH",
     eyebrow: "AI PROJECT",
     title: "PetSearchRAG",
     subtitle: "Semantic Search System",
-
     overview:
       "A retrieval-augmented semantic search system built using LangChain, Gemini embeddings and Pinecone.",
-
     features: [
       "RAG pipeline using LangChain",
       "Gemini embeddings",
@@ -49,26 +36,17 @@ const projects = {
       "Semantic document retrieval",
       "Vector similarity for relevant results"
     ],
-
-    stack: [
-      "LangChain",
-      "Gemini",
-      "Pinecone",
-      "RAG"
-    ]
+    stack: ["LangChain", "Gemini", "Pinecone", "RAG"]
   },
 
-
   vocamate: {
-    number: "03",
+    number: "MISSION 03",
     category: "AI / VOICE",
     eyebrow: "AI PROJECT",
     title: "VocaMate",
     subtitle: "OpenAI-Integrated Personal Assistant",
-
     overview:
       "A voice assistant created with GPT-3.5 and Python for conversational interaction, reminders and real-time updates.",
-
     features: [
       "GPT-3.5 integration",
       "Voice-based interaction",
@@ -77,26 +55,17 @@ const projects = {
       "Reminder handling",
       "Real-time information handling"
     ],
-
-    stack: [
-      "Python",
-      "GPT-3.5",
-      "Speech-to-Text",
-      "TTS"
-    ]
+    stack: ["Python", "GPT-3.5", "Speech-to-Text", "TTS"]
   },
 
-
   vending: {
-    number: "04",
+    number: "MISSION 04",
     category: "DSA / C++",
     eyebrow: "SOFTWARE ENGINEERING",
     title: "Vending Machine",
     subtitle: "DSA Interactive System",
-
     overview:
       "An interactive vending-machine system developed as a DSA project, combining inventory and transaction functionality.",
-
     features: [
       "Array-based data structures",
       "DFS",
@@ -105,27 +74,17 @@ const projects = {
       "Transaction handling",
       "Interactive system design"
     ],
-
-    stack: [
-      "C++",
-      "Arrays",
-      "DFS",
-      "BFS",
-      "DSA"
-    ]
+    stack: ["C++", "Arrays", "DFS", "BFS", "DSA"]
   },
 
-
   bank: {
-    number: "05",
+    number: "MISSION 05",
     category: "OOP / JAVA",
     eyebrow: "SOFTWARE ENGINEERING",
     title: "Bank Management System",
     subtitle: "Object-Oriented Java System",
-
     overview:
       "A modular banking system created to apply fundamental object-oriented programming principles.",
-
     features: [
       "Encapsulation",
       "Inheritance",
@@ -134,950 +93,441 @@ const projects = {
       "Account management",
       "Transaction handling"
     ],
-
-    stack: [
-      "Java",
-      "OOP",
-      "Encapsulation",
-      "Inheritance"
-    ]
+    stack: ["Java", "OOP", "Encapsulation", "Inheritance"]
   }
-
 };
 
+const EMAIL = "s.wardarehman22@gmail.com";
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 /* =========================================================
-   DOM
+   STARFIELD (canvas)
 ========================================================= */
 
-const body = document.body;
+(function starfield() {
+  const canvas = document.getElementById("starfield");
+  const ctx = canvas.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const palette = ["#ffffff", "#cfd8ff", "#b69cff", "#62e6ff", "#ffe6c4"];
+  let w, h, stars = [], shooters = [];
+  let mouseX = 0, mouseY = 0, scrollY = window.scrollY;
 
-const header =
-  document.getElementById("siteHeader");
-
-const scrollProgress =
-  document.getElementById("scrollProgress");
-
-const mobileMenuButton =
-  document.getElementById("mobileMenuButton");
-
-const mobileNav =
-  document.getElementById("mobileNav");
-
-const commandButton =
-  document.getElementById("commandButton");
-
-const commandOverlay =
-  document.getElementById("commandOverlay");
-
-const commandInput =
-  document.getElementById("commandInput");
-
-const projectModal =
-  document.getElementById("projectModal");
-
-const modalClose =
-  document.getElementById("modalClose");
-
-const copyEmail =
-  document.getElementById("copyEmail");
-
-const copyLabel =
-  document.getElementById("copyLabel");
-
-
-/* =========================================================
-   HEADER SCROLL
-========================================================= */
-
-function updateHeader() {
-
-  if (window.scrollY > 30) {
-    header.classList.add("scrolled");
-  } else {
-    header.classList.remove("scrolled");
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(420, Math.floor((w * h) / 4200));
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      z: Math.random() * 0.9 + 0.1,             // depth: 0.1 far → 1 near
+      r: Math.random() * 1.3 + 0.2,
+      c: palette[Math.floor(Math.random() * palette.length)],
+      t: Math.random() * Math.PI * 2,
+      s: Math.random() * 0.02 + 0.005
+    }));
   }
 
-}
+  function spawnShooter() {
+    shooters.push({
+      x: Math.random() * w * 0.8 + w * 0.2,
+      y: Math.random() * h * 0.4,
+      vx: -(Math.random() * 6 + 6),
+      vy: Math.random() * 3 + 2.5,
+      life: 0,
+      max: 60 + Math.random() * 30
+    });
+  }
 
-window.addEventListener(
-  "scroll",
-  updateHeader,
-  { passive: true }
-);
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const px = (mouseX / w - 0.5) * 20;
+    const py = (mouseY / h - 0.5) * 20;
 
-updateHeader();
+    for (const s of stars) {
+      s.t += s.s;
+      const alpha = 0.45 + Math.sin(s.t) * 0.4;
+      let x = s.x - px * s.z;
+      let y = (s.y - scrollY * s.z * 0.15 - py * s.z) % h;
+      if (y < 0) y += h;
+      ctx.globalAlpha = Math.max(0.05, alpha) * (0.4 + s.z * 0.6);
+      ctx.fillStyle = s.c;
+      ctx.beginPath();
+      ctx.arc(x, y, s.r * (0.6 + s.z), 0, Math.PI * 2);
+      ctx.fill();
+      if (s.r > 1.25 && s.z > 0.7) {
+        ctx.globalAlpha *= 0.25;
+        ctx.beginPath();
+        ctx.arc(x, y, s.r * 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
 
+    ctx.globalAlpha = 1;
+    shooters = shooters.filter((m) => m.life < m.max);
+    for (const m of shooters) {
+      m.life++;
+      m.x += m.vx;
+      m.y += m.vy;
+      const fade = 1 - m.life / m.max;
+      const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 12, m.y - m.vy * 12);
+      grad.addColorStop(0, `rgba(255,255,255,${fade})`);
+      grad.addColorStop(1, "rgba(98,230,255,0)");
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(m.x, m.y);
+      ctx.lineTo(m.x - m.vx * 12, m.y - m.vy * 12);
+      ctx.stroke();
+    }
+
+    if (Math.random() < 0.004) spawnShooter();
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+  window.addEventListener("mousemove", (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+  window.addEventListener("scroll", () => { scrollY = window.scrollY; }, { passive: true });
+
+  if (reduceMotion) {
+    // Single static frame
+    const raf = window.requestAnimationFrame;
+    window.requestAnimationFrame = () => 0;
+    draw();
+    window.requestAnimationFrame = raf;
+  } else {
+    draw();
+  }
+})();
 
 /* =========================================================
-   SCROLL PROGRESS
+   HEADER, PROGRESS, ACTIVE NAV
 ========================================================= */
 
-function updateScrollProgress() {
+const header = $("#siteHeader");
+const progress = $("#scrollProgress");
+const navLinks = $$(".desktop-nav a");
+const sections = navLinks.map((a) => $(a.getAttribute("href"))).filter(Boolean);
 
-  const scrollTop =
-    window.scrollY;
+function onScroll() {
+  const y = window.scrollY;
+  header.classList.toggle("scrolled", y > 30);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
 
-  const documentHeight =
-    document.documentElement.scrollHeight -
-    window.innerHeight;
-
-  const progress =
-    documentHeight > 0
-      ? (scrollTop / documentHeight) * 100
-      : 0;
-
-  scrollProgress.style.width =
-    `${progress}%`;
-
+  let current = "";
+  for (const sec of sections) {
+    if (sec.getBoundingClientRect().top < window.innerHeight * 0.4) current = sec.id;
+  }
+  navLinks.forEach((a) => a.classList.toggle("active", a.dataset.nav === current));
 }
-
-window.addEventListener(
-  "scroll",
-  updateScrollProgress,
-  { passive: true }
-);
-
-updateScrollProgress();
-
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 
 /* =========================================================
    MOBILE NAV
 ========================================================= */
 
-function setMobileMenu(open) {
+const mobileBtn = $("#mobileMenuButton");
+const mobileNav = $("#mobileNav");
 
-  mobileNav.classList.toggle(
-    "open",
-    open
-  );
+function setMobileNav(open) {
+  mobileNav.classList.toggle("open", open);
+  mobileBtn.setAttribute("aria-expanded", String(open));
+  document.body.classList.toggle("locked", open);
+}
+mobileBtn.addEventListener("click", () => setMobileNav(!mobileNav.classList.contains("open")));
+$$("a", mobileNav).forEach((a) => a.addEventListener("click", () => setMobileNav(false)));
 
-  mobileMenuButton.setAttribute(
-    "aria-expanded",
-    String(open)
-  );
+/* =========================================================
+   REVEAL ON SCROLL
+========================================================= */
 
-  body.classList.toggle(
-    "command-open",
-    open
-  );
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+);
+$$(".reveal").forEach((el) => revealObserver.observe(el));
 
+/* =========================================================
+   CUSTOM CURSOR + MAGNETIC BUTTONS
+========================================================= */
+
+if (window.matchMedia("(pointer: fine)").matches && !reduceMotion) {
+  const dot = $(".cursor-dot");
+  const ring = $(".cursor-ring");
+  let rx = 0, ry = 0, tx = 0, ty = 0;
+
+  window.addEventListener("mousemove", (e) => {
+    tx = e.clientX;
+    ty = e.clientY;
+    dot.style.transform = `translate(${tx}px, ${ty}px) translate(-50%, -50%)`;
+    document.body.classList.add("has-cursor");
+  });
+  document.addEventListener("mouseleave", () => document.body.classList.remove("has-cursor"));
+
+  (function follow() {
+    rx += (tx - rx) * 0.18;
+    ry += (ty - ry) * 0.18;
+    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+    requestAnimationFrame(follow);
+  })();
+
+  $$("a, button, .project-card").forEach((el) => {
+    el.addEventListener("mouseenter", () => ring.classList.add("hover"));
+    el.addEventListener("mouseleave", () => ring.classList.remove("hover"));
+  });
+
+  $$(".magnetic").forEach((el) => {
+    el.addEventListener("mousemove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2;
+      const y = e.clientY - r.top - r.height / 2;
+      el.style.transform = `translate(${x * 0.2}px, ${y * 0.3}px)`;
+    });
+    el.addEventListener("mouseleave", () => { el.style.transform = ""; });
+  });
+
+  // Spotlight on featured card
+  const featured = $(".featured-project");
+  featured.addEventListener("mousemove", (e) => {
+    const r = featured.getBoundingClientRect();
+    featured.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    featured.style.setProperty("--my", `${e.clientY - r.top}px`);
+  });
+
+  // Subtle 3D tilt on tiles
+  $$(".project-tile").forEach((tile) => {
+    tile.addEventListener("mousemove", (e) => {
+      const r = tile.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      tile.style.transform = `perspective(900px) rotateX(${-y * 5}deg) rotateY(${x * 6}deg) translateY(-4px)`;
+    });
+    tile.addEventListener("mouseleave", () => { tile.style.transform = ""; });
+  });
 }
 
-mobileMenuButton.addEventListener(
-  "click",
-  () => {
-
-    const isOpen =
-      mobileNav.classList.contains("open");
-
-    setMobileMenu(!isOpen);
-
-  }
-);
-
-
-document
-  .querySelectorAll(".mobile-nav a")
-  .forEach(link => {
-
-    link.addEventListener(
-      "click",
-      () => setMobileMenu(false)
-    );
-
-  });
-
-
 /* =========================================================
-   SMOOTH NAVIGATION
+   HERO ORBIT PARALLAX
 ========================================================= */
 
-document
-  .querySelectorAll('a[href^="#"]')
-  .forEach(link => {
-
-    link.addEventListener(
-      "click",
-      event => {
-
-        const target =
-          document.querySelector(
-            link.getAttribute("href")
-          );
-
-        if (!target) return;
-
-        event.preventDefault();
-
-        target.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-
-      }
-    );
-
+const orbit = $(".hero-orbit");
+if (orbit && !reduceMotion) {
+  window.addEventListener("mousemove", (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 18;
+    const y = (e.clientY / window.innerHeight - 0.5) * 18;
+    orbit.style.transform = `translate(${x}px, ${y}px)`;
   });
-
+}
 
 /* =========================================================
-   ACTIVE NAV
+   NOVADESK TYPING DEMO
 ========================================================= */
 
-const sections =
-  document.querySelectorAll(
-    "main section[id]"
-  );
+const typeTarget = $("#typeTarget");
+if (typeTarget && !reduceMotion) {
+  const phrases = ["Open workspace", "Read my reminders", "Launch the browser", "Summarise this document"];
+  let p = 0, i = phrases[0].length, deleting = true;
 
-const navLinks =
-  document.querySelectorAll(
-    "[data-nav]"
-  );
-
-const sectionObserver =
-  new IntersectionObserver(
-    entries => {
-
-      entries.forEach(entry => {
-
-        if (!entry.isIntersecting) {
-          return;
-        }
-
-        navLinks.forEach(link => {
-
-          link.classList.toggle(
-            "active",
-            link.dataset.nav ===
-            entry.target.id
-          );
-
-        });
-
-      });
-
-    },
-    {
-      rootMargin:
-        "-35% 0px -55% 0px"
+  setTimeout(function tick() {
+    const word = phrases[p];
+    typeTarget.textContent = word.slice(0, i);
+    if (deleting) {
+      i--;
+      if (i < 0) { deleting = false; p = (p + 1) % phrases.length; i = 0; }
+      setTimeout(tick, 40);
+    } else {
+      i++;
+      if (i > phrases[p].length) { deleting = true; i = phrases[p].length; setTimeout(tick, 1800); return; }
+      setTimeout(tick, 80);
     }
-  );
+  }, 2200);
+}
 
-sections.forEach(section => {
-  sectionObserver.observe(section);
+/* =========================================================
+   PROJECT FILTERS
+========================================================= */
+
+const filters = $$(".filter");
+const cards = $$(".project-card");
+const emptyState = $("#emptyState");
+
+filters.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filters.forEach((f) => f.classList.toggle("active", f === btn));
+    const key = btn.dataset.filter;
+    let shown = 0;
+    cards.forEach((card) => {
+      const match = key === "all" || card.dataset.category.split(" ").includes(key);
+      card.classList.toggle("hidden", !match);
+      if (match) { shown++; card.classList.add("visible"); }
+    });
+    emptyState.hidden = shown > 0;
+  });
 });
-
-
-/* =========================================================
-   REVEAL
-========================================================= */
-
-const revealObserver =
-  new IntersectionObserver(
-    entries => {
-
-      entries.forEach(entry => {
-
-        if (
-          entry.isIntersecting
-        ) {
-
-          entry.target.classList.add(
-            "visible"
-          );
-
-          revealObserver.unobserve(
-            entry.target
-          );
-
-        }
-
-      });
-
-    },
-    {
-      threshold: 0.12
-    }
-  );
-
-
-document
-  .querySelectorAll(".reveal")
-  .forEach(element => {
-
-    revealObserver.observe(element);
-
-  });
-
-
-/* =========================================================
-   PROJECT FILTER
-========================================================= */
-
-const filterButtons =
-  document.querySelectorAll(
-    ".filter"
-  );
-
-const projectCards =
-  document.querySelectorAll(
-    ".project-card"
-  );
-
-filterButtons.forEach(button => {
-
-  button.addEventListener(
-    "click",
-    () => {
-
-      const filter =
-        button.dataset.filter;
-
-      filterButtons.forEach(item => {
-
-        item.classList.toggle(
-          "active",
-          item === button
-        );
-
-      });
-
-
-      projectCards.forEach(card => {
-
-        const categories =
-          card.dataset.category
-            .split(" ");
-
-        const visible =
-          filter === "all" ||
-          categories.includes(filter);
-
-        card.classList.toggle(
-          "hidden",
-          !visible
-        );
-
-      });
-
-    }
-  );
-
-});
-
 
 /* =========================================================
    PROJECT MODAL
 ========================================================= */
 
-function openProject(projectId) {
+const modal = $("#projectModal");
+let lastFocus = null;
 
-  const project =
-    projects[projectId];
+function openProject(id) {
+  const data = projects[id];
+  if (!data) return;
+  $("#modalNumber").textContent = data.number;
+  $("#modalCategory").textContent = data.category;
+  $("#modalEyebrow").textContent = data.eyebrow;
+  $("#modalTitle").textContent = data.title;
+  $("#modalSubtitle").textContent = data.subtitle;
+  $("#modalOverview").textContent = data.overview;
+  $("#modalFeatures").innerHTML = "";
+  data.features.forEach((f) => {
+    const li = document.createElement("li");
+    li.textContent = f;
+    $("#modalFeatures").appendChild(li);
+  });
+  $("#modalStack").innerHTML = "";
+  data.stack.forEach((s) => {
+    const span = document.createElement("span");
+    span.textContent = s;
+    $("#modalStack").appendChild(span);
+  });
 
-  if (!project) return;
-
-
-  document.getElementById(
-    "modalNumber"
-  ).textContent =
-    project.number;
-
-
-  document.getElementById(
-    "modalCategory"
-  ).textContent =
-    project.category;
-
-
-  document.getElementById(
-    "modalEyebrow"
-  ).textContent =
-    project.eyebrow;
-
-
-  document.getElementById(
-    "modalTitle"
-  ).textContent =
-    project.title;
-
-
-  document.getElementById(
-    "modalSubtitle"
-  ).textContent =
-    project.subtitle;
-
-
-  document.getElementById(
-    "modalOverview"
-  ).textContent =
-    project.overview;
-
-
-  const features =
-    document.getElementById(
-      "modalFeatures"
-    );
-
-  features.innerHTML = "";
-
-  project.features.forEach(
-    feature => {
-
-      const li =
-        document.createElement("li");
-
-      li.textContent =
-        feature;
-
-      features.appendChild(li);
-
-    }
-  );
-
-
-  const stack =
-    document.getElementById(
-      "modalStack"
-    );
-
-  stack.innerHTML = "";
-
-  project.stack.forEach(
-    technology => {
-
-      const tag =
-        document.createElement("span");
-
-      tag.textContent =
-        technology;
-
-      stack.appendChild(tag);
-
-    }
-  );
-
-
-  projectModal.classList.add(
-    "open"
-  );
-
-  projectModal.setAttribute(
-    "aria-hidden",
-    "false"
-  );
-
-  body.classList.add(
-    "modal-open"
-  );
-
-  modalClose.focus();
-
+  lastFocus = document.activeElement;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("locked");
+  $("#modalClose").focus();
 }
-
 
 function closeProject() {
-
-  projectModal.classList.remove(
-    "open"
-  );
-
-  projectModal.setAttribute(
-    "aria-hidden",
-    "true"
-  );
-
-  body.classList.remove(
-    "modal-open"
-  );
-
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("locked");
+  if (lastFocus) lastFocus.focus();
 }
 
-
-document
-  .querySelectorAll(
-    "[data-open-project]"
-  )
-  .forEach(button => {
-
-    button.addEventListener(
-      "click",
-      () => {
-
-        openProject(
-          button.dataset.openProject
-        );
-
-      }
-    );
-
-  });
-
-
-document
-  .querySelectorAll(
-    "[data-close-modal]"
-  )
-  .forEach(element => {
-
-    element.addEventListener(
-      "click",
-      closeProject
-    );
-
-  });
-
-
-modalClose.addEventListener(
-  "click",
-  closeProject
+$$("[data-open-project]").forEach((btn) =>
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openProject(btn.dataset.openProject);
+  })
 );
-
+$$(".project-card").forEach((card) =>
+  card.addEventListener("click", () => openProject(card.dataset.project))
+);
+$("#modalClose").addEventListener("click", closeProject);
+$$("[data-close-modal]").forEach((el) => el.addEventListener("click", closeProject));
 
 /* =========================================================
    COMMAND PALETTE
 ========================================================= */
 
-function openCommandPalette() {
+const overlay = $("#commandOverlay");
+const commandInput = $("#commandInput");
+const commandButtons = $$(".command-options button");
+let selected = 0;
 
-  commandOverlay.classList.add(
-    "open"
-  );
-
-  commandOverlay.setAttribute(
-    "aria-hidden",
-    "false"
-  );
-
-  setTimeout(
-    () => commandInput.focus(),
-    50
-  );
-
+function visibleCommands() {
+  return commandButtons.filter((b) => b.style.display !== "none");
 }
 
+function highlight() {
+  const list = visibleCommands();
+  commandButtons.forEach((b) => b.classList.remove("selected"));
+  if (list[selected]) list[selected].classList.add("selected");
+}
 
-function closeCommandPalette() {
-
-  commandOverlay.classList.remove(
-    "open"
-  );
-
-  commandOverlay.setAttribute(
-    "aria-hidden",
-    "true"
-  );
-
+function openCommand() {
+  overlay.classList.add("open");
+  overlay.setAttribute("aria-hidden", "false");
   commandInput.value = "";
-
+  commandButtons.forEach((b) => (b.style.display = ""));
+  selected = 0;
+  highlight();
+  setTimeout(() => commandInput.focus(), 50);
 }
 
-
-commandButton.addEventListener(
-  "click",
-  openCommandPalette
-);
-
-
-document
-  .querySelectorAll(
-    "[data-close-command]"
-  )
-  .forEach(element => {
-
-    element.addEventListener(
-      "click",
-      closeCommandPalette
-    );
-
-  });
-
-
-document
-  .querySelectorAll(
-    "[data-command]"
-  )
-  .forEach(button => {
-
-    button.addEventListener(
-      "click",
-      () => {
-
-        const command =
-          button.dataset.command;
-
-        closeCommandPalette();
-
-        if (command === "email") {
-
-          window.location.href =
-            "mailto:s.wardarehman22@gmail.com";
-
-          return;
-
-        }
-
-        const target =
-          document.querySelector(command);
-
-        if (target) {
-
-          target.scrollIntoView({
-            behavior: "smooth"
-          });
-
-        }
-
-      }
-    );
-
-  });
-
-
-/* =========================================================
-   COMMAND SEARCH
-========================================================= */
-
-commandInput.addEventListener(
-  "input",
-  () => {
-
-    const query =
-      commandInput.value
-        .trim()
-        .toLowerCase();
-
-    document
-      .querySelectorAll(
-        ".command-options button"
-      )
-      .forEach(button => {
-
-        const text =
-          button.textContent
-            .toLowerCase();
-
-        button.style.display =
-          !query ||
-          text.includes(query)
-            ? "grid"
-            : "none";
-
-      });
-
-  }
-);
-
-
-/* =========================================================
-   KEYBOARD CONTROLS
-========================================================= */
-
-document.addEventListener(
-  "keydown",
-  event => {
-
-    if (
-      (event.ctrlKey ||
-       event.metaKey) &&
-      event.key.toLowerCase() === "k"
-    ) {
-
-      event.preventDefault();
-
-      openCommandPalette();
-
-    }
-
-
-    if (event.key === "Escape") {
-
-      closeProject();
-
-      closeCommandPalette();
-
-      setMobileMenu(false);
-
-    }
-
-  }
-);
-
-
-/* =========================================================
-   COPY EMAIL
-========================================================= */
-
-copyEmail.addEventListener(
-  "click",
-  async () => {
-
-    const email =
-      "s.wardarehman22@gmail.com";
-
-    try {
-
-      await navigator.clipboard.writeText(
-        email
-      );
-
-      copyLabel.textContent =
-        "Copied";
-
-      copyLabel.style.color =
-        "var(--white)";
-
-      setTimeout(
-        () => {
-
-          copyLabel.textContent =
-            "Copy";
-
-          copyLabel.style.color =
-            "";
-
-        },
-        1800
-      );
-
-    } catch {
-
-      window.location.href =
-        `mailto:${email}`;
-
-    }
-
-  }
-);
-
-
-/* =========================================================
-   CURRENT YEAR
-========================================================= */
-
-document.getElementById(
-  "currentYear"
-).textContent =
-  new Date().getFullYear();
-
-
-/* =========================================================
-   POINTER SYSTEM
-========================================================= */
-
-const cursorDot =
-  document.querySelector(
-    ".cursor-dot"
-  );
-
-const cursorRing =
-  document.querySelector(
-    ".cursor-ring"
-  );
-
-
-if (
-  window.matchMedia(
-    "(pointer: fine)"
-  ).matches
-) {
-
-  let mouseX = 0;
-  let mouseY = 0;
-
-  let ringX = 0;
-  let ringY = 0;
-
-
-  window.addEventListener(
-    "mousemove",
-    event => {
-
-      mouseX =
-        event.clientX;
-
-      mouseY =
-        event.clientY;
-
-      cursorDot.style.left =
-        `${mouseX}px`;
-
-      cursorDot.style.top =
-        `${mouseY}px`;
-
-    }
-  );
-
-
-  function animateCursor() {
-
-    ringX +=
-      (mouseX - ringX) * .14;
-
-    ringY +=
-      (mouseY - ringY) * .14;
-
-    cursorRing.style.left =
-      `${ringX}px`;
-
-    cursorRing.style.top =
-      `${ringY}px`;
-
-    requestAnimationFrame(
-      animateCursor
-    );
-
-  }
-
-  animateCursor();
-
-
-  document
-    .querySelectorAll(
-      "a, button, .project-card"
-    )
-    .forEach(element => {
-
-      element.addEventListener(
-        "mouseenter",
-        () => {
-
-          cursorRing.classList.add(
-            "active"
-          );
-
-        }
-      );
-
-      element.addEventListener(
-        "mouseleave",
-        () => {
-
-          cursorRing.classList.remove(
-            "active"
-          );
-
-        }
-      );
-
-    });
-
+function closeCommand() {
+  overlay.classList.remove("open");
+  overlay.setAttribute("aria-hidden", "true");
 }
 
+function runCommand(btn) {
+  const cmd = btn.dataset.command;
+  closeCommand();
+  if (cmd === "email") window.location.href = `mailto:${EMAIL}`;
+  else if (cmd === "github") window.open("https://github.com/vrdarhmn", "_blank", "noopener");
+  else $(cmd)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+}
 
-/* =========================================================
-   MAGNETIC BUTTONS
-========================================================= */
+$("#commandButton").addEventListener("click", openCommand);
+$$("[data-close-command]").forEach((el) => el.addEventListener("click", closeCommand));
+commandButtons.forEach((btn) => btn.addEventListener("click", () => runCommand(btn)));
 
-document
-  .querySelectorAll(".magnetic")
-  .forEach(button => {
-
-    button.addEventListener(
-      "mousemove",
-      event => {
-
-        const rect =
-          button.getBoundingClientRect();
-
-        const x =
-          event.clientX -
-          rect.left -
-          rect.width / 2;
-
-        const y =
-          event.clientY -
-          rect.top -
-          rect.height / 2;
-
-        button.style.transform =
-          `translate(${x * .08}px, ${y * .08}px)`;
-
-      }
-    );
-
-
-    button.addEventListener(
-      "mouseleave",
-      () => {
-
-        button.style.transform =
-          "";
-
-      }
-    );
-
+commandInput.addEventListener("input", () => {
+  const q = commandInput.value.trim().toLowerCase();
+  commandButtons.forEach((b) => {
+    b.style.display = b.textContent.toLowerCase().includes(q) ? "" : "none";
   });
+  selected = 0;
+  highlight();
+});
 
+commandInput.addEventListener("keydown", (e) => {
+  const list = visibleCommands();
+  if (e.key === "ArrowDown") { e.preventDefault(); selected = (selected + 1) % Math.max(list.length, 1); highlight(); }
+  if (e.key === "ArrowUp") { e.preventDefault(); selected = (selected - 1 + list.length) % Math.max(list.length, 1); highlight(); }
+  if (e.key === "Enter" && list[selected]) runCommand(list[selected]);
+});
 
-/* =========================================================
-   PROJECT CARD POINTER RESPONSE
-========================================================= */
-
-document
-  .querySelectorAll(
-    ".featured-project"
-  )
-  .forEach(card => {
-
-    card.addEventListener(
-      "mousemove",
-      event => {
-
-        if (
-          window.innerWidth < 900
-        ) return;
-
-        const rect =
-          card.getBoundingClientRect();
-
-        const x =
-          event.clientX -
-          rect.left;
-
-        const y =
-          event.clientY -
-          rect.top;
-
-        const rotateY =
-          ((x / rect.width) - .5) * 2;
-
-        const rotateX =
-          ((y / rect.height) - .5) * -2;
-
-        card.style.transform =
-          `perspective(1200px)
-           rotateX(${rotateX}deg)
-           rotateY(${rotateY}deg)`;
-
-      }
-    );
-
-
-    card.addEventListener(
-      "mouseleave",
-      () => {
-
-        card.style.transform =
-          "";
-
-      }
-    );
-
-  });
-
-
-/* =========================================================
-   IMAGE / CONTENT SAFETY
-========================================================= */
-
-window.addEventListener(
-  "load",
-  () => {
-
-    document.documentElement
-      .classList.add("loaded");
-
+document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    overlay.classList.contains("open") ? closeCommand() : openCommand();
   }
-);
+  if (e.key === "Escape") {
+    closeCommand();
+    if (modal.classList.contains("open")) closeProject();
+    if (mobileNav.classList.contains("open")) setMobileNav(false);
+  }
+});
+
+/* =========================================================
+   COPY EMAIL + YEAR
+========================================================= */
+
+const copyBtn = $("#copyEmail");
+const copyLabel = $("#copyLabel");
+
+copyBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(EMAIL);
+    copyLabel.textContent = "Copied ✓";
+  } catch {
+    copyLabel.textContent = "Press Ctrl+C";
+  }
+  copyBtn.classList.add("copied");
+  setTimeout(() => {
+    copyLabel.textContent = "Copy";
+    copyBtn.classList.remove("copied");
+  }, 2000);
+});
+
+$("#currentYear").textContent = new Date().getFullYear();

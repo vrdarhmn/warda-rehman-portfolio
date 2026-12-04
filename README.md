@@ -1,5 +1,15 @@
-# Warda Rehman — Project Universe
+# Syeda Warda Rehman — Portfolio
 
-Project section prototype grounded in the uploaded resume. It contains five resume-listed projects and no fabricated metrics or screenshots.
+A space-themed personal portfolio: animated starfield with parallax and shooting stars, an orbiting "planet" hero, projects presented as missions, skills as constellations and a flight-path timeline.
 
-Open `index.html` locally. No build step is required.
+## Features
+- Canvas starfield (depth parallax on scroll and mouse) and drifting nebulae
+- Filterable project "mission log" with detail modal
+- Command palette (`Ctrl/⌘ + K`), custom cursor, magnetic buttons, card tilt
+- Fully responsive, keyboard accessible, respects `prefers-reduced-motion`
+
+## Run
+Open `index.html` in a browser. No build step required — plain HTML, CSS and JavaScript.
+
+## Deploy
+Works as-is on GitHub Pages: Settings → Pages → Deploy from branch → `main` / root.
