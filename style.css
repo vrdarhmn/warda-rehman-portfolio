@@ -1057,22 +1057,11 @@ kbd { font-family: var(--font-mono); font-size: 11px; padding: 3px 7px; border-r
 .live-pill { display: flex; align-items: center; gap: 6px; font: 500 10px var(--font-mono); letter-spacing: 0.14em; color: var(--green); }
 .live-pill .status-dot { width: 6px; height: 6px; }
 
-/* Whole screenshot always visible: contained image over a blurred copy */
-.browser-view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #090b1d; }
-.shot { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 0.8s var(--ease); }
+/* Frame matches the screenshots' own aspect ratio, so images fill it exactly: complete and sharp */
+.browser-view { position: relative; overflow: hidden; background: #090b1d; }
+.shot { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 0.7s var(--ease); }
 .shot.active { opacity: 1; }
-.shot-bg {
-  position: absolute; inset: -10%;
-  width: 120%; height: 120%;
-  object-fit: cover;
-  filter: blur(22px) brightness(0.45) saturate(1.2);
-}
-.shot-img {
-  position: relative;
-  width: 100%; height: 100%;
-  object-fit: contain;
-  display: block;
-}
+.shot-img { width: 100%; height: 100%; display: block; object-fit: fill; }
 
 .shot-dots { display: flex; align-items: center; gap: 5px; }
 .thumb { width: 6px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.3); transition: width 0.35s var(--ease), background 0.3s; }
@@ -1101,18 +1090,18 @@ kbd { font-family: var(--font-mono); font-size: 11px; padding: 3px 7px; border-r
 .showcase-actions .project-open { font-size: 14px; }
 
 /* Modal gallery */
-.modal-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 30px; }
-.modal-gallery a { display: block; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); transition: border-color 0.3s, transform 0.3s var(--ease); }
+.modal-gallery { columns: 2; column-gap: 12px; margin-bottom: 30px; }
+.modal-gallery a { display: block; break-inside: avoid; margin-bottom: 12px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); transition: border-color 0.3s, transform 0.3s var(--ease); }
 .modal-gallery a:hover { border-color: var(--cyan); transform: translateY(-2px); }
 .modal-gallery a { background: #090b1d; }
-.modal-gallery img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.modal-gallery img { width: 100%; height: auto; display: block; }
 .modal-gallery[hidden] { display: none; }
 
 @media (max-width: 900px) {
   .showcase-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 680px) {
-  .modal-gallery { grid-template-columns: repeat(2, 1fr); }
+  .modal-gallery { columns: 1; }
   .live-pill { display: none; }
 }
 
