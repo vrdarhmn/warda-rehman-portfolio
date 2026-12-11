@@ -138,12 +138,96 @@
           <button class="filter" data-filter="java">Java</button>
         </div>
 
+        <!-- Showcase: deployed projects -->
+        <article class="showcase project-card glow-card reveal" data-category="ai python backend" data-project="pearlsaqi" style="--accent: #3ee6a8">
+          <div class="showcase-media">
+            <div class="browser">
+              <div class="browser-bar">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url"><b>🔒</b>pearlsaqi.vercel.app</span>
+                <span class="live-pill"><span class="status-dot"></span>LIVE</span>
+              </div>
+              <div class="browser-view">
+                <img class="shot active" src="assets/projects/aqi-dashboard.webp" alt="Live AQI dashboard for Lahore" loading="lazy" decoding="async" />
+                <img class="shot" src="assets/projects/aqi-cities.webp" alt="City cards for 12 Pakistani cities" loading="lazy" decoding="async" />
+                <img class="shot" src="assets/projects/aqi-forecast.webp" alt="3-day forecast and hourly outlook" loading="lazy" decoding="async" />
+                <img class="shot" src="assets/projects/aqi-explainability.webp" alt="SHAP feature contributions" loading="lazy" decoding="async" />
+                <div class="shot-progress"><span></span></div>
+              </div>
+            </div>
+            <div class="shot-thumbs" role="group" aria-label="PEARLSAQI screenshots">
+              <button class="thumb active" data-shot="0" aria-label="Show screenshot: Live AQI dashboard for Lahore"><img src="assets/projects/aqi-dashboard.webp" alt="" loading="lazy" /></button>
+              <button class="thumb" data-shot="1" aria-label="Show screenshot: City cards for 12 Pakistani cities"><img src="assets/projects/aqi-cities.webp" alt="" loading="lazy" /></button>
+              <button class="thumb" data-shot="2" aria-label="Show screenshot: 3-day forecast and hourly outlook"><img src="assets/projects/aqi-forecast.webp" alt="" loading="lazy" /></button>
+              <button class="thumb" data-shot="3" aria-label="Show screenshot: SHAP feature contributions"><img src="assets/projects/aqi-explainability.webp" alt="" loading="lazy" /></button>
+            </div>
+          </div>
+          <div class="showcase-body">
+            <p class="project-type">MISSION 01 · AI / FORECASTING</p>
+            <h3>PEARLSAQI</h3>
+            <p class="project-subtitle">Pakistan AQI Prediction &amp; Forecasting Platform</p>
+            <p class="project-description">An end-to-end air-quality platform that collects hourly air and weather data, forecasts the next three days of AQI for 12 Pakistani cities, and explains every prediction.</p>
+            <ul class="showcase-points">
+              <li>XGBoost model on 108 engineered features with a 3-day recursive forecast</li>
+              <li>SHAP explainability and a what-if scenario simulator</li>
+              <li>GitHub Actions refresh the data every hour; full pipeline runs daily</li>
+            </ul>
+            <div class="tech-list small"><span>Python</span><span>XGBoost</span><span>SHAP</span><span>DuckDB</span><span>Flask</span><span>React</span><span>GitHub Actions</span></div>
+            <div class="showcase-actions">
+              <a class="button button-primary" href="https://pearlsaqi.vercel.app" target="_blank" rel="noopener noreferrer">Live demo <span>↗</span></a>
+              <a class="button button-secondary" href="https://github.com/vrdarhmn/PEARLSAQI" target="_blank" rel="noopener noreferrer">Source code</a>
+              <button class="project-open" data-open-project="pearlsaqi">Mission file <span>↗</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="showcase project-card glow-card reveal flip" data-category="ai python backend" data-project="flycompare" style="--accent: #4f8dff">
+          <div class="showcase-media">
+            <div class="browser">
+              <div class="browser-bar">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url"><b>🔒</b>flycompare-ai.vercel.app</span>
+                <span class="live-pill"><span class="status-dot"></span>LIVE</span>
+              </div>
+              <div class="browser-view">
+                <img class="shot active" src="assets/projects/fly-home.webp" alt="FlyCompare home and flight search" loading="lazy" decoding="async" />
+                <img class="shot" src="assets/projects/fly-trip-planner.webp" alt="Day-by-day trip planner" loading="lazy" decoding="async" />
+                <img class="shot" src="assets/projects/fly-travel-guide.webp" alt="Travel guide with best months to visit" loading="lazy" decoding="async" />
+                <img class="shot" src="assets/projects/fly-insights.webp" alt="Insights from real searches" loading="lazy" decoding="async" />
+                <div class="shot-progress"><span></span></div>
+              </div>
+            </div>
+            <div class="shot-thumbs" role="group" aria-label="FlyCompare AI screenshots">
+              <button class="thumb active" data-shot="0" aria-label="Show screenshot: FlyCompare home and flight search"><img src="assets/projects/fly-home.webp" alt="" loading="lazy" /></button>
+              <button class="thumb" data-shot="1" aria-label="Show screenshot: Day-by-day trip planner"><img src="assets/projects/fly-trip-planner.webp" alt="" loading="lazy" /></button>
+              <button class="thumb" data-shot="2" aria-label="Show screenshot: Travel guide with best months to visit"><img src="assets/projects/fly-travel-guide.webp" alt="" loading="lazy" /></button>
+              <button class="thumb" data-shot="3" aria-label="Show screenshot: Insights from real searches"><img src="assets/projects/fly-insights.webp" alt="" loading="lazy" /></button>
+            </div>
+          </div>
+          <div class="showcase-body">
+            <p class="project-type">MISSION 02 · FULL-STACK / ML</p>
+            <h3>FlyCompare AI</h3>
+            <p class="project-subtitle">Flight Fare Comparison &amp; Price Alerts</p>
+            <p class="project-description">A full-stack platform to compare real flight fares, see how they change, and get emailed when a trip gets cheaper, with a strict rule that nothing on screen is invented.</p>
+            <ul class="showcase-points">
+              <li>Real fares from the Aviasales Data API, every price clearly labelled</li>
+              <li>Price alerts, emailed sign-in codes, trip planner and travel guides</li>
+              <li>Fare model: log-ridge regression trained on 3.3M fare observations</li>
+            </ul>
+            <div class="tech-list small"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>PostgreSQL</span><span>Python</span><span>Vercel</span></div>
+            <div class="showcase-actions">
+              <a class="button button-primary" href="https://flycompare-ai.vercel.app" target="_blank" rel="noopener noreferrer">Live demo <span>↗</span></a>
+              <a class="button button-secondary" href="https://github.com/vrdarhmn/flycompare-ai" target="_blank" rel="noopener noreferrer">Source code</a>
+              <button class="project-open" data-open-project="flycompare">Mission file <span>↗</span></button>
+            </div>
+          </div>
+        </article>
+
         <!-- Featured -->
         <article class="glow-card featured-project project-card reveal" data-category="ai python backend" data-project="novadesk">
-          <div class="project-meta"><span>MISSION 01</span><span>AI / AUTOMATION</span></div>
+          <div class="project-meta"><span>MISSION 03</span><span>AI / AUTOMATION</span></div>
           <div class="featured-project-content">
             <div>
-              <p class="project-label">✦ FLAGSHIP MISSION</p>
+              <p class="project-label">✦ AI ASSISTANT</p>
               <h3>NovaDesk</h3>
               <p class="project-subtitle">AI-Powered Desktop Assistant</p>
               <p class="project-description">A desktop assistant designed to automate tasks through natural-language and voice interaction.</p>
@@ -174,7 +258,7 @@
         <div class="project-grid">
           <article class="glow-card project-tile project-card reveal" data-category="ai python backend" data-project="petsearch" style="--planet: #62e6ff; --planet-2: #2a5bd7">
             <div class="tile-planet"><span></span></div>
-            <p class="project-type">MISSION 02 · AI / SEMANTIC SEARCH</p>
+            <p class="project-type">MISSION 04 · AI / SEMANTIC SEARCH</p>
             <h3>PetSearchRAG</h3>
             <p>Semantic search system using LangChain, Gemini embeddings and Pinecone.</p>
             <div class="tile-foot">
@@ -185,7 +269,7 @@
 
           <article class="glow-card project-tile project-card reveal" data-category="ai python" data-project="vocamate" style="--planet: #ff8fd8; --planet-2: #7a3bd1">
             <div class="tile-planet ringed"><span></span></div>
-            <p class="project-type">MISSION 03 · AI / VOICE</p>
+            <p class="project-type">MISSION 05 · AI / VOICE</p>
             <h3>VocaMate</h3>
             <p>Voice assistant built around GPT-3.5, speech-to-text and text-to-speech.</p>
             <div class="tile-foot">
@@ -196,7 +280,7 @@
 
           <article class="glow-card project-tile project-card reveal" data-category="cpp" data-project="vending" style="--planet: #ffc46b; --planet-2: #c24a2b">
             <div class="tile-planet"><span></span></div>
-            <p class="project-type">MISSION 04 · DSA / C++</p>
+            <p class="project-type">MISSION 06 · DSA / C++</p>
             <h3>Vending Machine</h3>
             <p>Interactive DSA system covering inventory and transaction functionality.</p>
             <div class="tile-foot">
@@ -207,7 +291,7 @@
 
           <article class="glow-card project-tile project-card reveal" data-category="java" data-project="bank" style="--planet: #8dffc1; --planet-2: #1b7a6a">
             <div class="tile-planet ringed"><span></span></div>
-            <p class="project-type">MISSION 05 · OOP / JAVA</p>
+            <p class="project-type">MISSION 07 · OOP / JAVA</p>
             <h3>Bank Management System</h3>
             <p>Modular account-management system applying core object-oriented programming principles.</p>
             <div class="tile-foot">
@@ -430,9 +514,11 @@
           <div><h4>OVERVIEW</h4><p id="modalOverview"></p></div>
           <div><h4>WHAT I BUILT</h4><ul id="modalFeatures"></ul></div>
         </div>
+        <div class="modal-gallery" id="modalGallery" hidden></div>
         <div class="modal-stack-section"><h4>TECHNOLOGIES</h4><div class="skill-tags" id="modalStack"></div></div>
         <div class="modal-actions">
-          <a href="https://github.com/vrdarhmn" target="_blank" rel="noopener noreferrer" class="button button-primary">GitHub profile ↗</a>
+          <a href="#" id="modalLive" target="_blank" rel="noopener noreferrer" class="button button-primary" hidden>Live demo ↗</a>
+          <a href="https://github.com/vrdarhmn" id="modalRepo" target="_blank" rel="noopener noreferrer" class="button button-secondary">GitHub profile ↗</a>
           <button class="button button-secondary" data-close-modal>Close</button>
         </div>
       </div>

@@ -3,10 +3,67 @@
 ========================================================= */
 
 const projects = {
-  novadesk: {
+  pearlsaqi: {
     number: "MISSION 01",
+    category: "AI / FORECASTING",
+    eyebrow: "DEPLOYED PROJECT",
+    title: "PEARLSAQI",
+    subtitle: "Pakistan AQI Prediction & Forecasting Platform",
+    overview:
+      "An end-to-end air-quality platform for Pakistan. It collects hourly air-quality and weather data, stores it in DuckDB, engineers 108 features and uses an XGBoost model to forecast the next three days of AQI for 12 cities. A Flask API serves a React dashboard that explains every prediction with SHAP.",
+    features: [
+      "Live current-hour AQI, six pollutants and weather per city",
+      "3-day recursive forecast and 36-hour hourly outlook",
+      "What-if scenario simulator with presets like Heavy Smog",
+      "SHAP explainability for all 108 features",
+      "WHO-guideline health guidance",
+      "Hourly ingestion and daily pipeline on GitHub Actions"
+    ],
+    stack: ["Python", "XGBoost", "SHAP", "DuckDB", "Flask", "React", "Vite", "GitHub Actions"],
+    live: "https://pearlsaqi.vercel.app",
+    repo: "https://github.com/vrdarhmn/PEARLSAQI",
+    images: [
+      ["aqi-dashboard.webp", "Live AQI dashboard"],
+      ["aqi-cities.webp", "City cards"],
+      ["aqi-map.webp", "Pakistan AQI map"],
+      ["aqi-forecast.webp", "Forecast and hourly outlook"],
+      ["aqi-insights.webp", "Air quality insights"],
+      ["aqi-explainability.webp", "Model explainability"]
+    ]
+  },
+
+  flycompare: {
+    number: "MISSION 02",
+    category: "FULL-STACK / ML",
+    eyebrow: "DEPLOYED PROJECT",
+    title: "FlyCompare AI",
+    subtitle: "Flight Fare Comparison & Price Alerts",
+    overview:
+      "A full-stack platform to compare real flight fares, see how they change and get emailed when a trip gets cheaper. React + TypeScript frontend, FastAPI backend and PostgreSQL, with a strict rule that nothing on screen is invented: every price is labelled by its source.",
+    features: [
+      "Real fares from the Aviasales Data API (optionally Duffel)",
+      "Sign-in with emailed one-time codes or a password",
+      "Price alerts checked every few hours, emailed on each new low",
+      "Insights, travel guides and a day-by-day trip planner",
+      "Log-ridge fare model trained on 3.3M fare observations",
+      "~200 backend tests run by GitHub Actions on every push"
+    ],
+    stack: ["React", "TypeScript", "Vite", "FastAPI", "PostgreSQL", "SQLAlchemy", "Recharts", "MapLibre"],
+    live: "https://flycompare-ai.vercel.app",
+    repo: "https://github.com/vrdarhmn/flycompare-ai",
+    images: [
+      ["fly-home.webp", "Home and flight search"],
+      ["fly-trip-planner.webp", "Trip planner"],
+      ["fly-travel-guide.webp", "Travel guide"],
+      ["fly-insights.webp", "Insights"],
+      ["fly-how-its-built.webp", "How it's built"]
+    ]
+  },
+
+  novadesk: {
+    number: "MISSION 03",
     category: "AI / AUTOMATION",
-    eyebrow: "FLAGSHIP MISSION",
+    eyebrow: "AI ASSISTANT",
     title: "NovaDesk",
     subtitle: "AI-Powered Desktop Assistant",
     overview:
@@ -22,7 +79,7 @@ const projects = {
   },
 
   petsearch: {
-    number: "MISSION 02",
+    number: "MISSION 04",
     category: "AI / SEMANTIC SEARCH",
     eyebrow: "AI PROJECT",
     title: "PetSearchRAG",
@@ -40,7 +97,7 @@ const projects = {
   },
 
   vocamate: {
-    number: "MISSION 03",
+    number: "MISSION 05",
     category: "AI / VOICE",
     eyebrow: "AI PROJECT",
     title: "VocaMate",
@@ -59,7 +116,7 @@ const projects = {
   },
 
   vending: {
-    number: "MISSION 04",
+    number: "MISSION 06",
     category: "DSA / C++",
     eyebrow: "SOFTWARE ENGINEERING",
     title: "Vending Machine",
@@ -78,7 +135,7 @@ const projects = {
   },
 
   bank: {
-    number: "MISSION 05",
+    number: "MISSION 07",
     category: "OOP / JAVA",
     eyebrow: "SOFTWARE ENGINEERING",
     title: "Bank Management System",
@@ -438,6 +495,28 @@ function openProject(id) {
     $("#modalStack").appendChild(span);
   });
 
+  const gallery = $("#modalGallery");
+  gallery.innerHTML = "";
+  gallery.hidden = !data.images;
+  (data.images || []).forEach(([file, alt]) => {
+    const a = document.createElement("a");
+    a.href = `assets/projects/${file}`;
+    a.target = "_blank";
+    a.rel = "noopener";
+    const img = document.createElement("img");
+    img.src = `assets/projects/${file}`;
+    img.alt = alt;
+    img.loading = "lazy";
+    a.appendChild(img);
+    gallery.appendChild(a);
+  });
+  const live = $("#modalLive");
+  live.hidden = !data.live;
+  if (data.live) live.href = data.live;
+  const repo = $("#modalRepo");
+  repo.href = data.repo || "https://github.com/vrdarhmn";
+  repo.textContent = data.repo ? "Source code ↗" : "GitHub profile ↗";
+
   lastFocus = document.activeElement;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
@@ -459,7 +538,10 @@ $$("[data-open-project]").forEach((btn) =>
   })
 );
 $$(".project-card").forEach((card) =>
-  card.addEventListener("click", () => openProject(card.dataset.project))
+  card.addEventListener("click", (e) => {
+    if (e.target.closest("a, button")) return;
+    openProject(card.dataset.project);
+  })
 );
 $("#modalClose").addEventListener("click", closeProject);
 $$("[data-close-modal]").forEach((el) => el.addEventListener("click", closeProject));
@@ -619,3 +701,43 @@ if (idCard && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
     idCard.style.setProperty("--holo", "100%");
   });
 }
+
+
+/* =========================================================
+   SHOWCASE SCREENSHOT CAROUSELS
+========================================================= */
+
+$$(".showcase").forEach((card) => {
+  const shots = $$(".shot", card);
+  const thumbs = $$(".thumb", card);
+  const bar = $(".shot-progress span", card);
+  const DURATION = 4200;
+  let index = 0, timer = null, inView = false, hovering = false;
+
+  function show(i) {
+    index = (i + shots.length) % shots.length;
+    shots.forEach((s, n) => s.classList.toggle("active", n === index));
+    thumbs.forEach((t, n) => t.classList.toggle("active", n === index));
+    if (bar) {
+      bar.style.transition = "none";
+      bar.style.width = "0%";
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (!timer) return;
+        bar.style.transition = `width ${DURATION}ms linear`;
+        bar.style.width = "100%";
+      }));
+    }
+  }
+  function stop() { clearInterval(timer); timer = null; if (bar) { bar.style.transition = "none"; bar.style.width = "0%"; } }
+  function start() {
+    stop();
+    if (reduceMotion || !inView || hovering) return;
+    timer = setInterval(() => show(index + 1), DURATION);
+    show(index);
+  }
+
+  thumbs.forEach((t, n) => t.addEventListener("click", () => { show(n); start(); }));
+  card.addEventListener("mouseenter", () => { hovering = true; stop(); });
+  card.addEventListener("mouseleave", () => { hovering = false; start(); });
+  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; start(); }, { threshold: 0.35 }).observe(card);
+});
