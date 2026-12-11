@@ -14,6 +14,11 @@
 </head>
 
 <body>
+  <div class="launch" id="launch" aria-hidden="true">
+    <div class="launch-planet"><i></i></div>
+    <p class="launch-text">INITIALIZING SYSTEMS</p>
+    <div class="launch-bar"><span></span></div>
+  </div>
   <!-- Deep space background -->
   <canvas id="starfield" aria-hidden="true"></canvas>
   <div class="nebula nebula-a" aria-hidden="true"></div>
@@ -119,7 +124,7 @@
         <div class="section-heading reveal">
           <div>
             <p class="eyebrow">01 / MISSION LOG</p>
-            <h2>Projects launched<br />with purpose.</h2>
+            <h2>Projects launched<br /><span class="gradient-text">with purpose.</span></h2>
           </div>
           <p class="section-intro">A selection of AI, software engineering and systems projects developed across my studies and technical work.</p>
         </div>
@@ -134,7 +139,7 @@
         </div>
 
         <!-- Featured -->
-        <article class="featured-project project-card reveal" data-category="ai python backend" data-project="novadesk">
+        <article class="glow-card featured-project project-card reveal" data-category="ai python backend" data-project="novadesk">
           <div class="project-meta"><span>MISSION 01</span><span>AI / AUTOMATION</span></div>
           <div class="featured-project-content">
             <div>
@@ -167,7 +172,7 @@
 
         <!-- Secondary -->
         <div class="project-grid">
-          <article class="project-tile project-card reveal" data-category="ai python backend" data-project="petsearch" style="--planet: #62e6ff; --planet-2: #2a5bd7">
+          <article class="glow-card project-tile project-card reveal" data-category="ai python backend" data-project="petsearch" style="--planet: #62e6ff; --planet-2: #2a5bd7">
             <div class="tile-planet"><span></span></div>
             <p class="project-type">MISSION 02 · AI / SEMANTIC SEARCH</p>
             <h3>PetSearchRAG</h3>
@@ -178,7 +183,7 @@
             </div>
           </article>
 
-          <article class="project-tile project-card reveal" data-category="ai python" data-project="vocamate" style="--planet: #ff8fd8; --planet-2: #7a3bd1">
+          <article class="glow-card project-tile project-card reveal" data-category="ai python" data-project="vocamate" style="--planet: #ff8fd8; --planet-2: #7a3bd1">
             <div class="tile-planet ringed"><span></span></div>
             <p class="project-type">MISSION 03 · AI / VOICE</p>
             <h3>VocaMate</h3>
@@ -189,7 +194,7 @@
             </div>
           </article>
 
-          <article class="project-tile project-card reveal" data-category="cpp" data-project="vending" style="--planet: #ffc46b; --planet-2: #c24a2b">
+          <article class="glow-card project-tile project-card reveal" data-category="cpp" data-project="vending" style="--planet: #ffc46b; --planet-2: #c24a2b">
             <div class="tile-planet"><span></span></div>
             <p class="project-type">MISSION 04 · DSA / C++</p>
             <h3>Vending Machine</h3>
@@ -200,7 +205,7 @@
             </div>
           </article>
 
-          <article class="project-tile project-card reveal" data-category="java" data-project="bank" style="--planet: #8dffc1; --planet-2: #1b7a6a">
+          <article class="glow-card project-tile project-card reveal" data-category="java" data-project="bank" style="--planet: #8dffc1; --planet-2: #1b7a6a">
             <div class="tile-planet ringed"><span></span></div>
             <p class="project-type">MISSION 05 · OOP / JAVA</p>
             <h3>Bank Management System</h3>
@@ -221,17 +226,17 @@
         <div class="engineering-grid">
           <div class="reveal">
             <p class="eyebrow">ENGINEERING MINDSET</p>
-            <h2>From idea<br />to launch.</h2>
+            <h2>From idea<br /><span class="gradient-text">to launch.</span></h2>
             <p class="large-copy">I approach software as a connected system — understanding the problem first, then designing the logic, interface and implementation around it.</p>
           </div>
           <div class="trajectory reveal delay-1">
             <svg class="trajectory-path" viewBox="0 0 400 420" preserveAspectRatio="none" aria-hidden="true">
               <path d="M30 400 C 60 260, 340 300, 300 190 S 120 80, 370 20" />
             </svg>
-            <div class="stage"><span>T-03</span><strong>UNDERSTAND</strong><small>Problem / Requirements</small></div>
-            <div class="stage"><span>T-02</span><strong>DESIGN</strong><small>UX / Architecture</small></div>
-            <div class="stage"><span>T-01</span><strong>BUILD</strong><small>Code / APIs / Models</small></div>
-            <div class="stage"><span>T-00</span><strong>REFINE</strong><small>Test / Simplify / Improve</small></div>
+            <div class="stage glow-card"><span>T-03</span><strong>UNDERSTAND</strong><small>Problem / Requirements</small></div>
+            <div class="stage glow-card"><span>T-02</span><strong>DESIGN</strong><small>UX / Architecture</small></div>
+            <div class="stage glow-card"><span>T-01</span><strong>BUILD</strong><small>Code / APIs / Models</small></div>
+            <div class="stage glow-card"><span>T-00</span><strong>REFINE</strong><small>Test / Simplify / Improve</small></div>
           </div>
         </div>
       </div>
@@ -243,7 +248,7 @@
         <div class="section-heading reveal">
           <div>
             <p class="eyebrow">02 / ABOUT THE PILOT</p>
-            <h2>Curious by nature.<br />Technical by practice.</h2>
+            <h2>Curious by nature.<br /><span class="gradient-text">Technical by practice.</span></h2>
           </div>
         </div>
         <div class="about-grid">
@@ -251,11 +256,34 @@
             <p>I'm a Computer Science student interested in building software around intelligent systems, automation and natural-language interaction.</p>
             <p>My work combines programming fundamentals with modern AI tools — from APIs and RAG pipelines to voice interaction and computer vision.</p>
           </div>
-          <div class="about-facts reveal delay-1">
-            <div class="fact"><span>EDUCATION</span><strong>B.Sc. Computer Science</strong><small>Iqra University · 2022–2026</small></div>
-            <div class="fact"><span>CERTIFICATION</span><strong>Cloud Applied Generative AI</strong><small>PIAIC · 2025</small></div>
-            <div class="fact"><span>BASE STATION</span><strong>Karachi, Pakistan</strong></div>
+          <div class="id-wrap reveal delay-1">
+            <div class="id-card glow-card">
+              <div class="id-holo" aria-hidden="true"></div>
+              <div class="id-top">
+                <span>CREW IDENTIFICATION</span>
+                <span class="id-chip" aria-hidden="true"></span>
+              </div>
+              <div class="id-main">
+                <div class="id-avatar" aria-hidden="true"><span>WR</span><i></i></div>
+                <div>
+                  <p class="id-name">Syeda Warda Rehman</p>
+                  <p class="id-role">AI Developer · Python Developer</p>
+                  <p class="id-status"><span class="status-dot"></span>Active · open to opportunities</p>
+                </div>
+              </div>
+              <dl class="id-fields">
+                <div><dt>EDUCATION</dt><dd>B.Sc. Computer Science</dd><small>Iqra University · 2022–2026</small></div>
+                <div><dt>CERTIFICATION</dt><dd>Cloud Applied Generative AI</dd><small>PIAIC · 2025</small></div>
+                <div><dt>BASE STATION</dt><dd>Karachi, Pakistan</dd></div>
+                <div><dt>SPECIALTY</dt><dd>GenAI · RAG · Voice</dd></div>
+              </dl>
+              <div class="id-foot" aria-hidden="true">
+                <span class="id-barcode"></span>
+                <span>WR-CS-2026</span>
+              </div>
+            </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -266,13 +294,13 @@
         <div class="section-heading reveal">
           <div>
             <p class="eyebrow">03 / CONSTELLATIONS</p>
-            <h2>A broad toolkit.<br />One engineering mindset.</h2>
+            <h2>A broad toolkit.<br /><span class="gradient-text">One engineering mindset.</span></h2>
           </div>
           <p class="section-intro">Technologies and disciplines I use across AI, software development and intelligent systems.</p>
         </div>
 
         <div class="skills-grid">
-          <article class="skill-panel reveal">
+          <article class="glow-card skill-panel reveal">
             <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="8,48 30,20 54,34 80,10 112,26" /><circle cx="8" cy="48" r="2.4"/><circle cx="30" cy="20" r="2.4"/><circle cx="54" cy="34" r="2.4"/><circle cx="80" cy="10" r="2.4"/><circle cx="112" cy="26" r="2.4"/></svg>
             <div class="skill-index">01</div>
             <h3>AI / GENERATIVE AI</h3>
@@ -280,7 +308,7 @@
             <div class="skill-tags"><span>OpenAI API</span><span>LangChain</span><span>Gemini</span><span>Transformers</span><span>NLP</span><span>RAG</span><span>Prompt Engineering</span></div>
           </article>
 
-          <article class="skill-panel reveal">
+          <article class="glow-card skill-panel reveal">
             <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="10,14 40,30 70,18 96,44" /><polyline points="40,30 52,54" /><circle cx="10" cy="14" r="2.4"/><circle cx="40" cy="30" r="2.4"/><circle cx="70" cy="18" r="2.4"/><circle cx="96" cy="44" r="2.4"/><circle cx="52" cy="54" r="2.4"/></svg>
             <div class="skill-index">02</div>
             <h3>PROGRAMMING</h3>
@@ -288,7 +316,7 @@
             <div class="skill-tags"><span>Python</span><span>Java</span><span>C++</span><span>OOP</span><span>DSA</span></div>
           </article>
 
-          <article class="skill-panel reveal">
+          <article class="glow-card skill-panel reveal">
             <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="14,40 44,12 76,40 106,12" /><circle cx="14" cy="40" r="2.4"/><circle cx="44" cy="12" r="2.4"/><circle cx="76" cy="40" r="2.4"/><circle cx="106" cy="12" r="2.4"/></svg>
             <div class="skill-index">03</div>
             <h3>BACKEND / APIs</h3>
@@ -296,7 +324,7 @@
             <div class="skill-tags"><span>Flask</span><span>REST APIs</span><span>Pinecone</span><span>API Integration</span></div>
           </article>
 
-          <article class="skill-panel reveal">
+          <article class="glow-card skill-panel reveal">
             <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polygon points="30,12 90,12 104,46 16,46" /><circle cx="30" cy="12" r="2.4"/><circle cx="90" cy="12" r="2.4"/><circle cx="104" cy="46" r="2.4"/><circle cx="16" cy="46" r="2.4"/></svg>
             <div class="skill-index">04</div>
             <h3>COMPUTER VISION</h3>
@@ -304,7 +332,7 @@
             <div class="skill-tags"><span>OpenCV</span><span>MediaPipe</span></div>
           </article>
 
-          <article class="skill-panel reveal">
+          <article class="glow-card skill-panel reveal">
             <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="12,30 46,30 66,10 66,50 100,30" /><circle cx="12" cy="30" r="2.4"/><circle cx="46" cy="30" r="2.4"/><circle cx="66" cy="10" r="2.4"/><circle cx="66" cy="50" r="2.4"/><circle cx="100" cy="30" r="2.4"/></svg>
             <div class="skill-index">05</div>
             <h3>DEVELOPMENT TOOLS</h3>
@@ -312,7 +340,7 @@
             <div class="skill-tags"><span>Git</span><span>Jupyter</span><span>Google Colab</span></div>
           </article>
 
-          <article class="skill-panel skill-panel-featured reveal">
+          <article class="glow-card skill-panel skill-panel-featured reveal">
             <div class="skill-index">06</div>
             <h3>SOFTWARE THINKING</h3>
             <p>The foundation underneath the tools: decomposition, abstraction, algorithms, modularity and problem solving.</p>
@@ -327,46 +355,30 @@
       </div>
     </section>
 
-    <!-- ============ WORKFLOW ============ -->
-    <section class="section workflow-section">
-      <div class="section-shell">
-        <div class="workflow-header reveal">
-          <p class="eyebrow">FLIGHT PROTOCOL</p>
-          <h2>Good software is not<br />only about writing code.</h2>
-        </div>
-        <div class="workflow-grid">
-          <article class="workflow-step reveal"><span>01</span><h3>Question</h3><p>Understand the actual problem before choosing a technology.</p></article>
-          <article class="workflow-step reveal"><span>02</span><h3>Structure</h3><p>Break complex requirements into smaller systems and decisions.</p></article>
-          <article class="workflow-step reveal"><span>03</span><h3>Build</h3><p>Turn the solution into maintainable, understandable software.</p></article>
-          <article class="workflow-step reveal"><span>04</span><h3>Refine</h3><p>Remove unnecessary complexity and improve the user experience.</p></article>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ JOURNEY ============ -->
     <section class="section journey-section" id="journey">
       <div class="section-shell">
         <div class="section-heading reveal">
           <div>
             <p class="eyebrow">04 / FLIGHT PATH</p>
-            <h2>Learning by<br />building.</h2>
+            <h2>Learning by<br /><span class="gradient-text">building.</span></h2>
           </div>
         </div>
         <div class="timeline">
           <article class="timeline-item reveal">
             <div class="timeline-date">2022</div>
             <div class="timeline-marker"></div>
-            <div class="timeline-content"><p>LIFT-OFF · EDUCATION</p><h3>B.Sc. Computer Science</h3><span>Iqra University</span></div>
+            <div class="timeline-content glow-card"><p>LIFT-OFF · EDUCATION</p><h3>B.Sc. Computer Science</h3><span>Iqra University</span></div>
           </article>
           <article class="timeline-item reveal">
             <div class="timeline-date">2025</div>
             <div class="timeline-marker"></div>
-            <div class="timeline-content"><p>BOOST · CERTIFICATION</p><h3>Cloud Applied Generative AI</h3><span>PIAIC</span></div>
+            <div class="timeline-content glow-card"><p>BOOST · CERTIFICATION</p><h3>Cloud Applied Generative AI</h3><span>PIAIC</span></div>
           </article>
           <article class="timeline-item reveal">
             <div class="timeline-date">2026</div>
             <div class="timeline-marker current"></div>
-            <div class="timeline-content"><p>IN ORBIT · CURRENT</p><h3>Building intelligent software</h3><span>AI · Python · Software Engineering</span></div>
+            <div class="timeline-content glow-card"><p>IN ORBIT · CURRENT</p><h3>Building intelligent software</h3><span>AI · Python · Software Engineering</span></div>
           </article>
         </div>
       </div>
@@ -380,7 +392,7 @@
           <div class="contact-index">05 / TRANSMISSION</div>
           <div class="contact-main">
             <p class="eyebrow">HAVE SOMETHING WORTH BUILDING?</p>
-            <h2>Let's make<br />something useful.</h2>
+            <h2>Let's make<br /><span class="gradient-text">something useful.</span></h2>
             <p>I'm interested in opportunities where I can work with intelligent systems, software, AI and meaningful technical problems.</p>
             <div class="contact-actions">
               <button class="email-copy" id="copyEmail"><span>s.wardarehman22@gmail.com</span><span id="copyLabel">Copy</span></button>
@@ -393,6 +405,7 @@
   </main>
 
   <footer class="site-footer">
+    <div class="footer-wordmark" aria-hidden="true">WARDA&nbsp;REHMAN</div>
     <div class="section-shell footer-inner">
       <div>© <span id="currentYear"></span> Syeda Warda Rehman · Built among the stars</div>
       <div class="footer-links">

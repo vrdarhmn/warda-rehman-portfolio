@@ -112,7 +112,8 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const ctx = canvas.getContext("2d");
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const palette = ["#ffffff", "#cfd8ff", "#b69cff", "#62e6ff", "#ffe6c4"];
-  let w, h, stars = [], shooters = [];
+  let w, h, stars = [], shooters = [], sparks = [];
+  const fine = window.matchMedia("(pointer: fine)").matches;
   let mouseX = 0, mouseY = 0, scrollY = window.scrollY;
 
   function resize() {
@@ -186,13 +187,41 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
       ctx.stroke();
     }
 
+    sparks = sparks.filter((p) => p.life < p.max);
+    for (const p of sparks) {
+      p.life++; p.x += p.vx; p.y += p.vy;
+      const f = 1 - p.life / p.max;
+      ctx.globalAlpha = f;
+      ctx.fillStyle = p.c;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * f + 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = f * 0.25;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 3 * f, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
     if (Math.random() < 0.004) spawnShooter();
     requestAnimationFrame(draw);
   }
 
   resize();
   window.addEventListener("resize", resize);
-  window.addEventListener("mousemove", (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+  window.addEventListener("mousemove", (e) => {
+    const dx = e.clientX - mouseX, dy = e.clientY - mouseY;
+    mouseX = e.clientX; mouseY = e.clientY;
+    if (fine && dx * dx + dy * dy > 40 && sparks.length < 80) {
+      sparks.push({
+        x: mouseX, y: mouseY,
+        vx: (Math.random() - 0.5) * 0.8, vy: Math.random() * 0.6 + 0.2,
+        life: 0, max: 40 + Math.random() * 25,
+        r: Math.random() * 1.6 + 0.6,
+        c: palette[2 + Math.floor(Math.random() * 3)]
+      });
+    }
+  });
   window.addEventListener("scroll", () => { scrollY = window.scrollY; }, { passive: true });
 
   if (reduceMotion) {
@@ -531,3 +560,62 @@ copyBtn.addEventListener("click", async () => {
 });
 
 $("#currentYear").textContent = new Date().getFullYear();
+
+
+/* =========================================================
+   LAUNCH INTRO (first visit per session)
+========================================================= */
+
+(function launchIntro() {
+  const el = document.getElementById("launch");
+  if (!el) return;
+  const hide = () => { el.style.display = "none"; };
+  if (reduceMotion || sessionStorage.getItem("launched")) {
+    hide();
+    return;
+  }
+  document.body.classList.add("locked");
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    el.classList.add("done");
+    document.body.classList.remove("locked");
+    sessionStorage.setItem("launched", "1");
+    setTimeout(hide, 900);
+  };
+  const start = performance.now();
+  window.addEventListener("load", () => setTimeout(finish, Math.max(0, 1300 - (performance.now() - start))));
+  setTimeout(finish, 3500); // safety net if load is slow
+})();
+
+/* =========================================================
+   CURSOR-FOLLOWING CARD GLOW
+========================================================= */
+
+$$(".glow-card").forEach((card) => {
+  card.addEventListener("pointermove", (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--gx", `${e.clientX - r.left}px`);
+    card.style.setProperty("--gy", `${e.clientY - r.top}px`);
+  });
+});
+
+/* =========================================================
+   CREW ID CARD: 3D tilt + holographic sheen
+========================================================= */
+
+const idCard = $(".id-card");
+if (idCard && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+  idCard.addEventListener("pointermove", (e) => {
+    const r = idCard.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    idCard.style.transform = `rotateX(${-y * 12}deg) rotateY(${x * 14}deg)`;
+    idCard.style.setProperty("--holo", `${(x + 0.5) * 100}%`);
+  });
+  idCard.addEventListener("pointerleave", () => {
+    idCard.style.transform = "";
+    idCard.style.setProperty("--holo", "100%");
+  });
+}
