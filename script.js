@@ -6,11 +6,11 @@ const projects = {
   pearlsaqi: {
     number: "MISSION 01",
     category: "AI / FORECASTING",
-    eyebrow: "DEPLOYED PROJECT",
+    eyebrow: "INTERNSHIP PROJECT · 10PEARLS",
     title: "PEARLSAQI",
     subtitle: "Pakistan AQI Prediction & Forecasting Platform",
     overview:
-      "An end-to-end air-quality platform for Pakistan. It collects hourly air-quality and weather data, stores it in DuckDB, engineers 108 features and uses an XGBoost model to forecast the next three days of AQI for 12 cities. A Flask API serves a React dashboard that explains every prediction with SHAP.",
+      "Built during my internship at 10Pearls. An end-to-end air-quality platform for Pakistan that collects hourly air-quality and weather data, stores it in DuckDB, engineers 108 features and uses an XGBoost model to forecast the next three days of AQI for 12 cities. A Flask API serves a React dashboard that explains every prediction with SHAP.",
     features: [
       "Live current-hour AQI, six pollutants and weather per city",
       "3-day recursive forecast and 36-hour hourly outlook",
