@@ -861,6 +861,7 @@ const revealSelectors = [
   ".engineering-section h2", ".large-copy", ".stage",
   ".id-card", ".words-panel", ".cta-bar", ".skill-panel", ".journey-summary", ".timeline-item",
   ".takeon-card", ".contact-card", ".contact-main h2",
+  ".deck-frame", ".deck-title", ".deck-sub", ".deck-tabs",
 ];
 const revealed = [...new Set($$(revealSelectors.join(",")))];
 revealed.forEach((el) => { if (!el.classList.contains("split")) el.classList.add("rv"); });
@@ -926,13 +927,14 @@ setInterval(tickClocks, 1000);
 const moonPatterns = { Python: /\bPython\b/, Claude: /Claude/, RAG: /\bRAG\b|retriev/i, MCP: /\bMCP\b/, FastAPI: /FastAPI/ };
 let spotTimer = 0;
 function spotlight(tech) {
+  // The five moons match by pattern; any other tool matches a project's stack
   const pattern = moonPatterns[tech];
   const data = window.__missionProjects || {};
-  if (!pattern) return;
-  const ids = Object.keys(data).filter((id) => {
-    const p = data[id];
-    return pattern.test([...(p.stack || []), p.title, p.subtitle, p.overview].join(" "));
-  });
+  const uses = pattern
+    ? (p) => pattern.test([...(p.stack || []), p.title, p.subtitle, p.overview].join(" "))
+    : (p) => (p.stack || []).includes(tech);
+  const ids = Object.keys(data).filter((id) => uses(data[id]));
+  if (!ids.length) return;
   const all = $('.filter[data-filter="all"]');
   if (all && !all.classList.contains("active")) all.click();
   clearTimeout(spotTimer);
@@ -1209,121 +1211,275 @@ window.addEventListener("keydown", (event) => {
   [0, 260, 520].forEach((delay, i) => setTimeout(() => launchRocket({
     left: window.innerWidth * (0.3 + i * 0.2) - 22, top: window.innerHeight + 60, width: 44,
   }), delay));
+  if (window.__starBurst) window.__starBurst(8);
   showToast("<b>Lift-off.</b> You found the secret launch code.");
 });
 
 
 /* =========================================================
    FLIGHT DECK
-   Ten spots on the Figma artwork. Each opens a card; the count
-   of spots found lasts for the visit.
+   The Figma artwork drives a live readout: build status and
+   pushes from GitHub, skills, missions, a question box for
+   mission control and the crew record.
 ========================================================= */
 
 (function flightDeck() {
   const stage = $("#deckStage");
-  if (!stage) return;
-  const pop = $("#deckPop");
+  const readout = $("#deckReadout");
+  if (!stage || !readout) return;
+  const tabs = $$(".deck-tabs [data-view]");
   const spots = $$(".deck-spot", stage);
-  const goBtn = $("#deckPopGo");
-  const progress = $(".deck-progress");
+  const data = window.__missionProjects || {};
+  const ids = Object.keys(data);
   const smooth = reduceMotion ? "auto" : "smooth";
-  const goTo = (selector) => { closePop(); $(selector).scrollIntoView({ behavior: smooth }); };
-  const soundOn = () => $("#sfxToggle")?.getAttribute("aria-pressed") === "true";
+  const telemetry = () => window.MissionTelemetry || null;
+  const GITHUB = "https://github.com/vrdarhmn";
+  let gh = telemetry()?.data || null; // { repos, runs } once GitHub answers
+  let ghFailed = false;
+  let view = "now";
+  let missionIndex = 0;
 
-  const info = {
-    planet: { title: "Missions and their worlds", text: "My recent builds each get an invented planet, from gas giants to a crystal world. Hover a card to spin its planet.", go: "See the missions", run: () => goTo("#work") },
-    moon: { title: "Skills as constellations", text: "The tools I use, grouped the way they work together: AI, programming, backends, vision and dev tools.", go: "See my skills", run: () => goTo("#skills") },
-    robot: { title: "Mission control", text: "A chat that answers questions about my projects by quoting their docs. It runs in your browser.", go: "Ask it something", run: () => { closePop(); if (window.openMissionChat) window.openMissionChat(); } },
-    chart: { title: "Checked before every launch", text: "Four checks I hold my AI projects to, each enforced in code: evals in CI, cited answers, sandboxes and blind test sets.", go: "See the checks", run: () => goTo(".engineering-section") },
-    code: { title: "The source code", text: "Nine of my missions are open source, and their cards show live build status from GitHub.", go: "Open GitHub ↗", run: () => { closePop(); window.open("https://github.com/vrdarhmn", "_blank", "noopener"); } },
-    checklist: { title: "What I can take on", text: "Answers with sources, agents, evals and backends, each linked to a project that already does it.", go: "See the list", run: () => goTo("#services") },
-    mug: { title: "Karachi time", text: () => { const time = karachiTime.format(new Date()); return `It's ${time.slice(0, 5)} in Karachi. I'm ${guessActivity(Number(time.slice(0, 2))).split(",")[0]}. I reply to every message.`; }, go: "Say hello", run: () => goTo("#contact") },
-    notebook: { title: "The crew record", text: "Who's flying: a Computer Science student in Karachi who builds AI that shows its work.", go: "Read about me", run: () => goTo("#about") },
-    headset: { title: "Sound", text: "Soft clicks and hover ticks, made in your browser. Off until you turn them on.", go: () => (soundOn() ? "Turn sound off" : "Turn sound on"), run: () => { $("#sfxToggle")?.click(); goBtn.textContent = soundOn() ? "Turn sound off" : "Turn sound on"; } },
-    chair: { title: "The pilot's seat is open", text: "I'm open to internships, roles and projects. Tell me what you're working on.", go: "Get in touch", run: () => goTo("#contact") },
-  };
-  const keys = spots.map((s) => s.dataset.spot);
-
-  let found = new Set();
-  try { found = new Set(JSON.parse(sessionStorage.getItem("deckFound") || "[]").filter((k) => keys.includes(k))); } catch (e) { /* private mode */ }
-  let celebrated = found.size === keys.length;
-
-  function renderCount() {
-    $("#deckFound").textContent = String(found.size);
-    $("#deckBar").style.transform = `scaleX(${found.size / keys.length})`;
-    progress.classList.toggle("done", found.size === keys.length);
-    spots.forEach((s) => s.classList.toggle("found", found.has(s.dataset.spot)));
+  // Small element builder: el("p", { class, text, onclick, ...attributes }, children)
+  function el(tag, attrs = {}, kids = []) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(attrs)) {
+      if (value == null || value === false) continue;
+      if (key === "text") node.textContent = value;
+      else if (key === "class") node.className = value;
+      else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? "" : value);
+    }
+    for (const kid of [].concat(kids)) if (kid != null && kid !== false) node.append(kid);
+    return node;
   }
-  renderCount();
+  const outLink = (href, text, cls) => el("a", { class: cls, href, target: "_blank", rel: "noopener noreferrer", text });
+  const row = (label, value) => el("div", {}, [el("dt", { text: label }), el("dd", {}, value)]);
+  const ago = (iso) => (telemetry() ? telemetry().ago(iso) : "");
+  const go = (selector) => $(selector)?.scrollIntoView({ behavior: smooth });
+  const soundOn = () => $("#sfxToggle")?.getAttribute("aria-pressed") === "true";
+  const waiting = () => (ghFailed
+    ? outLink(GITHUB, "GitHub didn't answer, see the profile ↗", "dk-link")
+    : el("span", { class: "dk-dim", text: "Checking GitHub…" }));
 
-  let current = null;
-  function openPop(spot) {
-    const key = spot.dataset.spot;
-    const data = info[key];
-    current = spot;
-    spots.forEach((s) => s.classList.toggle("open", s === spot));
-    $("#deckPopTitle").textContent = data.title;
-    $("#deckPopText").textContent = typeof data.text === "function" ? data.text() : data.text;
-    goBtn.textContent = typeof data.go === "function" ? data.go() : data.go;
-    pop.hidden = false;
-    placePop(spot);
-    goBtn.focus({ preventScroll: true });
+  function repoList() {
+    if (!gh) return [];
+    return Object.values(gh.repos)
+      .filter((r) => r.pushed && r.name && !r.fork)
+      .sort((a, b) => b.pushed.localeCompare(a.pushed));
+  }
+  function buildCount() {
+    if (!gh) return null;
+    let passing = 0, total = 0;
+    for (const p of Object.values(data)) {
+      if (!p.gh || !p.gh.workflow) continue;
+      const state = telemetry().runState(gh.runs[p.gh.repo.toLowerCase()]);
+      if (state === "unknown") continue;
+      total++;
+      if (state === "passing") passing++;
+    }
+    return total ? `${passing} of ${total} passing` : null;
+  }
 
-    if (!found.has(key)) {
-      found.add(key);
-      try { sessionStorage.setItem("deckFound", JSON.stringify([...found])); } catch (e) { /* private mode */ }
-      renderCount();
-      if (found.size === keys.length && !celebrated) {
-        celebrated = true;
-        if (window.__sfx) window.__sfx("win");
-        if (window.__starBurst) window.__starBurst(9);
-        showToast("<b>All systems go.</b> You found everything on the flight deck.", 4200);
-      } else if (window.__sfx) window.__sfx("found");
-      $("#deckPopKicker").textContent = `New find, ${found.size} of ${keys.length}`;
-    } else {
-      $("#deckPopKicker").textContent = `Found, ${found.size} of ${keys.length}`;
+  function copyEmail() {
+    const done = () => showToast(`<b>Copied.</b> ${EMAIL}`);
+    if (navigator.clipboard) navigator.clipboard.writeText(EMAIL).then(done, () => go("#contact"));
+    else go("#contact");
+  }
+
+  const views = {
+    now() {
+      const time = karachiTime.format(new Date());
+      const latest = repoList()[0];
+      const builds = buildCount();
+      return [
+        el("div", { class: "dk-clock" }, [
+          el("strong", { "data-deck-clock": true, text: time.slice(0, 5) }),
+          el("span", { text: `in Karachi. I'm ${guessActivity(Number(time.slice(0, 2))).split(",")[0]}.` }),
+        ]),
+        el("dl", { class: "id-rows" }, [
+          row("Last push", latest
+            ? [outLink(latest.url, latest.name, "dk-link"), " ", el("span", { class: "dk-dim", text: ago(latest.pushed) })]
+            : waiting()),
+          row("Builds", builds
+            ? el("button", { class: "dk-link", type: "button", text: builds, onclick: () => show("builds") })
+            : gh ? el("span", { class: "dk-dim", text: "No recent runs" }) : waiting()),
+          row("Status", el("span", { class: "go", text: "Open to internships, roles and projects" })),
+        ]),
+        el("div", { class: "dk-actions" }, [
+          el("button", { class: "button button-primary", type: "button", text: "Copy my email", onclick: copyEmail }),
+          el("button", { class: "button button-secondary", type: "button", text: "Write to me", onclick: () => go("#contact") }),
+        ]),
+      ];
+    },
+
+    builds() {
+      const checked = Object.entries(data).filter(([, p]) => p.gh && p.gh.workflow);
+      return [
+        el("p", { class: "dk-lead", text: "The latest run of every automated check, read from GitHub Actions." }),
+        el("ul", { class: "dk-list" }, checked.map(([id, p]) => {
+          const key = p.gh.repo.toLowerCase();
+          const info = gh ? telemetry().describe(p.gh, gh.repos[key], gh.runs[key]) : null;
+          return el("li", { class: "dk-build", "data-state": info ? info.state : "waiting" }, [
+            el("span", { class: "tm-dot", "aria-hidden": "true" }),
+            el("button", { class: "dk-name", type: "button", text: p.title, onclick: () => window.openProject && window.openProject(id) }),
+            info && info.href ? outLink(info.href, info.lead) : info ? el("span", { text: info.lead }) : waiting(),
+          ]);
+        })),
+      ];
+    },
+
+    activity() {
+      const repos = repoList();
+      if (!repos.length) return [el("p", { class: "dk-lead" }, waiting())];
+      const now = Date.now();
+      const recent = repos.filter((r) => now - Date.parse(r.pushed) < 30 * 864e5).length;
+      return [
+        el("p", { class: "dk-lead", text: `${recent} of my ${repos.length} public repositories got a push in the last 30 days. The latest:` }),
+        el("ol", { class: "dk-bars" }, repos.slice(0, 6).map((r) => {
+          // Longer bar = more recent, on a log scale over 30 days so hours apart still show
+          const hours = Math.max(0, (now - Date.parse(r.pushed)) / 36e5);
+          const fill = Math.max(0.04, 1 - Math.log1p(hours) / Math.log1p(30 * 24));
+          return el("li", {}, [
+            outLink(r.url, r.name),
+            el("span", { class: "dk-dim", text: ago(r.pushed) }),
+            el("i", { "aria-hidden": "true", style: `--fill: ${fill.toFixed(3)}` }),
+          ]);
+        })),
+        outLink(GITHUB, "All repositories on GitHub ↗", "dk-more"),
+      ];
+    },
+
+    skills() {
+      const counts = new Map();
+      for (const p of Object.values(data)) for (const tool of p.stack || []) counts.set(tool, (counts.get(tool) || 0) + 1);
+      const top = [...counts].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      return [
+        el("p", { class: "dk-lead", text: `The tools I reach for most, with how many of my ${ids.length} missions use each. Pick one to light up those missions.` }),
+        el("div", { class: "dk-chips" }, top.map(([tool, n]) => el("button", {
+          class: "dk-chip", type: "button", "aria-label": `${tool}, used in ${n} missions`,
+          onclick: () => { spotlight(tool); showToast(`<b>${n} ${n === 1 ? "mission uses" : "missions use"}</b> ${tool}.`); },
+        }, [tool, el("b", { text: String(n) })]))),
+      ];
+    },
+
+    missions() {
+      const i = ((missionIndex % ids.length) + ids.length) % ids.length;
+      const id = ids[i];
+      const p = data[id];
+      const step = (by) => () => { missionIndex += by; show("missions"); };
+      return [
+        el("p", { class: "dk-kicker", text: `Mission ${i + 1} of ${ids.length}` }),
+        el("p", { class: "dk-mission", text: p.title }),
+        el("p", { class: "dk-lead", text: p.subtitle }),
+        el("div", { class: "dk-chips small" }, (p.stack || []).slice(0, 5).map((tool) => el("span", { class: "dk-chip", text: tool }))),
+        el("div", { class: "dk-actions" }, [
+          el("button", { class: "button button-primary", type: "button", text: "Open mission", onclick: () => window.openProject && window.openProject(id) }),
+          el("button", { class: "button button-secondary dk-step", type: "button", "aria-label": "Previous mission", text: "‹", onclick: step(-1) }),
+          el("button", { class: "button button-secondary dk-step", type: "button", "aria-label": "Next mission", text: "›", onclick: step(1) }),
+        ]),
+      ];
+    },
+
+    ask() {
+      const input = el("input", { class: "dk-input", type: "text", placeholder: "Ask about any project", "aria-label": "Your question for mission control", autocomplete: "off", maxlength: "200" });
+      const form = el("form", {
+        class: "dk-ask",
+        onsubmit: (event) => {
+          event.preventDefault();
+          const question = input.value.trim();
+          if (!question) { input.focus(); return; }
+          if (window.openMissionChat) window.openMissionChat(question);
+          input.value = "";
+        },
+      }, [input, el("button", { class: "button button-primary", type: "submit", text: "Ask" })]);
+      const examples = ["Which projects use MCP?", "How does grounded-qa cite its sources?", "What does ci-doctor-mcp do?"];
+      return [
+        el("p", { class: "dk-lead", text: "Mission control answers from my projects' docs and links the source. It runs in your browser." }),
+        form,
+        el("div", { class: "dk-suggest" }, examples.map((q) => el("button", { class: "dk-chip", type: "button", "data-ask": q, text: q }))),
+      ];
+    },
+
+    crew() {
+      const summary = $(".journey-summary");
+      const rows = summary ? summary.cloneNode(true) : null;
+      if (rows) rows.className = "id-rows";
+      return [
+        el("p", { class: "dk-lead", text: "The short version. About and Journey have the full story." }),
+        rows,
+        el("div", { class: "dk-actions" }, [
+          el("button", { class: "button button-primary", type: "button", text: "Read about me", onclick: () => go("#about") }),
+          el("button", { class: "button button-secondary", type: "button", text: "See the journey", onclick: () => go("#journey") }),
+        ]),
+      ];
+    },
+  };
+
+  function show(name, quiet) {
+    view = name;
+    tabs.forEach((tab) => {
+      const on = tab.dataset.view === name;
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
+    });
+    spots.forEach((spot) => spot.classList.toggle("on", spot.dataset.view === name));
+    readout.setAttribute("aria-labelledby", `deckTab-${name}`);
+    readout.replaceChildren(...views[name]().filter(Boolean));
+    if (!quiet && !reduceMotion) {
+      readout.classList.remove("swap");
+      void readout.offsetWidth;
+      readout.classList.add("swap");
     }
   }
 
-  function placePop(spot) {
-    if (window.matchMedia("(max-width: 680px)").matches) {
-      pop.style.left = pop.style.top = "";
+  function soundLabel() {
+    const spot = spots.find((s) => s.dataset.action === "sound");
+    if (!spot) return;
+    const text = soundOn() ? "Turn sound off" : "Turn sound on";
+    spot.querySelector("span").textContent = text;
+    spot.setAttribute("aria-label", `Headset: ${text.toLowerCase()}`);
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => show(tab.dataset.view));
+    tab.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      next.focus();
+      show(next.dataset.view);
+    });
+  });
+
+  spots.forEach((spot) => spot.addEventListener("click", () => {
+    const action = spot.dataset.action;
+    if (action === "sound") {
+      $("#sfxToggle")?.click();
+      soundLabel();
+      showToast(soundOn() ? "<b>Sound on.</b> Soft clicks as you move around." : "<b>Sound off.</b>");
       return;
     }
-    const sr = stage.getBoundingClientRect();
-    const br = spot.getBoundingClientRect();
-    const x = br.left - sr.left + br.width / 2;
-    const y = br.top - sr.top + br.height / 2;
-    const pw = pop.offsetWidth;
-    const ph = pop.offsetHeight;
-    let left = x < sr.width * 0.55 ? x + 28 : x - pw - 28;
-    let top = y - ph / 2;
-    left = Math.max(12, Math.min(sr.width - pw - 12, left));
-    top = Math.max(12, Math.min(sr.height - ph - 12, top));
-    pop.style.left = `${left}px`;
-    pop.style.top = `${top}px`;
-  }
-
-  function closePop(returnFocus) {
-    if (pop.hidden) return;
-    pop.hidden = true;
-    spots.forEach((s) => s.classList.remove("open"));
-    if (returnFocus && current) current.focus({ preventScroll: true });
-    current = null;
-  }
-
-  spots.forEach((spot) => spot.addEventListener("click", (event) => {
-    event.stopPropagation();
-    if (current === spot) closePop(false);
-    else openPop(spot);
+    if (action === "contact") { go("#contact"); return; }
+    show(spot.dataset.view);
+    // When the readout sits under the art, bring it into view
+    if (window.matchMedia("(max-width: 900px)").matches) readout.scrollIntoView({ behavior: smooth, block: "nearest" });
   }));
-  goBtn.addEventListener("click", () => current && info[current.dataset.spot].run());
-  $("#deckPopClose").addEventListener("click", () => closePop(true));
-  document.addEventListener("click", (event) => {
-    if (!pop.hidden && !pop.contains(event.target) && !event.target.closest(".deck-spot")) closePop(false);
+  $("#sfxToggle")?.addEventListener("click", () => setTimeout(soundLabel, 0));
+
+  // GitHub data arrives after the page loads; redraw the views that use it
+  window.addEventListener("telemetry:data", (event) => {
+    gh = event.detail || gh;
+    ghFailed = !gh;
+    if (["now", "builds", "activity"].includes(view)) show(view, true);
   });
-  document.addEventListener("keydown", (event) => { if (event.key === "Escape") closePop(true); });
-  window.addEventListener("resize", () => { if (current) placePop(current); });
+  setInterval(() => {
+    const clock = readout.querySelector("[data-deck-clock]");
+    if (clock) clock.textContent = karachiTime.format(new Date()).slice(0, 5);
+  }, 15000);
+
+  show("now", true);
+  soundLabel();
 
   // The artwork only moves while it's on screen
   if (!reduceMotion && "IntersectionObserver" in window) {

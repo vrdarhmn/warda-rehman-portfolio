@@ -30,7 +30,7 @@ Project screenshots in `assets/projects/` come from each project's repository.
 - Mission control: ask about any project and get a quote from its docs, with a link to the source
 - A launch countdown on the first page load of a visit (click or any key skips it), a live Karachi status line under the hero planet, and moons you can click to light up the missions that use that tool
 - "What I can take on": four kinds of work, each linked to the projects that already do it
-- A flight deck to explore: an illustration drawn with Figma, where the robot blinks, the chart draws itself, code types and steam rises. Ten spots on it open short cards that lead to the rest of the site, and finding all ten sets off a shower of shooting stars
+- A live flight deck: an illustration drawn with Figma, where the robot blinks, the chart draws itself, code types and steam rises, next to a readout that changes as you click the deck: the time in Karachi, build status and recent pushes read from GitHub, the most used tools (pick one to light up its missions), a mission browser, a question box for mission control and the crew record
 - A contact form that opens the visitor's own email app with the message filled in; nothing is sent from the page. A small rocket lifts off when it opens, and typing "launch" anywhere on the page sends up three more
 - Optional sound: soft ticks on hover and click, synthesized in the browser and off until the visitor turns them on
 - An engineering section that names where each practice is enforced, linking to those projects

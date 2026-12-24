@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=17" />
   <script>
     // Hide what will animate in before the first paint. If script.js never
     // starts the animations, show everything after three seconds.
@@ -206,17 +206,11 @@
          Ten spots open a card each; script.js keeps count. -->
     <section class="section deck-section" id="deck">
       <div class="section-shell">
-        <p class="section-tag"><span>00</span>Pre-flight<i></i></p>
-        <div class="section-heading">
-          <h2 class="split">Click around the flight deck.</h2>
-          <div class="deck-meta">
-            <p class="section-intro">Ten things on this deck do something. Find them all.</p>
-            <div class="deck-progress"><p><strong id="deckFound">0</strong> of 10 found</p><b aria-hidden="true"><i id="deckBar"></i></b></div>
-          </div>
-        </div>
-        <div class="deck-frame">
-          <i class="deck-corner tl"></i><i class="deck-corner tr"></i><i class="deck-corner bl"></i><i class="deck-corner br"></i>
-          <div class="deck-stage" id="deckStage">
+        <p class="section-tag"><span>00</span>Flight deck<i></i></p>
+        <div class="deck-layout">
+          <div class="deck-frame">
+            <i class="deck-corner tl" aria-hidden="true"></i><i class="deck-corner tr" aria-hidden="true"></i><i class="deck-corner bl" aria-hidden="true"></i><i class="deck-corner br" aria-hidden="true"></i>
+            <div class="deck-stage" id="deckStage">
             <svg class="deck-art" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A spacecraft flight deck: a window onto a ringed planet and a moon, a console with three screens, a small robot, a coffee mug, a notebook and a headset on the pilot's chair">
             <g class="dk-generated-illustration" clip-path="url(#deck-clip-0)">
             <g class="dk-cabin">
@@ -387,25 +381,35 @@
             </clipPath>
             </defs>
             </svg>
-            <button class="deck-spot" type="button" data-spot="planet" style="--x: 64.4%; --y: 27%" aria-label="The planets"><i aria-hidden="true"></i><span aria-hidden="true">The planets</span></button>
-            <button class="deck-spot" type="button" data-spot="moon" style="--x: 28.8%; --y: 21.5%" aria-label="The moon"><i aria-hidden="true"></i><span aria-hidden="true">The moon</span></button>
-            <button class="deck-spot" type="button" data-spot="robot" style="--x: 12.3%; --y: 59%" aria-label="The robot"><i aria-hidden="true"></i><span aria-hidden="true">The robot</span></button>
-            <button class="deck-spot" type="button" data-spot="chart" style="--x: 26.9%; --y: 59.5%" aria-label="The chart screen"><i aria-hidden="true"></i><span aria-hidden="true">The chart screen</span></button>
-            <button class="deck-spot" type="button" data-spot="code" style="--x: 50%; --y: 57.5%" aria-label="The code screen"><i aria-hidden="true"></i><span aria-hidden="true">The code screen</span></button>
-            <button class="deck-spot" type="button" data-spot="checklist" style="--x: 73.1%; --y: 59.5%" aria-label="The checklist screen"><i aria-hidden="true"></i><span aria-hidden="true">The checklist screen</span></button>
-            <button class="deck-spot" type="button" data-spot="mug" style="--x: 88.1%; --y: 64.5%" aria-label="The coffee mug"><i aria-hidden="true"></i><span aria-hidden="true">The coffee mug</span></button>
-            <button class="deck-spot" type="button" data-spot="notebook" style="--x: 70.6%; --y: 73.5%" aria-label="The notebook"><i aria-hidden="true"></i><span aria-hidden="true">The notebook</span></button>
-            <button class="deck-spot" type="button" data-spot="headset" style="--x: 48.8%; --y: 74%" aria-label="The headset"><i aria-hidden="true"></i><span aria-hidden="true">The headset</span></button>
-            <button class="deck-spot" type="button" data-spot="chair" style="--x: 50%; --y: 89%" aria-label="The pilot's chair"><i aria-hidden="true"></i><span aria-hidden="true">The pilot's chair</span></button>
-            <div class="deck-pop" id="deckPop" role="dialog" aria-labelledby="deckPopTitle" hidden>
-              <p class="deck-pop-kicker" id="deckPopKicker"></p>
-              <p class="deck-pop-title" id="deckPopTitle"></p>
-              <p class="deck-pop-text" id="deckPopText"></p>
-              <div class="deck-pop-actions"><button class="button button-primary" type="button" id="deckPopGo"></button><button class="deck-pop-close" type="button" id="deckPopClose" aria-label="Close">×</button></div>
+              <button class="deck-spot" type="button" data-view="missions" style="--x: 64.4%; --y: 27%" aria-label="Planet: browse the missions"><i aria-hidden="true"></i><span aria-hidden="true">Missions</span></button>
+              <button class="deck-spot" type="button" data-view="skills" style="--x: 28.8%; --y: 21.5%" aria-label="Moon: skills"><i aria-hidden="true"></i><span aria-hidden="true">Skills</span></button>
+              <button class="deck-spot" type="button" data-view="ask" style="--x: 12.3%; --y: 59%" aria-label="Robot: ask mission control"><i aria-hidden="true"></i><span aria-hidden="true">Ask mission control</span></button>
+              <button class="deck-spot" type="button" data-view="activity" style="--x: 26.9%; --y: 59.5%" aria-label="Chart screen: recent activity"><i aria-hidden="true"></i><span aria-hidden="true">Recent activity</span></button>
+              <button class="deck-spot" type="button" data-view="activity" style="--x: 50%; --y: 57.5%" aria-label="Code screen: repositories"><i aria-hidden="true"></i><span aria-hidden="true">Repositories</span></button>
+              <button class="deck-spot" type="button" data-view="builds" style="--x: 73.1%; --y: 59.5%" aria-label="Checklist screen: build status"><i aria-hidden="true"></i><span aria-hidden="true">Build status</span></button>
+              <button class="deck-spot" type="button" data-view="now" style="--x: 88.1%; --y: 64.5%" aria-label="Coffee mug: right now in Karachi"><i aria-hidden="true"></i><span aria-hidden="true">Right now</span></button>
+              <button class="deck-spot" type="button" data-view="crew" style="--x: 70.6%; --y: 73.5%" aria-label="Notebook: crew record"><i aria-hidden="true"></i><span aria-hidden="true">Crew record</span></button>
+              <button class="deck-spot" type="button" data-action="sound" style="--x: 48.8%; --y: 74%" aria-label="Headset: turn sound on"><i aria-hidden="true"></i><span aria-hidden="true">Turn sound on</span></button>
+              <button class="deck-spot" type="button" data-action="contact" style="--x: 50%; --y: 89%" aria-label="Pilot's chair: get in touch"><i aria-hidden="true"></i><span aria-hidden="true">Get in touch</span></button>
+            </div>
+          </div>
+          <div class="deck-console">
+            <h2 class="deck-title split">Live from the flight deck.</h2>
+            <p class="deck-sub">What I'm building right now, read from GitHub as you look. Click anything on the deck, or pick a view.</p>
+            <div class="deck-tabs" role="tablist" aria-label="Flight deck views">
+              <button type="button" role="tab" id="deckTab-now" data-view="now" aria-controls="deckReadout" aria-selected="true">Now</button>
+              <button type="button" role="tab" id="deckTab-builds" data-view="builds" aria-controls="deckReadout" aria-selected="false" tabindex="-1">Builds</button>
+              <button type="button" role="tab" id="deckTab-activity" data-view="activity" aria-controls="deckReadout" aria-selected="false" tabindex="-1">Activity</button>
+              <button type="button" role="tab" id="deckTab-skills" data-view="skills" aria-controls="deckReadout" aria-selected="false" tabindex="-1">Skills</button>
+              <button type="button" role="tab" id="deckTab-missions" data-view="missions" aria-controls="deckReadout" aria-selected="false" tabindex="-1">Missions</button>
+              <button type="button" role="tab" id="deckTab-ask" data-view="ask" aria-controls="deckReadout" aria-selected="false" tabindex="-1">Ask</button>
+              <button type="button" role="tab" id="deckTab-crew" data-view="crew" aria-controls="deckReadout" aria-selected="false" tabindex="-1">Crew</button>
+            </div>
+            <div class="deck-readout" id="deckReadout" role="tabpanel" aria-labelledby="deckTab-now" tabindex="0">
+              <p class="dk-lead">This readout fills in from GitHub when the page's scripts run. <a class="dk-more" href="https://github.com/vrdarhmn" target="_blank" rel="noopener noreferrer">See my GitHub ↗</a></p>
             </div>
           </div>
         </div>
-        <p class="deck-credit">Artwork drawn with Figma, animated in code.</p>
       </div>
     </section>
 
@@ -1039,9 +1043,9 @@
     <p class="chat-foot">Runs in your browser. Nothing you type is sent anywhere.</p>
   </section>
 
-  <script src="script.js?v=15"></script>
+  <script src="script.js?v=16"></script>
   <script src="assets/planets.js?v=2"></script>
-  <script src="assets/telemetry.js?v=2"></script>
+  <script src="assets/telemetry.js?v=3"></script>
   <script src="assets/chat/bot.js?v=1"></script>
   <script src="assets/chat/chat.js?v=1"></script>
 </body>

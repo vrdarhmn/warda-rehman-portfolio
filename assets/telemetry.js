@@ -15,7 +15,7 @@
 
   const OWNER = "vrdarhmn";
   const API = "https://api.github.com";
-  const CACHE_KEY = "wr-telemetry-v1";
+  const CACHE_KEY = "wr-telemetry-v2";
   const TTL = 15 * 60 * 1000;
 
   const rtf = typeof Intl !== "undefined" && Intl.RelativeTimeFormat
@@ -91,7 +91,7 @@
     try {
       const list = await getJSON(`${API}/users/${OWNER}/repos?per_page=100&sort=pushed`);
       const repos = {};
-      for (const r of list) repos[r.name.toLowerCase()] = { pushed: r.pushed_at };
+      for (const r of list) repos[r.name.toLowerCase()] = { pushed: r.pushed_at, name: r.name, url: r.html_url, fork: r.fork };
       const runs = {};
       const withWorkflow = Object.values(projects).filter((p) => p.gh && p.gh.workflow);
       await Promise.all(withWorkflow.map(async ({ gh }) => {
@@ -156,6 +156,9 @@
     if (!projects || typeof fetch !== "function") return;
     let data = null;
     const run = () => load(projects).then((d) => {
+      // Share the data (or the failure) with the rest of the page, such as the flight deck
+      api.data = d || api.data || null;
+      if (typeof CustomEvent === "function") root.dispatchEvent(new CustomEvent("telemetry:data", { detail: api.data }));
       if (!d) return;
       data = d;
       render(projects, data);
