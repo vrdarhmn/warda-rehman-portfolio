@@ -26,6 +26,7 @@ Project screenshots in `assets/projects/` come from each project's repository.
 ## Features
 - Projects in three tiers (in service, recent builds, earlier missions), filterable by area, each with a detail pop-up
 - Live status on each card from the public GitHub API: the latest run of its CI or pipeline, and when it was last pushed
+- 3D planets drawn on the GPU (`assets/planets.js`): each project has its own invented world (gas giants, an ocean world, ice, lava, desert, crystal) with lighting, atmosphere and shadowed rings; drag the hero planet to spin it. Without WebGL2, or where the browser has no GPU to draw with, the CSS planets stay; on a slow machine they drop to fewer pixels instead of stuttering
 - Mission control: ask about any project and get a quote from its docs, with a link to the source
 - An engineering section that names where each practice is enforced, linking to those projects
 - Command palette (`Ctrl/⌘ + K`), custom cursor, magnetic buttons, card tilt; type a question in the palette to ask mission control

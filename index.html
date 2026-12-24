@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 
 <body>
@@ -138,6 +138,7 @@
               <div class="planet-shade"></div>
             </div>
             <div class="planet-ring front"></div>
+            <canvas class="planet-gl" data-planet="hero"></canvas>
           </div>
         </div>
       </div>
@@ -286,7 +287,7 @@
 
         <div class="project-grid">
           <article class="glow-card project-tile project-card reveal" data-category="ai python" data-project="reflekt-ai" style="--planet: #dfe6ff; --planet-2: #4a52a0">
-            <div class="tile-planet"><span></span></div>
+            <div class="tile-planet"><span></span><canvas class="planet-gl" data-planet="reflekt-ai"></canvas></div>
             <p class="project-type">MISSION 04 · FINAL-YEAR PROJECT</p>
             <h3>Reflekt AI</h3>
             <p>A smart mirror you control with hand gestures: skin analysis, a workout coach that counts reps and checks form, and diet plans. Runs on a Raspberry Pi 5.</p>
@@ -297,7 +298,7 @@
             </div>
           </article>
           <article class="glow-card project-tile project-card reveal" data-category="ai python backend" data-project="pr-triage-agent" style="--planet: #ff8fd8; --planet-2: #b0306e">
-            <div class="tile-planet ringed"><span></span></div>
+            <div class="tile-planet ringed"><span></span><canvas class="planet-gl" data-planet="pr-triage-agent"></canvas></div>
             <p class="project-type">MISSION 05 · AI AGENTS / CODE REVIEW</p>
             <h3>pr-triage-agent</h3>
             <p>Reviews pull requests with the Claude Agent SDK, runs their tests in a sandbox and labels the risk. The model can raise the risk but never lower it.</p>
@@ -308,7 +309,7 @@
             </div>
           </article>
           <article class="glow-card project-tile project-card reveal" data-category="ai backend" data-project="ci-doctor-mcp" style="--planet: #ffc46b; --planet-2: #b4552a">
-            <div class="tile-planet"><span></span></div>
+            <div class="tile-planet"><span></span><canvas class="planet-gl" data-planet="ci-doctor-mcp"></canvas></div>
             <p class="project-type">MISSION 06 · MCP / DEVELOPER TOOLS</p>
             <h3>ci-doctor-mcp</h3>
             <p>An MCP server that tells Claude why a GitHub Actions build failed: the failing step, the error lines, flaky tests and a next step.</p>
@@ -319,7 +320,7 @@
             </div>
           </article>
           <article class="glow-card project-tile project-card reveal" data-category="ai python backend" data-project="grounded-qa" style="--planet: #62e6ff; --planet-2: #1d6f8f">
-            <div class="tile-planet"><span></span></div>
+            <div class="tile-planet"><span></span><canvas class="planet-gl" data-planet="grounded-qa"></canvas></div>
             <p class="project-type">MISSION 07 · AI / RAG</p>
             <h3>grounded-qa</h3>
             <p>Answers only from your documents, cites the sentences it used and refuses when they don't cover the question. CI fails if quality drops.</p>
@@ -330,7 +331,7 @@
             </div>
           </article>
           <article class="glow-card project-tile project-card reveal" data-category="ai python backend" data-project="bilingual-support-bot" style="--planet: #8dffc1; --planet-2: #1f7a55">
-            <div class="tile-planet ringed"><span></span></div>
+            <div class="tile-planet ringed"><span></span><canvas class="planet-gl" data-planet="bilingual-support-bot"></canvas></div>
             <p class="project-type">MISSION 08 · AI / CONVERSATIONAL · LIVE</p>
             <h3>Bilingual Support Bot</h3>
             <p>A shopping stylist and support chatbot that chats in English, Urdu and Roman Urdu, fills a bag and checks orders safely.</p>
@@ -341,7 +342,7 @@
             </div>
           </article>
           <article class="glow-card project-tile project-card reveal" data-category="ai python" data-project="eval-toolkit" style="--planet: #b69cff; --planet-2: #4a2fa0">
-            <div class="tile-planet"><span></span></div>
+            <div class="tile-planet"><span></span><canvas class="planet-gl" data-planet="eval-toolkit"></canvas></div>
             <p class="project-type">MISSION 09 · LLM EVALUATION</p>
             <h3>eval-toolkit</h3>
             <p>Golden-dataset evals for LLM apps that comment on each pull request and fail the check when quality drops.</p>
@@ -352,7 +353,7 @@
             </div>
           </article>
           <article class="glow-card project-tile project-card reveal" data-category="ai python" data-project="sheet-skills" style="--planet: #ffe27a; --planet-2: #9a7a1c">
-            <div class="tile-planet ringed"><span></span></div>
+            <div class="tile-planet ringed"><span></span><canvas class="planet-gl" data-planet="sheet-skills"></canvas></div>
             <p class="project-type">MISSION 10 · AI AGENTS / DATA</p>
             <h3>sheet-skills</h3>
             <p>Agent Skills for Claude that clean messy spreadsheets, reconcile bank statements and build reports, with every change logged.</p>
@@ -363,7 +364,7 @@
             </div>
           </article>
           <article class="glow-card project-tile project-card reveal" data-category="backend java" data-project="shiptrack" style="--planet: #ff8a7a; --planet-2: #8f2a3a">
-            <div class="tile-planet"><span></span></div>
+            <div class="tile-planet"><span></span><canvas class="planet-gl" data-planet="shiptrack"></canvas></div>
             <p class="project-type">MISSION 11 · BACKEND / MICROSERVICES</p>
             <h3>ShipTrack</h3>
             <p>A logistics backend: four Java microservices behind one gateway that move shipments through delivery, track drivers live and bill each delivery.</p>
@@ -593,7 +594,7 @@
     <section class="section contact-section" id="contact">
       <div class="section-shell">
         <div class="contact-card reveal">
-          <div class="contact-planet" aria-hidden="true"></div>
+          <div class="contact-planet" aria-hidden="true"><canvas class="planet-gl" data-planet="contact"></canvas></div>
           <div class="contact-index">05 / TRANSMISSION</div>
           <div class="contact-main">
             <p class="eyebrow">HAVE SOMETHING WORTH BUILDING?</p>
@@ -707,6 +708,7 @@
   </section>
 
   <script src="script.js?v=10"></script>
+  <script src="assets/planets.js?v=1"></script>
   <script src="assets/telemetry.js?v=1"></script>
   <script src="assets/chat/bot.js?v=1"></script>
   <script src="assets/chat/chat.js?v=1"></script>

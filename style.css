@@ -1416,3 +1416,35 @@ body.locked .chat-launcher { opacity: 0; pointer-events: none; }
   .group-head { gap: 12px; }
   .stage { grid-template-columns: 48px 1fr; }
 }
+
+/* =========================================================
+   GPU PLANETS (assets/planets.js)
+   Each canvas is centred on its planet's disc and sized by the
+   script to leave room for rings and air. A host gets .gl-on
+   after its first frame, which hides the CSS planet; without
+   WebGL2 the CSS planets stay.
+========================================================= */
+
+.planet-gl {
+  position: absolute; left: 50%; top: 50%;
+  width: 100%; height: 100%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.planet.gl-on .planet-body,
+.planet.gl-on .planet-ring,
+.tile-planet.gl-on span,
+.tile-planet.gl-on::after,
+.contact-planet.gl-on::before { display: none; }
+.contact-planet.gl-on { background: none; box-shadow: none; opacity: 1; }
+
+/* The hero planet can be spun by dragging it */
+.planet.gl-on .planet-gl[data-planet="hero"] { pointer-events: auto; cursor: grab; touch-action: pan-y; }
+.planet-gl[data-planet="hero"].dragging { cursor: grabbing; }
+
+/* A lit sphere should not turn with the card, or its light turns too */
+.project-tile:hover .tile-planet.gl-on { transform: translate(-10px, 10px) scale(1.05); }
+
+@media (max-width: 680px) {
+  .tile-planet.gl-on { opacity: 0.8; }
+}
