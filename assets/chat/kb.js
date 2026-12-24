@@ -3650,7 +3650,7 @@ window.MISSION_KB = {
    "project": "about",
    "title": "About Syeda Warda Rehman",
    "url": "#about",
-   "text": "Syeda Warda Rehman is an AI developer and Python developer based in Karachi, Pakistan, and a Computer Science student at Iqra University. Warda builds software around intelligent systems, automation and natural-language interaction, from APIs and RAG pipelines to voice interaction and computer vision. During an internship at 10Pearls, Warda built PEARLSAQI, an AQI forecasting platform for 12 Pakistani cities. The newer projects are LLM applications that ship with their own evaluations: a code-review agent, an MCP server that explains failed CI builds, question answering that cites its sources, a bilingual support chatbot, an eval toolkit and spreadsheet skills for Claude.",
+   "text": "Syeda Warda Rehman is an AI and machine learning engineer based in Karachi, Pakistan. Warda has completed a B.Sc. in Computer Science at Iqra University (CGPA 3.58), with convocation in January 2027, and is looking for graduate or junior roles as an AI engineer, machine learning engineer or Python developer. Warda builds software around intelligent systems, machine learning and natural-language interaction, from RAG pipelines and Claude agents to forecasting models and computer vision. During an internship at 10Pearls, Warda built PEARLSAQI, an AQI forecasting platform for 12 Pakistani cities. The newer projects are LLM applications that ship with their own evaluations: a code-review agent, an MCP server that explains failed CI builds, question answering that cites its sources, a bilingual support chatbot, an eval toolkit and spreadsheet skills for Claude.",
    "keywords": [
     "who",
     "warda",
@@ -3669,8 +3669,8 @@ window.MISSION_KB = {
    "kind": "note",
    "project": "about",
    "title": "Education and certification",
-   "url": "#journey",
-   "text": "Warda is studying for a B.Sc. in Computer Science at Iqra University, from 2022 to 2026. In 2025 Warda completed the Cloud Applied Generative AI certification from PIAIC.",
+   "url": "#experience",
+   "text": "Warda studied for a B.Sc. in Computer Science at Iqra University from 2022 to 2026 and finished with a CGPA of 3.58 out of 4.0. Convocation is in January 2027. Coursework included artificial intelligence, machine learning, computer vision, data structures and algorithms, and embedded systems. In 2025 Warda completed the Cloud Applied Generative AI certification from PIAIC.",
    "keywords": [
     "education",
     "study",
@@ -3714,7 +3714,7 @@ window.MISSION_KB = {
    "project": "about",
    "title": "Getting in touch",
    "url": "#contact",
-   "text": "The quickest way to reach Warda is by email at s.wardarehman22@gmail.com. Warda is open to opportunities working on intelligent systems, software, AI and meaningful technical problems. The code is on GitHub at github.com/vrdarhmn, and Warda is on LinkedIn at linkedin.com/in/warda-rehman22.",
+   "text": "The quickest way to reach Warda is by email at s.wardarehman22@gmail.com. Warda is looking for graduate or junior roles as an AI engineer, machine learning engineer or Python developer, and is happy to hear about projects too. The CV can be downloaded from the site. The code is on GitHub at github.com/vrdarhmn, and Warda is on LinkedIn at linkedin.com/in/warda-rehman22.",
    "keywords": [
     "contact",
     "email",

@@ -363,7 +363,7 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let w = 0, h = 0, stars = [], shooters = [], nextShooter = 0;
+  let w = 0, h = 0, stars = [], shooters = [], nextShooter = 0, figures = [];
   let lastScroll = window.scrollY, velocity = 0;
 
   // A burst of shooting stars, for finding everything on the flight deck
@@ -385,6 +385,29 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
     ctx.fillStyle = "#e9edf3";
     ctx.strokeStyle = "#e9edf3";
     ctx.lineCap = "round";
+    // Constellations: a handful of joined stars that drift a little slower than the rest
+    ctx.lineWidth = 0.8;
+    for (const f of figures) {
+      const span = h + 320;
+      let oy = (f.y - scroll * 0.025) % span;
+      if (oy < 0) oy += span;
+      oy -= 160;
+      const glow = 0.1 + 0.05 * Math.sin(t * 0.4 + f.phase);
+      ctx.globalAlpha = glow;
+      ctx.strokeStyle = "#e2b45c";
+      ctx.beginPath();
+      f.points.forEach(([px, py], i) => (i ? ctx.lineTo(f.x + px, oy + py) : ctx.moveTo(f.x + px, oy + py)));
+      ctx.stroke();
+      ctx.globalAlpha = glow * 4;
+      ctx.fillStyle = "#efc777";
+      for (const [px, py] of f.points) {
+        ctx.beginPath();
+        ctx.arc(f.x + px, oy + py, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.fillStyle = "#e9edf3";
+    ctx.strokeStyle = "#e9edf3";
     for (const s of stars) {
       let y = (s.y - scroll * s.z * 0.06) % h;
       if (y < 0) y += h;
@@ -440,6 +463,24 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
     stars = Array.from({ length: count }, () => {
       const z = Math.random();
       return { x: Math.random() * w, y: Math.random() * h, z, r: 0.35 + z * 0.75, a: 0.16 + z * 0.5, speed: 0.6 + Math.random() * 1.6, phase: Math.random() * 6.3 };
+    });
+    // Each figure is a short random walk of five or six stars, kept in the right-hand
+    // margin so it never crosses text. Narrow screens have no margin, so no figures.
+    const margin = (w - Math.min(1200, w - 48)) / 2;
+    const count2 = w >= 1320 ? 3 : 0;
+    figures = Array.from({ length: count2 }, (_, i) => {
+      const x = w - margin + 16 + Math.random() * Math.max(0, margin - 100);
+      let px = 0, py = 0, angle = Math.random() * Math.PI * 2;
+      const points = [[0, 0]];
+      const n = 4 + Math.floor(Math.random() * 2);
+      for (let k = 0; k < n; k++) {
+        angle += (Math.random() - 0.5) * 1.6;
+        const step = 34 + Math.random() * 46;
+        px = Math.max(0, Math.min(Math.max(30, w - x - 20), px + Math.cos(angle) * step));
+        py += Math.abs(Math.sin(angle)) * step * 0.9 + 10;
+        points.push([px, py]);
+      }
+      return { x, y: (i / count2) * (h + 320) + Math.random() * 120, points, phase: Math.random() * 6.3 };
     });
     if (reduceMotion) draw(0);
   }
@@ -824,7 +865,7 @@ const launchDone = new Promise((resolve) => {
   el.style.animation = "none";
   const status = $("#launchStatus");
   const steps = ["Countdown T-3", "Countdown T-2", "Countdown T-1", "Lift-off"];
-  const timers = steps.map((text, i) => setTimeout(() => { status.textContent = text; }, i * 560));
+  const timers = steps.map((text, i) => setTimeout(() => { status.textContent = text; }, i * 290));
   let finished = false;
   function finish() {
     if (finished) return;
@@ -835,7 +876,7 @@ const launchDone = new Promise((resolve) => {
     el.classList.add("done");
     setTimeout(() => { root.classList.remove("launching"); resolve(); }, 450);
   }
-  const auto = setTimeout(finish, 2350);
+  const auto = setTimeout(finish, 1250);
   el.addEventListener("click", finish);
   window.addEventListener("keydown", finish);
 });
@@ -861,7 +902,7 @@ const revealSelectors = [
   ".engineering-section h2", ".large-copy", ".stage",
   ".id-card", ".words-panel", ".cta-bar", ".skill-panel", ".journey-summary", ".timeline-item",
   ".takeon-card", ".contact-card", ".contact-main h2",
-  ".deck-frame", ".deck-title", ".deck-sub", ".deck-tabs",
+  ".deck-frame", ".deck-tabs", ".xp-cv",
 ];
 const revealed = [...new Set($$(revealSelectors.join(",")))];
 revealed.forEach((el) => { if (!el.classList.contains("split")) el.classList.add("rv"); });
@@ -903,13 +944,13 @@ if (typed && !reduceMotion) {
 }
 
 // Karachi time, for the tracking frame, the live status line and the footer
-const clockEls = [$("#hudClock"), $("#footerClock")].filter(Boolean);
+const clockEls = [$("#hudClock"), $("#heroClock"), $("#footerClock")].filter(Boolean);
 const liveStatus = $("#liveStatus");
 const karachiTime = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
 function guessActivity(hour) {
   if (hour < 7) return "probably asleep, while the planets keep spinning";
   if (hour < 9) return "probably starting the day";
-  if (hour < 13) return "probably in class or at the desk";
+  if (hour < 13) return "probably at the desk";
   if (hour < 14) return "probably on a lunch break";
   if (hour < 18) return "probably building something";
   if (hour < 22) return "probably on a side project";
@@ -1085,12 +1126,18 @@ if (greet) {
     try { sessionStorage.setItem("greeted", "1"); } catch (e) { /* private mode */ }
   };
   if (!greeted) {
-    launchDone.then(() => setTimeout(() => {
-      const launcher = $("#chatLauncher");
-      if (!launcher || launcher.hidden || document.body.classList.contains("chat-open")) return;
-      greet.hidden = false;
-      setTimeout(dismiss, 15000);
-    }, 3500));
+    // Only once the visitor has scrolled past the first screen, so it never covers the hero
+    const onFirstScroll = () => {
+      if (window.scrollY < window.innerHeight * 0.9) return;
+      window.removeEventListener("scroll", onFirstScroll);
+      setTimeout(() => {
+        const launcher = $("#chatLauncher");
+        if (!launcher || launcher.hidden || document.body.classList.contains("chat-open")) return;
+        greet.hidden = false;
+        setTimeout(dismiss, 12000);
+      }, 1500);
+    };
+    launchDone.then(() => window.addEventListener("scroll", onFirstScroll, { passive: true }));
   }
   $("#chatGreetClose").addEventListener("click", dismiss);
   greet.querySelector(".chat-greet-text").addEventListener("click", dismiss);
@@ -1136,6 +1183,9 @@ if (contactForm) {
 
 // Scroll progress bar, and the timeline line filling as you pass it
 const progressBar = $("#scrollProgress");
+const altRuler = $("#altRuler");
+const altLabel = $("#altLabel");
+const altSections = $$("main > section").map((sec) => ({ sec, num: sec.querySelector(".section-tag span")?.textContent.trim() || "" }));
 const timeline = $(".timeline");
 const markers = $$(".timeline-marker");
 let scrollQueued = false;
@@ -1143,6 +1193,12 @@ function updateScrollParts() {
   scrollQueued = false;
   const max = document.documentElement.scrollHeight - window.innerHeight;
   if (progressBar) progressBar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+  if (altRuler && altRuler.getClientRects().length) {
+    altRuler.style.setProperty("--alt", (max > 0 ? window.scrollY / max : 0).toFixed(4));
+    let num = "";
+    for (const { sec, num: n } of altSections) if (sec.getBoundingClientRect().top < window.innerHeight * 0.4) num = n;
+    if (altLabel.textContent !== num) altLabel.textContent = num;
+  }
   if (!timeline) return;
   const line = window.innerHeight * 0.65;
   if (reduceMotion) {
@@ -1303,7 +1359,7 @@ window.addEventListener("keydown", (event) => {
           row("Builds", builds
             ? el("button", { class: "dk-link", type: "button", text: builds, onclick: () => show("builds") })
             : gh ? el("span", { class: "dk-dim", text: "No recent runs" }) : waiting()),
-          row("Status", el("span", { class: "go", text: "Open to internships, roles and projects" })),
+          row("Status", el("span", { class: "go", text: "Open to graduate and junior roles" })),
         ]),
         el("div", { class: "dk-actions" }, [
           el("button", { class: "button button-primary", type: "button", text: "Copy my email", onclick: copyEmail }),
@@ -1405,11 +1461,11 @@ window.addEventListener("keydown", (event) => {
       const rows = summary ? summary.cloneNode(true) : null;
       if (rows) rows.className = "id-rows";
       return [
-        el("p", { class: "dk-lead", text: "The short version. About and Journey have the full story." }),
+        el("p", { class: "dk-lead", text: "The short version. Experience and About have the full story." }),
         rows,
         el("div", { class: "dk-actions" }, [
-          el("button", { class: "button button-primary", type: "button", text: "Read about me", onclick: () => go("#about") }),
-          el("button", { class: "button button-secondary", type: "button", text: "See the journey", onclick: () => go("#journey") }),
+          el("button", { class: "button button-primary", type: "button", text: "See my experience", onclick: () => go("#experience") }),
+          el("button", { class: "button button-secondary", type: "button", text: "Read about me", onclick: () => go("#about") }),
         ]),
       ];
     },
