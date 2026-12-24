@@ -30,12 +30,13 @@ Project screenshots in `assets/projects/` come from each project's repository.
 - Mission control: ask about any project and get a quote from its docs, with a link to the source
 - A launch countdown on the first page load of a visit (click or any key skips it), a live Karachi status line under the hero planet, and moons you can click to light up the missions that use that tool
 - "What I can take on": four kinds of work, each linked to the projects that already do it
-- A contact form that opens the visitor's own email app with the message filled in; nothing is sent from the page
+- A flight deck to explore: an illustration drawn with Figma, where the robot blinks, the chart draws itself, code types and steam rises. Ten spots on it open short cards that lead to the rest of the site, and finding all ten sets off a shower of shooting stars
+- A contact form that opens the visitor's own email app with the message filled in; nothing is sent from the page. A small rocket lifts off when it opens, and typing "launch" anywhere on the page sends up three more
 - Optional sound: soft ticks on hover and click, synthesized in the browser and off until the visitor turns them on
 - An engineering section that names where each practice is enforced, linking to those projects
 - Command palette (`Ctrl/⌘ + K`); type a question in the palette to ask mission control
 - One typeface (Archivo, wide cut for headings) and one gold accent on flat panels
-- Motion: headings rise word by word, sections slide in as you scroll, the timeline fills as you pass it, and constellations draw themselves. All of it is off for visitors who ask for reduced motion
+- Motion: headings rise word by word, sections slide in as you scroll, the timeline fills as you pass it, and constellations draw themselves. Stars stretch into streaks when you scroll fast, and project cards settle back in when you change the filter. All of it is off for visitors who ask for reduced motion
 - Link previews (Open Graph image and tags) and structured data for search engines
 - Fully responsive, keyboard accessible, respects `prefers-reduced-motion`
 

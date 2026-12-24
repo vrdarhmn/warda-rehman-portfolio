@@ -364,19 +364,43 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const ctx = canvas.getContext("2d");
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   let w = 0, h = 0, stars = [], shooters = [], nextShooter = 0;
+  let lastScroll = window.scrollY, velocity = 0;
+
+  // A burst of shooting stars, for finding everything on the flight deck
+  window.__starBurst = (count = 7) => {
+    if (reduceMotion) return;
+    for (let i = 0; i < count; i++) {
+      shooters.push({ x: w * (0.3 + Math.random() * 0.7), y: Math.random() * h * 0.5, vx: -(8 + Math.random() * 5), vy: 2.6 + Math.random() * 2, life: -i * 6, max: 60 });
+    }
+  };
 
   function draw(now) {
     ctx.clearRect(0, 0, w, h);
     const scroll = reduceMotion ? 0 : window.scrollY;
     const t = reduceMotion ? 0 : now / 1000;
+    // Fast scrolling stretches the stars into streaks, nearer stars more
+    velocity = velocity * 0.82 + (scroll - lastScroll) * 0.18;
+    lastScroll = scroll;
+    const speed = Math.min(Math.abs(velocity), 90);
     ctx.fillStyle = "#e9edf3";
+    ctx.strokeStyle = "#e9edf3";
+    ctx.lineCap = "round";
     for (const s of stars) {
       let y = (s.y - scroll * s.z * 0.06) % h;
       if (y < 0) y += h;
       ctx.globalAlpha = s.a * (0.7 + 0.3 * Math.sin(t * s.speed + s.phase));
-      ctx.beginPath();
-      ctx.arc(s.x, y, s.r, 0, Math.PI * 2);
-      ctx.fill();
+      const streak = speed * s.z * 1.6;
+      if (streak > 2) {
+        ctx.lineWidth = s.r * 1.6;
+        ctx.beginPath();
+        ctx.moveTo(s.x, y);
+        ctx.lineTo(s.x, y + Math.sign(velocity) * streak);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(s.x, y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     if (!reduceMotion) {
@@ -387,7 +411,9 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
       shooters = shooters.filter((m) => m.life < m.max);
       ctx.lineWidth = 1.2;
       for (const m of shooters) {
-        m.life++; m.x += m.vx; m.y += m.vy;
+        m.life++;
+        if (m.life < 0) continue;
+        m.x += m.vx; m.y += m.vy;
         const fade = Math.max(0, 1 - m.life / m.max);
         const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 14, m.y - m.vy * 14);
         grad.addColorStop(0, `rgba(233, 237, 243, ${fade * 0.9})`);
@@ -507,6 +533,16 @@ filters.forEach((btn) => {
       group.hidden = !group.querySelector(".project-card:not(.hidden)");
     });
     emptyState.hidden = shown > 0;
+    if (!reduceMotion) {
+      let n = 0;
+      cards.forEach((card) => {
+        if (card.classList.contains("hidden")) return;
+        card.classList.remove("pop");
+        void card.offsetWidth;
+        card.style.setProperty("--pd", `${Math.min(n++, 10) * 45}ms`);
+        card.classList.add("pop");
+      });
+    }
   });
 });
 
@@ -995,8 +1031,12 @@ if (words) {
     click: () => tone(1250, 0.07, 0.035, 0, 880),
     hover: () => tone(2100, 0.04, 0.01),
     chime: () => { tone(660, 0.14, 0.05); tone(990, 0.2, 0.05, 0.09); },
+    launch: () => { tone(220, 1.1, 0.05, 0, 55); tone(110, 1.3, 0.04, 0.05, 40); },
+    found: () => { tone(880, 0.1, 0.035); tone(1320, 0.16, 0.035, 0.07); },
+    win: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.22, 0.045, i * 0.1)); },
   };
   const play = (name) => { if (on && armed) sounds[name](); };
+  window.__sfx = play;
 
   function render() {
     toggle.setAttribute("aria-pressed", String(on));
@@ -1075,6 +1115,7 @@ if (contactForm) {
     }
     const subject = name ? `${topic}, from ${name}` : topic;
     const signed = name ? `${body}\n\n${name}` : body;
+    launchRocket(contactForm.querySelector('button[type="submit"]'));
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(signed)}`;
     note.textContent = "Your email app should open with this filled in.";
   });
@@ -1117,3 +1158,175 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 window.addEventListener("resize", updateScrollParts);
 updateScrollParts();
+
+
+/* =========================================================
+   TOAST AND ROCKET
+========================================================= */
+
+const toastEl = $("#toast");
+let toastTimer = 0;
+// Messages are the site's own text, never anything a visitor typed
+function showToast(html, ms = 3400) {
+  if (!toastEl) return;
+  toastEl.innerHTML = html;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), ms);
+}
+
+const ROCKET_SVG = `<svg viewBox="0 0 44 88" aria-hidden="true">
+  <path class="flame" d="M15 63 Q22 94 29 63 Z" fill="#e2b45c" />
+  <path class="flame" d="M17.5 63 Q22 80 26.5 63 Z" fill="#efe6d2" />
+  <path d="M22 4 C33 16 34 38 30 62 H14 C10 38 11 16 22 4 Z" fill="#efe6d2" stroke="#06090f" stroke-width="2" />
+  <path d="M14 44 L5 62 L14 60 Z M30 44 L39 62 L30 60 Z" fill="#3d5f82" stroke="#06090f" stroke-width="2" stroke-linejoin="round" />
+  <circle cx="22" cy="29" r="6" fill="#121925" stroke="#7cc7e8" stroke-width="2.5" />
+  <path d="M15.5 13 H28.5" stroke="#e2b45c" stroke-width="3" stroke-linecap="round" />
+</svg>`;
+
+function launchRocket(fromEl) {
+  if (reduceMotion) return;
+  // Leaves from a button, or from a spot on screen given as { left, top, width }
+  const box = fromEl?.getBoundingClientRect ? fromEl.getBoundingClientRect() : (fromEl || { left: window.innerWidth / 2 - 22, top: window.innerHeight - 40, width: 44 });
+  const rocket = document.createElement("div");
+  rocket.className = "rocket";
+  rocket.innerHTML = ROCKET_SVG;
+  rocket.style.left = `${box.left + box.width / 2 - 22}px`;
+  rocket.style.top = `${box.top - 80}px`;
+  rocket.style.setProperty("--drift", `${Math.round((Math.random() - 0.3) * 140)}px`);
+  document.body.appendChild(rocket);
+  if (window.__sfx) window.__sfx("launch");
+  rocket.addEventListener("animationend", (event) => { if (event.target === rocket) rocket.remove(); });
+}
+
+// Easter egg: type "launch" anywhere outside a text box
+let typedKeys = "";
+window.addEventListener("keydown", (event) => {
+  if (event.target.closest("input, textarea, select, [contenteditable]") || event.key.length !== 1) return;
+  typedKeys = (typedKeys + event.key.toLowerCase()).slice(-6);
+  if (typedKeys !== "launch") return;
+  typedKeys = "";
+  [0, 260, 520].forEach((delay, i) => setTimeout(() => launchRocket({
+    left: window.innerWidth * (0.3 + i * 0.2) - 22, top: window.innerHeight + 60, width: 44,
+  }), delay));
+  showToast("<b>Lift-off.</b> You found the secret launch code.");
+});
+
+
+/* =========================================================
+   FLIGHT DECK
+   Ten spots on the Figma artwork. Each opens a card; the count
+   of spots found lasts for the visit.
+========================================================= */
+
+(function flightDeck() {
+  const stage = $("#deckStage");
+  if (!stage) return;
+  const pop = $("#deckPop");
+  const spots = $$(".deck-spot", stage);
+  const goBtn = $("#deckPopGo");
+  const progress = $(".deck-progress");
+  const smooth = reduceMotion ? "auto" : "smooth";
+  const goTo = (selector) => { closePop(); $(selector).scrollIntoView({ behavior: smooth }); };
+  const soundOn = () => $("#sfxToggle")?.getAttribute("aria-pressed") === "true";
+
+  const info = {
+    planet: { title: "Missions and their worlds", text: "My recent builds each get an invented planet, from gas giants to a crystal world. Hover a card to spin its planet.", go: "See the missions", run: () => goTo("#work") },
+    moon: { title: "Skills as constellations", text: "The tools I use, grouped the way they work together: AI, programming, backends, vision and dev tools.", go: "See my skills", run: () => goTo("#skills") },
+    robot: { title: "Mission control", text: "A chat that answers questions about my projects by quoting their docs. It runs in your browser.", go: "Ask it something", run: () => { closePop(); if (window.openMissionChat) window.openMissionChat(); } },
+    chart: { title: "Checked before every launch", text: "Four checks I hold my AI projects to, each enforced in code: evals in CI, cited answers, sandboxes and blind test sets.", go: "See the checks", run: () => goTo(".engineering-section") },
+    code: { title: "The source code", text: "Nine of my missions are open source, and their cards show live build status from GitHub.", go: "Open GitHub ↗", run: () => { closePop(); window.open("https://github.com/vrdarhmn", "_blank", "noopener"); } },
+    checklist: { title: "What I can take on", text: "Answers with sources, agents, evals and backends, each linked to a project that already does it.", go: "See the list", run: () => goTo("#services") },
+    mug: { title: "Karachi time", text: () => { const time = karachiTime.format(new Date()); return `It's ${time.slice(0, 5)} in Karachi. I'm ${guessActivity(Number(time.slice(0, 2))).split(",")[0]}. I reply to every message.`; }, go: "Say hello", run: () => goTo("#contact") },
+    notebook: { title: "The crew record", text: "Who's flying: a Computer Science student in Karachi who builds AI that shows its work.", go: "Read about me", run: () => goTo("#about") },
+    headset: { title: "Sound", text: "Soft clicks and hover ticks, made in your browser. Off until you turn them on.", go: () => (soundOn() ? "Turn sound off" : "Turn sound on"), run: () => { $("#sfxToggle")?.click(); goBtn.textContent = soundOn() ? "Turn sound off" : "Turn sound on"; } },
+    chair: { title: "The pilot's seat is open", text: "I'm open to internships, roles and projects. Tell me what you're working on.", go: "Get in touch", run: () => goTo("#contact") },
+  };
+  const keys = spots.map((s) => s.dataset.spot);
+
+  let found = new Set();
+  try { found = new Set(JSON.parse(sessionStorage.getItem("deckFound") || "[]").filter((k) => keys.includes(k))); } catch (e) { /* private mode */ }
+  let celebrated = found.size === keys.length;
+
+  function renderCount() {
+    $("#deckFound").textContent = String(found.size);
+    $("#deckBar").style.transform = `scaleX(${found.size / keys.length})`;
+    progress.classList.toggle("done", found.size === keys.length);
+    spots.forEach((s) => s.classList.toggle("found", found.has(s.dataset.spot)));
+  }
+  renderCount();
+
+  let current = null;
+  function openPop(spot) {
+    const key = spot.dataset.spot;
+    const data = info[key];
+    current = spot;
+    spots.forEach((s) => s.classList.toggle("open", s === spot));
+    $("#deckPopTitle").textContent = data.title;
+    $("#deckPopText").textContent = typeof data.text === "function" ? data.text() : data.text;
+    goBtn.textContent = typeof data.go === "function" ? data.go() : data.go;
+    pop.hidden = false;
+    placePop(spot);
+    goBtn.focus({ preventScroll: true });
+
+    if (!found.has(key)) {
+      found.add(key);
+      try { sessionStorage.setItem("deckFound", JSON.stringify([...found])); } catch (e) { /* private mode */ }
+      renderCount();
+      if (found.size === keys.length && !celebrated) {
+        celebrated = true;
+        if (window.__sfx) window.__sfx("win");
+        if (window.__starBurst) window.__starBurst(9);
+        showToast("<b>All systems go.</b> You found everything on the flight deck.", 4200);
+      } else if (window.__sfx) window.__sfx("found");
+      $("#deckPopKicker").textContent = `New find, ${found.size} of ${keys.length}`;
+    } else {
+      $("#deckPopKicker").textContent = `Found, ${found.size} of ${keys.length}`;
+    }
+  }
+
+  function placePop(spot) {
+    if (window.matchMedia("(max-width: 680px)").matches) {
+      pop.style.left = pop.style.top = "";
+      return;
+    }
+    const sr = stage.getBoundingClientRect();
+    const br = spot.getBoundingClientRect();
+    const x = br.left - sr.left + br.width / 2;
+    const y = br.top - sr.top + br.height / 2;
+    const pw = pop.offsetWidth;
+    const ph = pop.offsetHeight;
+    let left = x < sr.width * 0.55 ? x + 28 : x - pw - 28;
+    let top = y - ph / 2;
+    left = Math.max(12, Math.min(sr.width - pw - 12, left));
+    top = Math.max(12, Math.min(sr.height - ph - 12, top));
+    pop.style.left = `${left}px`;
+    pop.style.top = `${top}px`;
+  }
+
+  function closePop(returnFocus) {
+    if (pop.hidden) return;
+    pop.hidden = true;
+    spots.forEach((s) => s.classList.remove("open"));
+    if (returnFocus && current) current.focus({ preventScroll: true });
+    current = null;
+  }
+
+  spots.forEach((spot) => spot.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (current === spot) closePop(false);
+    else openPop(spot);
+  }));
+  goBtn.addEventListener("click", () => current && info[current.dataset.spot].run());
+  $("#deckPopClose").addEventListener("click", () => closePop(true));
+  document.addEventListener("click", (event) => {
+    if (!pop.hidden && !pop.contains(event.target) && !event.target.closest(".deck-spot")) closePop(false);
+  });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") closePop(true); });
+  window.addEventListener("resize", () => { if (current) placePop(current); });
+
+  // The artwork only moves while it's on screen
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => stage.classList.toggle("live", entry.isIntersecting), { threshold: 0.1 }).observe(stage);
+  }
+})();
