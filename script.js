@@ -353,16 +353,39 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 /* =========================================================
    STARFIELD (canvas)
+   A still field of white stars. It moves only when the page
+   scrolls, nearer stars a little faster, and stays still for
+   anyone who asks for reduced motion.
 ========================================================= */
 
 (function starfield() {
   const canvas = document.getElementById("starfield");
+  if (!canvas) return;
   const ctx = canvas.getContext("2d");
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const palette = ["#ffffff", "#cfd8ff", "#b69cff", "#62e6ff", "#ffe6c4"];
-  let w, h, stars = [], shooters = [], sparks = [];
-  const fine = window.matchMedia("(pointer: fine)").matches;
-  let mouseX = 0, mouseY = 0, scrollY = window.scrollY;
+  let w = 0, h = 0, stars = [], queued = false;
+
+  function draw() {
+    queued = false;
+    ctx.clearRect(0, 0, w, h);
+    const scroll = reduceMotion ? 0 : window.scrollY;
+    ctx.fillStyle = "#e9edf3";
+    for (const s of stars) {
+      let y = (s.y - scroll * s.z * 0.06) % h;
+      if (y < 0) y += h;
+      ctx.globalAlpha = s.a;
+      ctx.beginPath();
+      ctx.arc(s.x, y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(draw);
+  }
 
   function resize() {
     w = window.innerWidth;
@@ -370,135 +393,29 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(420, Math.floor((w * h) / 4200));
-    stars = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      z: Math.random() * 0.9 + 0.1,             // depth: 0.1 far → 1 near
-      r: Math.random() * 1.3 + 0.2,
-      c: palette[Math.floor(Math.random() * palette.length)],
-      t: Math.random() * Math.PI * 2,
-      s: Math.random() * 0.02 + 0.005
-    }));
-  }
-
-  function spawnShooter() {
-    shooters.push({
-      x: Math.random() * w * 0.8 + w * 0.2,
-      y: Math.random() * h * 0.4,
-      vx: -(Math.random() * 6 + 6),
-      vy: Math.random() * 3 + 2.5,
-      life: 0,
-      max: 60 + Math.random() * 30
+    const count = Math.min(160, Math.floor((w * h) / 9000));
+    stars = Array.from({ length: count }, () => {
+      const z = Math.random();
+      return { x: Math.random() * w, y: Math.random() * h, z, r: 0.35 + z * 0.7, a: 0.14 + z * 0.42 };
     });
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    const px = (mouseX / w - 0.5) * 20;
-    const py = (mouseY / h - 0.5) * 20;
-
-    for (const s of stars) {
-      s.t += s.s;
-      const alpha = 0.45 + Math.sin(s.t) * 0.4;
-      let x = s.x - px * s.z;
-      let y = (s.y - scrollY * s.z * 0.15 - py * s.z) % h;
-      if (y < 0) y += h;
-      ctx.globalAlpha = Math.max(0.05, alpha) * (0.4 + s.z * 0.6);
-      ctx.fillStyle = s.c;
-      ctx.beginPath();
-      ctx.arc(x, y, s.r * (0.6 + s.z), 0, Math.PI * 2);
-      ctx.fill();
-      if (s.r > 1.25 && s.z > 0.7) {
-        ctx.globalAlpha *= 0.25;
-        ctx.beginPath();
-        ctx.arc(x, y, s.r * 4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    ctx.globalAlpha = 1;
-    shooters = shooters.filter((m) => m.life < m.max);
-    for (const m of shooters) {
-      m.life++;
-      m.x += m.vx;
-      m.y += m.vy;
-      const fade = 1 - m.life / m.max;
-      const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 12, m.y - m.vy * 12);
-      grad.addColorStop(0, `rgba(255,255,255,${fade})`);
-      grad.addColorStop(1, "rgba(98,230,255,0)");
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(m.x, m.y);
-      ctx.lineTo(m.x - m.vx * 12, m.y - m.vy * 12);
-      ctx.stroke();
-    }
-
-    sparks = sparks.filter((p) => p.life < p.max);
-    for (const p of sparks) {
-      p.life++; p.x += p.vx; p.y += p.vy;
-      // max can be fractional, so the last frame can overshoot: a negative radius makes arc() throw and stops the starfield
-      const f = Math.max(0, 1 - p.life / p.max);
-      ctx.globalAlpha = f;
-      ctx.fillStyle = p.c;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r * f + 0.2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalAlpha = f * 0.25;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r * 3 * f, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-
-    if (Math.random() < 0.004) spawnShooter();
-    requestAnimationFrame(draw);
+    schedule();
   }
 
   resize();
   window.addEventListener("resize", resize);
-  window.addEventListener("mousemove", (e) => {
-    const dx = e.clientX - mouseX, dy = e.clientY - mouseY;
-    mouseX = e.clientX; mouseY = e.clientY;
-    if (fine && dx * dx + dy * dy > 40 && sparks.length < 80) {
-      sparks.push({
-        x: mouseX, y: mouseY,
-        vx: (Math.random() - 0.5) * 0.8, vy: Math.random() * 0.6 + 0.2,
-        life: 0, max: 40 + Math.random() * 25,
-        r: Math.random() * 1.6 + 0.6,
-        c: palette[2 + Math.floor(Math.random() * 3)]
-      });
-    }
-  });
-  window.addEventListener("scroll", () => { scrollY = window.scrollY; }, { passive: true });
-
-  if (reduceMotion) {
-    // Single static frame
-    const raf = window.requestAnimationFrame;
-    window.requestAnimationFrame = () => 0;
-    draw();
-    window.requestAnimationFrame = raf;
-  } else {
-    draw();
-  }
+  window.addEventListener("scroll", schedule, { passive: true });
 })();
 
 /* =========================================================
-   HEADER, PROGRESS, ACTIVE NAV
+   HEADER AND ACTIVE NAV
 ========================================================= */
 
 const header = $("#siteHeader");
-const progress = $("#scrollProgress");
 const navLinks = $$(".desktop-nav a");
 const sections = navLinks.map((a) => $(a.getAttribute("href"))).filter(Boolean);
 
 function onScroll() {
-  const y = window.scrollY;
-  header.classList.toggle("scrolled", y > 30);
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
-
+  header.classList.toggle("scrolled", window.scrollY > 20);
   let current = "";
   for (const sec of sections) {
     if (sec.getBoundingClientRect().top < window.innerHeight * 0.4) current = sec.id;
@@ -522,95 +439,6 @@ function setMobileNav(open) {
 }
 mobileBtn.addEventListener("click", () => setMobileNav(!mobileNav.classList.contains("open")));
 $$("a", mobileNav).forEach((a) => a.addEventListener("click", () => setMobileNav(false)));
-
-/* =========================================================
-   REVEAL ON SCROLL
-========================================================= */
-
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-);
-$$(".reveal").forEach((el) => revealObserver.observe(el));
-
-/* =========================================================
-   CUSTOM CURSOR + MAGNETIC BUTTONS
-========================================================= */
-
-if (window.matchMedia("(pointer: fine)").matches && !reduceMotion) {
-  const dot = $(".cursor-dot");
-  const ring = $(".cursor-ring");
-  let rx = 0, ry = 0, tx = 0, ty = 0;
-
-  window.addEventListener("mousemove", (e) => {
-    tx = e.clientX;
-    ty = e.clientY;
-    dot.style.transform = `translate(${tx}px, ${ty}px) translate(-50%, -50%)`;
-    document.body.classList.add("has-cursor");
-  });
-  document.addEventListener("mouseleave", () => document.body.classList.remove("has-cursor"));
-
-  (function follow() {
-    rx += (tx - rx) * 0.18;
-    ry += (ty - ry) * 0.18;
-    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
-    requestAnimationFrame(follow);
-  })();
-
-  $$("a, button, .project-card").forEach((el) => {
-    el.addEventListener("mouseenter", () => ring.classList.add("hover"));
-    el.addEventListener("mouseleave", () => ring.classList.remove("hover"));
-  });
-
-  $$(".magnetic").forEach((el) => {
-    el.addEventListener("mousemove", (e) => {
-      const r = el.getBoundingClientRect();
-      const x = e.clientX - r.left - r.width / 2;
-      const y = e.clientY - r.top - r.height / 2;
-      el.style.transform = `translate(${x * 0.2}px, ${y * 0.3}px)`;
-    });
-    el.addEventListener("mouseleave", () => { el.style.transform = ""; });
-  });
-
-  // Spotlight on featured card
-  const featured = $(".featured-project");
-  featured.addEventListener("mousemove", (e) => {
-    const r = featured.getBoundingClientRect();
-    featured.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    featured.style.setProperty("--my", `${e.clientY - r.top}px`);
-  });
-
-  // Subtle 3D tilt on tiles
-  $$(".project-tile").forEach((tile) => {
-    tile.addEventListener("mousemove", (e) => {
-      const r = tile.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      tile.style.transform = `perspective(900px) rotateX(${-y * 5}deg) rotateY(${x * 6}deg) translateY(-4px)`;
-    });
-    tile.addEventListener("mouseleave", () => { tile.style.transform = ""; });
-  });
-}
-
-/* =========================================================
-   HERO ORBIT PARALLAX
-========================================================= */
-
-const orbit = $(".hero-orbit");
-if (orbit && !reduceMotion) {
-  window.addEventListener("mousemove", (e) => {
-    const x = (e.clientX / window.innerWidth - 0.5) * 18;
-    const y = (e.clientY / window.innerHeight - 0.5) * 18;
-    orbit.style.transform = `translate(${x}px, ${y}px)`;
-  });
-}
 
 /* =========================================================
    ZEN TYPING DEMO (commands from the Zen README)
@@ -845,65 +673,6 @@ copyBtn.addEventListener("click", async () => {
 });
 
 $("#currentYear").textContent = new Date().getFullYear();
-
-
-/* =========================================================
-   LAUNCH INTRO (first visit per session)
-========================================================= */
-
-(function launchIntro() {
-  const el = document.getElementById("launch");
-  if (!el) return;
-  const hide = () => { el.style.display = "none"; };
-  if (reduceMotion || sessionStorage.getItem("launched")) {
-    hide();
-    return;
-  }
-  document.body.classList.add("locked");
-  let finished = false;
-  const finish = () => {
-    if (finished) return;
-    finished = true;
-    el.classList.add("done");
-    document.body.classList.remove("locked");
-    sessionStorage.setItem("launched", "1");
-    setTimeout(hide, 900);
-  };
-  const start = performance.now();
-  window.addEventListener("load", () => setTimeout(finish, Math.max(0, 1300 - (performance.now() - start))));
-  setTimeout(finish, 3500); // safety net if load is slow
-})();
-
-/* =========================================================
-   CURSOR-FOLLOWING CARD GLOW
-========================================================= */
-
-$$(".glow-card").forEach((card) => {
-  card.addEventListener("pointermove", (e) => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty("--gx", `${e.clientX - r.left}px`);
-    card.style.setProperty("--gy", `${e.clientY - r.top}px`);
-  });
-});
-
-/* =========================================================
-   CREW ID CARD: 3D tilt + holographic sheen
-========================================================= */
-
-const idCard = $(".id-card");
-if (idCard && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
-  idCard.addEventListener("pointermove", (e) => {
-    const r = idCard.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    idCard.style.transform = `rotateX(${-y * 12}deg) rotateY(${x * 14}deg)`;
-    idCard.style.setProperty("--holo", `${(x + 0.5) * 100}%`);
-  });
-  idCard.addEventListener("pointerleave", () => {
-    idCard.style.transform = "";
-    idCard.style.setProperty("--holo", "100%");
-  });
-}
 
 
 /* =========================================================

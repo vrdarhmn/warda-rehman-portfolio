@@ -1,6 +1,6 @@
 # Syeda Warda Rehman — Portfolio
 
-A space-themed personal portfolio: animated starfield with parallax and shooting stars, an orbiting "planet" hero, projects presented as missions, skills as constellations and a flight-path timeline. Each project card shows its **live build status** from GitHub, and **mission control**, a chat in the corner, answers questions about the projects by quoting their docs.
+A space-themed personal portfolio with a flat, quiet design: a still starfield, an orbiting planet hero, projects presented as missions, skills as constellations and a flight-path timeline. Each project card shows its **live build status** from GitHub, and **mission control**, a chat in the corner, answers questions about the projects by quoting their docs.
 
 Live: https://vrdarhmn.github.io/warda-rehman-portfolio/
 
@@ -29,7 +29,8 @@ Project screenshots in `assets/projects/` come from each project's repository.
 - 3D planets drawn on the GPU (`assets/planets.js`): each project has its own invented world (gas giants, an ocean world, ice, lava, desert, crystal) with lighting, atmosphere and shadowed rings; drag the hero planet to spin it. Without WebGL2, or where the browser has no GPU to draw with, the CSS planets stay; on a slow machine they drop to fewer pixels instead of stuttering
 - Mission control: ask about any project and get a quote from its docs, with a link to the source
 - An engineering section that names where each practice is enforced, linking to those projects
-- Command palette (`Ctrl/⌘ + K`), custom cursor, magnetic buttons, card tilt; type a question in the palette to ask mission control
+- Command palette (`Ctrl/⌘ + K`); type a question in the palette to ask mission control
+- One typeface (Archivo, wide cut for headings) and one accent colour on flat panels; motion is kept to the planets and to what a visitor does
 - Link previews (Open Graph image and tags) and structured data for search engines
 - Fully responsive, keyboard accessible, respects `prefers-reduced-motion`
 

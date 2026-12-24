@@ -146,7 +146,7 @@
     const value = document.querySelector("[data-last-push]");
     const label = document.querySelector("[data-last-push-label]");
     if (last && value && label) {
-      label.textContent = "LAST PUSH";
+      label.textContent = "Last push";
       value.textContent = ago(last, now);
     }
   }

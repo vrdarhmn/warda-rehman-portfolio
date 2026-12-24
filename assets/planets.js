@@ -25,12 +25,12 @@
      spin in radians a second, bump strength, type parameter, and the planet radius as a
      fraction of half the canvas. */
   const PRESETS = {
-    // Hero: a violet giant whose rings lie in the same plane as the moons' orbits
+    // Hero: a slate-blue and cream giant whose rings lie in the same plane as the moons' orbits
     hero: {
       type: GAS, seed: 1.7, param: 7.5,
-      pal: ["#1a0c4a", "#4a2ab4", "#9b7dff", "#efe4ff", "#62e6ff"], accent: "#ffb8ea",
-      atmo: "#9a86ff", atmoParams: [0.9, 0.16], ring: [1.36, 2.02, 0.9, 0.6],
-      ringPal: ["#7fe3ff", "#c9b8ff", "#ff9fdc"], incline: 22, roll: 16, spin: 0.055, bump: 0.05, scale: 1 / 2.2,
+      pal: ["#0f1c2e", "#3d5f82", "#9db7cc", "#efe6d2", "#c9a46a"], accent: "#fff4e0",
+      atmo: "#a9c8e6", atmoParams: [0.8, 0.15], ring: [1.36, 2.02, 0.9, 0.6],
+      ringPal: ["#efe3c8", "#c4a877", "#7c8ba0"], incline: 22, roll: 16, spin: 0.055, bump: 0.05, scale: 1 / 2.2,
     },
     // Reflekt AI: a cracked ice world
     "reflekt-ai": {
@@ -39,12 +39,12 @@
       atmo: "#cfe8ff", atmoParams: [0.5, 0.1], ring: null,
       incline: 14, roll: -12, spin: 0.05, bump: 0.08, scale: 1 / 1.25,
     },
-    // pr-triage-agent: a rose giant with a pink-violet ring
+    // pr-triage-agent: a coral giant with a pale ring
     "pr-triage-agent": {
       type: GAS, seed: 7.3, param: 6.0,
-      pal: ["#3b0827", "#9e1f5c", "#ff74ba", "#ffd9ee", "#7b2c8f"], accent: "#fff2fa",
-      atmo: "#ff8fd8", atmoParams: [0.75, 0.14], ring: [1.4, 1.98, 0.75, 0.55],
-      ringPal: ["#ffc2e6", "#ff8fd8", "#b69cff"], incline: 18, roll: -20, spin: 0.06, bump: 0.04, scale: 1 / 2.2,
+      pal: ["#3a0f14", "#a3333f", "#f08a7e", "#ffe0d4", "#8a4a2a"], accent: "#fff3ec",
+      atmo: "#ff9a8a", atmoParams: [0.7, 0.14], ring: [1.4, 1.98, 0.75, 0.55],
+      ringPal: ["#ffd9cc", "#e3a08f", "#b9a58c"], incline: 18, roll: -20, spin: 0.06, bump: 0.04, scale: 1 / 2.2,
     },
     // ci-doctor-mcp: an amber desert with dunes and craters
     "ci-doctor-mcp": {
@@ -67,11 +67,11 @@
       atmo: "#8dffc1", atmoParams: [0.8, 0.14], ring: [1.5, 1.86, 0.45, 0.5],
       ringPal: ["#d8ffe9", "#8dffc1", "#62e6ff"], incline: 24, roll: 18, spin: 0.05, bump: 0.1, scale: 1 / 2.2,
     },
-    // eval-toolkit: a crystal world with glowing veins
+    // eval-toolkit: a teal crystal world with gold veins
     "eval-toolkit": {
       type: CRYSTAL, seed: 3.3, param: 0,
-      pal: ["#12062b", "#3a1a7c", "#8b5ef2", "#e6d9ff", "#ffffff"], accent: "#ff8fd8",
-      atmo: "#b69cff", atmoParams: [0.65, 0.12], ring: null,
+      pal: ["#06171c", "#0f4650", "#2e9c95", "#cdeee6", "#ffffff"], accent: "#f2b84f",
+      atmo: "#6fd2c4", atmoParams: [0.6, 0.12], ring: null,
       incline: 16, roll: -14, spin: 0.04, bump: 0.1, scale: 1 / 1.25,
     },
     // sheet-skills: a gold storm giant with a steep, thin ring
@@ -91,8 +91,8 @@
     // Contact: a deep-blue giant rising from the corner of the card
     contact: {
       type: GAS, seed: 2.2, param: 5.0,
-      pal: ["#060a2b", "#1c2c8c", "#4b6ad8", "#a9dbff", "#62e6ff"], accent: "#e3f6ff",
-      atmo: "#7fd4ff", atmoParams: [1.0, 0.1], ring: null,
+      pal: ["#050c18", "#16365e", "#3f73a8", "#b4d6ee", "#c9a46a"], accent: "#eef6ff",
+      atmo: "#86bde6", atmoParams: [1.0, 0.1], ring: null,
       incline: 12, roll: -6, spin: 0.02, bump: 0.03, scale: 1 / 1.22,
       light: [0.32, 0.6, -0.74], // lit from behind and the right: a dark world with a bright crescent away from the text
     },
