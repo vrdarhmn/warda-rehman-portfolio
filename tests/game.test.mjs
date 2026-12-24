@@ -13,7 +13,7 @@ const rad = (deg) => (deg * Math.PI) / 180;
 
 // One known three-star shot per mission (angle in degrees, power), found by a
 // search over angles and powers. Moving a planet or a shard can break one.
-const THREE_STAR = [[-44.68, 0.35], [-55.02, 0.425], [-59.53, 1], [87.84, 0.475], [38.09, 0.975], [53.71, 0.475], [19.91, 1], [59.54, 0.625]];
+const THREE_STAR = [[-44.68, 0.35], [-55.02, 0.425], [-59.53, 1], [87.84, 0.475], [38.09, 0.975], [53.71, 0.475], [18.55, 1], [59.54, 0.625]];
 
 /** Every winning launch on a 1° by 0.05-power grid, at powers a player would use. */
 function wins(level, lo = 0.35, hi = 1.0001) {
@@ -113,6 +113,20 @@ test("moons move only with flight time, so every launch meets them in the same p
   assert.ok(Math.abs(Math.hypot(b.x - m.cx, b.y - m.cy) - m.R) < 1e-9, "it stays on its orbit");
 });
 
+test("the thruster adds speed along the heading, once", () => {
+  const s = { x: 0, y: 0, vx: 3, vy: 4, t: 0, got: 0, cool: 0, warps: 0 };
+  G.thrust(s);
+  assert.ok(Math.abs(Math.hypot(s.vx, s.vy) - (5 + G.BOOST)) < 1e-9, "it adds BOOST to the speed");
+  assert.ok(Math.abs(Math.atan2(s.vy, s.vx) - Math.atan2(4, 3)) < 1e-9, "it keeps the heading");
+});
+
+test("the black hole pulls hard enough that a straight shot falls in", () => {
+  const L = G.LEVELS.find((l) => l.planets.some((p) => p.look === "hole"));
+  assert.ok(L, "one mission has a black hole");
+  const dir = Math.atan2(L.target.y - L.start.y, L.target.x - L.start.x);
+  assert.equal(G.simulate(L, dir, 1).state, "crash");
+});
+
 test("the same launch always flies the same path", () => {
   for (const L of [G.LEVELS[3], G.LEVELS[5]]) {
     const a = G.simulate(L, -0.4, 0.7, true);
@@ -122,7 +136,7 @@ test("the same launch always flies the same path", () => {
 });
 
 test("the page has the game's canvas and controls", () => {
-  for (const id of ["gameCanvas", "gameStatus", "gameCard", "gameRestart", "gameSkip", "gameStrip", "gameStars", "gameLaunches", "gamePower"]) {
+  for (const id of ["gameCanvas", "gameStatus", "gameCard", "gameRestart", "gameSkip", "gameStrip", "gameStars", "gameLaunches", "gamePower", "gameIntro", "gameStart", "gameSpeed", "gameFull", "gameT1", "gameT2", "gameT3"]) {
     assert.match(html, new RegExp(`id="${id}"`), `index.html is missing #${id}`);
   }
   assert.match(html, /<script src="assets\/game\.js/);

@@ -1,12 +1,13 @@
 /* =========================================================
    SLINGSHOT
-   A gravity game: drag back from the probe and let go, and
-   every planet bends its path. Each mission lands on one of
-   the projects. Two data shards per mission earn the extra
-   stars; wormholes and moons turn up later on.
+   A gravity game: pull the probe back in its slingshot and
+   let go, and every planet bends its path. Each mission lands
+   on one of the projects. Two data shards per mission earn the
+   extra stars; one thruster burst per launch lets you correct
+   a flight; wormholes, moons and a black hole turn up later.
    The physics are pure functions, exported for the Node
    tests, so every mission and every three-star shot is
-   proven possible.
+   proven possible without the thruster.
 ========================================================= */
 
 (function (root) {
@@ -17,20 +18,22 @@
   const PROBE_R = 5;
   const SHARD_R = 12;
   const VMAX = 7.2;        // launch speed at full power, world units per step
+  const BOOST = 1.5;       // the thruster adds this much speed along the heading
   const DT = 0.5;
   const MAX_STEPS = 2400;  // about thirteen seconds of flight before it is lost
   const MARGIN = 80;       // how far off the board the probe may go and still come back
   const STEPS_PER_SECOND = 180;
   const TAU = Math.PI * 2;
 
-  // Planets pull (gm) and can be hit; rocks can only be hit; moons circle a
-  // point while the probe flies; a wormhole sends the probe from one end to
-  // the other, still heading the same way.
+  // Planets pull (gm) and can be hit; a black hole is a planet that draws
+  // differently; rocks can only be hit; moons circle a point while the probe
+  // flies; a wormhole sends the probe from one end to the other, still
+  // heading the same way.
   const LEVELS = [
     {
       project: "pearlsaqi",
       title: "First light",
-      hint: "Drag back from the probe and let go. The planet pulls you down, so aim a little high.",
+      hint: "Pull back anywhere on the board and let go. The planet pulls you down, so aim a little high.",
       start: { x: 90, y: 420 },
       target: { x: 880, y: 150, r: 40 },
       planets: [{ x: 540, y: 420, r: 56, gm: 900, look: "slate" }],
@@ -100,17 +103,13 @@
     },
     {
       project: "bilingual-support-bot",
-      title: "Three worlds",
-      hint: "Three worlds, three pulls. Find a line that uses them instead of fighting them.",
-      start: { x: 80, y: 430 },
-      target: { x: 920, y: 430, r: 30 },
-      planets: [
-        { x: 300, y: 200, r: 40, gm: 1500, look: "sand" },
-        { x: 520, y: 400, r: 46, gm: 1800, look: "coral" },
-        { x: 740, y: 200, r: 40, gm: 1500, look: "slate" },
-      ],
+      title: "Event horizon",
+      hint: "A black hole. Nothing that crosses its edge comes back, but skim past it and it flings you hard.",
+      start: { x: 90, y: 440 },
+      target: { x: 900, y: 150, r: 30 },
+      planets: [{ x: 500, y: 290, r: 22, gm: 9000, look: "hole" }],
       rocks: [],
-      shards: [{ x: 393, y: 513 }, { x: 700, y: 489 }],
+      shards: [{ x: 334, y: 494 }, { x: 678, y: 401 }],
       preview: 70,
     },
     {
@@ -168,6 +167,13 @@
   function newState(level, angle, power) {
     const v = launchVelocity(angle, power);
     return { x: level.start.x, y: level.start.y, vx: v.vx, vy: v.vy, t: 0, got: 0, cool: 0, warps: 0 };
+  }
+
+  /** The thruster: a burst of speed along the current heading. */
+  function thrust(s) {
+    const sp = Math.hypot(s.vx, s.vy) || 1;
+    s.vx += (s.vx / sp) * BOOST;
+    s.vy += (s.vy / sp) * BOOST;
   }
 
   /** One physics step. Returns "fly", "warp", "crash", "lost" or "win". */
@@ -237,7 +243,7 @@
     return n;
   }
 
-  const api = { W, H, PROBE_R, SHARD_R, VMAX, DT, MAX_STEPS, MARGIN, STEPS_PER_SECOND, LEVELS, launchVelocity, moonAt, newState, step, simulate, starsFor };
+  const api = { W, H, PROBE_R, SHARD_R, VMAX, BOOST, DT, MAX_STEPS, MARGIN, STEPS_PER_SECOND, LEVELS, launchVelocity, moonAt, newState, thrust, step, simulate, starsFor };
 
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api;
@@ -256,17 +262,13 @@
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     const wrap = canvas.parentElement;
+    const $id = (id) => document.getElementById(id);
     const els = {
-      num: document.getElementById("gameNum"),
-      name: document.getElementById("gameName"),
-      strip: document.getElementById("gameStrip"),
-      stars: document.getElementById("gameStars"),
-      launches: document.getElementById("gameLaunches"),
-      status: document.getElementById("gameStatus"),
-      card: document.getElementById("gameCard"),
-      restart: document.getElementById("gameRestart"),
-      skip: document.getElementById("gameSkip"),
-      power: document.getElementById("gamePower"),
+      game: $id("game"), num: $id("gameNum"), name: $id("gameName"), strip: $id("gameStrip"),
+      stars: $id("gameStars"), launches: $id("gameLaunches"), status: $id("gameStatus"), card: $id("gameCard"),
+      restart: $id("gameRestart"), skip: $id("gameSkip"), speed: $id("gameSpeed"), full: $id("gameFull"),
+      intro: $id("gameIntro"), start: $id("gameStart"), power: $id("gamePower"),
+      t1k: $id("gameT1k"), t1: $id("gameT1"), t2k: $id("gameT2k"), t2: $id("gameT2"), t3k: $id("gameT3k"), t3: $id("gameT3"),
     };
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const sfx = (name) => { if (typeof window.__sfx === "function") window.__sfx(name); };
@@ -276,7 +278,7 @@
     const MAX_STARS = N * 3;
 
     const C = {
-      gold: "#e2b45c", goldHi: "#efc777", ice: "#7cc7e8", text: "#e9edf3", muted: "#9aa4b5", rock: "#3a4558", rockEdge: "#5b6a80",
+      gold: "#e2b45c", goldHi: "#efc777", ice: "#7cc7e8", text: "#e9edf3", muted: "#9aa4b5", rock: "#3a4558", rockEdge: "#5b6a80", ember: "#ffb86b",
     };
     const LOOKS = {
       slate: ["#eef2f6", "#9db7cc", "#3d5f82", "#0f1c2e"],
@@ -303,38 +305,53 @@
     let level = 0;
     let levelLaunches = 0;
     let aim = { angle: -0.35, power: 0.6 };
-    let flight = null;           // { s, trail }
+    let lastAim = null;          // where the previous launch was aimed, marked on the power ring
+    let flight = null;           // { s, trail, fuel, closest, assisted }
     let ghost = null;            // the previous flight's path, drawn faintly
     let drag = null;             // pointer drag in world units
     let snap = 0;                // frames left of the band snapping forward after a launch
     let scale = 1, dpr = 1;
     let u = 1;                   // drawing scale for marks and text, so they stay legible on small boards
-    let visible = false, raf = 0, last = 0, acc = 0;
+    let visible = false, raf = 0, last = 0, acc = 0, hudTick = 0;
+    let speedMul = 1;
     let shake = 0;
+    let flash = { a: 0, color: "#ffffff" };
     let parts = [];              // particles
     let rings = [];              // shockwaves
     let floats = [];             // floating words
+    let dock = null;             // the probe settling into the station after a landing
+    let comet = null, cometIn = 4;
     let pendingCard = 0;
     const t0 = performance.now();
 
     // Pre-drawn layers, rebuilt on resize or a new mission
     const bgLayer = document.createElement("canvas");
     const gridLayer = document.createElement("canvas");
-    let sprites = [];            // one per planet
+    let layers = [];             // one per planet: base, turning bands, shading
     let moonSprite = null;
 
     /* ---------------- helpers ---------------- */
     const lv = () => G.LEVELS[level];
-    const setStatus = (text) => { els.status.textContent = text; };
+    const setStatus = (text, tone = "go") => { els.status.textContent = text; els.status.dataset.tone = tone; };
     const rand = (a, b) => a + Math.random() * (b - a);
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const seconds = () => (performance.now() - t0) / 1000;
     const projectTitle = (L) => { const p = projects()[L.project]; return p ? p.title : L.project; };
     const bitCount = (n) => { let c = 0; while (n) { c += n & 1; n >>= 1; } return c; };
+    const introOpen = () => els.intro && !els.intro.hidden;
 
     function rgba(hex, a) {
       const n = parseInt(hex.slice(1), 16);
       return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+    }
+    function makeCanvas(w, h, k, paint) {
+      const cv = document.createElement("canvas");
+      cv.width = Math.max(2, Math.ceil(w * k));
+      cv.height = Math.max(2, Math.ceil(h * k));
+      const s = cv.getContext("2d");
+      s.setTransform(k, 0, 0, k, 0, 0);
+      paint(s);
+      return cv;
     }
 
     /* ---------------- layout and pre-drawn layers ---------------- */
@@ -360,8 +377,8 @@
       const sky = b.createRadialGradient(G.W * 0.62, G.H * 0.4, 20, G.W * 0.5, G.H * 0.5, G.W * 0.75);
       sky.addColorStop(0, "#0d1524"); sky.addColorStop(1, "#05080e");
       b.fillStyle = sky; b.fillRect(0, 0, G.W, G.H);
-      // two faint clouds of gas, ice and gold
-      for (const [x, y, r, col, a] of [[760, 140, 360, C.ice, 0.05], [180, 470, 300, C.gold, 0.035]]) {
+      // faint clouds of gas, ice and gold
+      for (const [x, y, r, col, a] of [[760, 140, 360, C.ice, 0.055], [180, 470, 300, C.gold, 0.04], [520, 300, 220, C.ice, 0.025]]) {
         const g = b.createRadialGradient(x, y, 0, x, y, r);
         g.addColorStop(0, rgba(col, a)); g.addColorStop(1, rgba(col, 0));
         b.fillStyle = g; b.fillRect(0, 0, G.W, G.H);
@@ -369,13 +386,17 @@
       // fixed stars in two depths
       let seed = 7;
       const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-      for (let i = 0; i < 230; i++) {
-        const far = i < 170;
+      for (let i = 0; i < 240; i++) {
+        const far = i < 175;
         b.globalAlpha = far ? 0.12 + rnd() * 0.3 : 0.35 + rnd() * 0.45;
         b.fillStyle = rnd() < 0.15 ? "#ffe7b8" : "#e9edf3";
         b.beginPath(); b.arc(rnd() * G.W, rnd() * G.H, far ? 0.4 + rnd() * 0.5 : 0.8 + rnd() * 0.9, 0, TAU); b.fill();
       }
       b.globalAlpha = 1;
+      // a soft vignette so the edges recede
+      const v = b.createRadialGradient(G.W / 2, G.H / 2, G.H * 0.45, G.W / 2, G.H / 2, G.W * 0.62);
+      v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.45)");
+      b.fillStyle = v; b.fillRect(0, 0, G.W, G.H);
     }
 
     /** Where a point of the gravity grid sinks to, and how deep it is. */
@@ -411,63 +432,79 @@
       for (let y = 0; y <= G.H; y += GAP) { const pts = []; for (let x = -SEG; x <= G.W + SEG; x += SEG) pts.push(gridShift(x, y)); line(pts); }
       for (let x = 0; x <= G.W; x += GAP) { const pts = []; for (let y = -SEG; y <= G.H + SEG; y += SEG) pts.push(gridShift(x, y)); line(pts); }
 
-      sprites = L.planets.map((p) => planetSprite(p.r, LOOKS[p.look] || LOOKS.slate, k, Math.round(p.x * 7 + p.y), false));
-      moonSprite = (L.moons || []).length ? planetSprite(L.moons[0].r, LOOKS.moon, k, 11, true) : null;
+      layers = L.planets.map((p, i) => (p.look === "hole" ? null : planetLayers(p, k, i)));
+      moonSprite = (L.moons || []).length ? moonLayer(L.moons[0].r, k) : null;
     }
 
-    /** A lit planet with bands, a shadowed side and a thin atmosphere, drawn once. */
-    function planetSprite(r, look, k, seed, cratered) {
-      const [c0, c1, c2, c3] = look;
-      const pad = r * 0.45;
-      const size = Math.max(2, Math.ceil((r + pad) * 2 * k));
-      const cv = document.createElement("canvas");
-      cv.width = cv.height = size;
-      const s = cv.getContext("2d");
-      s.setTransform(k, 0, 0, k, 0, 0);
-      const cx = r + pad, cy = r + pad;
-      // atmosphere
-      const halo = s.createRadialGradient(cx, cy, r * 0.9, cx, cy, r + pad);
-      halo.addColorStop(0, rgba(c1, 0.35)); halo.addColorStop(0.35, rgba(c1, 0.12)); halo.addColorStop(1, rgba(c1, 0));
-      s.fillStyle = halo; s.beginPath(); s.arc(cx, cy, r + pad, 0, TAU); s.fill();
-      // body
-      const body = s.createRadialGradient(cx - r * 0.38, cy - r * 0.42, r * 0.08, cx, cy, r * 1.05);
-      body.addColorStop(0, c0); body.addColorStop(0.35, c1); body.addColorStop(0.75, c2); body.addColorStop(1, c3);
-      s.save();
-      s.beginPath(); s.arc(cx, cy, r, 0, TAU); s.clip();
-      s.fillStyle = body; s.fillRect(cx - r, cy - r, r * 2, r * 2);
-      let q = seed;
+    /** A planet in three layers: the lit body, cloud bands that turn, and the night side on top. */
+    function planetLayers(p, k, i) {
+      const [c0, c1, c2, c3] = LOOKS[p.look] || LOOKS.slate;
+      const r = p.r, pad = r * 0.45, half = r + pad, cx = half, cy = half;
+      let q = Math.round(p.x * 7 + p.y);
       const rnd = () => { q = (q * 9301 + 49297) % 233280; return q / 233280; };
-      if (cratered) {
+      const base = makeCanvas(half * 2, half * 2, k, (s) => {
+        const halo = s.createRadialGradient(cx, cy, r * 0.9, cx, cy, half);
+        halo.addColorStop(0, rgba(c1, 0.38)); halo.addColorStop(0.35, rgba(c1, 0.13)); halo.addColorStop(1, rgba(c1, 0));
+        s.fillStyle = halo; s.beginPath(); s.arc(cx, cy, half, 0, TAU); s.fill();
+        const body = s.createRadialGradient(cx - r * 0.38, cy - r * 0.42, r * 0.08, cx, cy, r * 1.05);
+        body.addColorStop(0, c0); body.addColorStop(0.35, c1); body.addColorStop(0.75, c2); body.addColorStop(1, c3);
+        s.fillStyle = body; s.beginPath(); s.arc(cx, cy, r, 0, TAU); s.fill();
+      });
+      // bands repeat every 2r, so sliding the strip by up to 2r loops without a seam
+      const bands = makeCanvas(r * 4, r * 2, k, (s) => {
+        for (let b = -5; b <= 5; b++) {
+          const y0 = r + b * r * 0.19 + (rnd() - 0.5) * r * 0.06;
+          const th = r * (0.04 + rnd() * 0.09);
+          s.fillStyle = rgba(b % 2 ? c3 : c0, 0.1 + rnd() * 0.15);
+          s.beginPath();
+          s.moveTo(0, y0);
+          for (let x = 0; x <= r * 4; x += r / 12) s.lineTo(x, y0 + Math.sin((x / r) * Math.PI + b * 1.3) * r * 0.035);
+          for (let x = r * 4; x >= 0; x -= r / 12) s.lineTo(x, y0 + th + Math.sin((x / r) * Math.PI + b * 1.3 + 0.6) * r * 0.035);
+          s.closePath(); s.fill();
+        }
+        const sx = r * (0.4 + rnd()), sy = r * (0.6 + rnd() * 0.8);
+        for (const off of [0, r * 2]) {
+          s.fillStyle = rgba(c0, 0.26);
+          s.beginPath(); s.ellipse(sx + off, sy, r * 0.17, r * 0.085, 0, 0, TAU); s.fill();
+          s.fillStyle = rgba(c3, 0.22);
+          s.beginPath(); s.ellipse(sx + off + r * 0.02, sy + r * 0.01, r * 0.08, r * 0.035, 0, 0, TAU); s.fill();
+        }
+      });
+      const shade = makeCanvas(half * 2, half * 2, k, (s) => {
+        s.save();
+        s.beginPath(); s.arc(cx, cy, r, 0, TAU); s.clip();
+        const night = s.createRadialGradient(cx - r * 0.45, cy - r * 0.5, r * 0.2, cx - r * 0.1, cy - r * 0.1, r * 1.45);
+        night.addColorStop(0, "rgba(0,0,0,0)"); night.addColorStop(0.62, "rgba(0,0,0,0.08)"); night.addColorStop(1, "rgba(2,4,8,0.8)");
+        s.fillStyle = night; s.fillRect(cx - r, cy - r, r * 2, r * 2);
+        s.restore();
+        s.strokeStyle = rgba(c0, 0.55); s.lineWidth = Math.max(1, r * 0.035);
+        s.beginPath(); s.arc(cx, cy, r * 0.98, Math.PI * 0.95, Math.PI * 1.75); s.stroke();
+      });
+      return { base, bands, shade, half, spin: (i % 2 ? -1 : 1) * (4 + (r % 5)) };
+    }
+
+    /** A grey cratered moon, drawn once. */
+    function moonLayer(r, k) {
+      const [c0, c1, c2, c3] = LOOKS.moon;
+      const pad = r * 0.3, half = r + pad, cx = half, cy = half;
+      let q = 11;
+      const rnd = () => { q = (q * 9301 + 49297) % 233280; return q / 233280; };
+      const cv = makeCanvas(half * 2, half * 2, k, (s) => {
+        const body = s.createRadialGradient(cx - r * 0.38, cy - r * 0.42, r * 0.08, cx, cy, r * 1.05);
+        body.addColorStop(0, c0); body.addColorStop(0.4, c1); body.addColorStop(0.8, c2); body.addColorStop(1, c3);
+        s.save(); s.beginPath(); s.arc(cx, cy, r, 0, TAU); s.clip();
+        s.fillStyle = body; s.fillRect(cx - r, cy - r, r * 2, r * 2);
         for (let i = 0; i < 7; i++) {
           const x = cx + (rnd() - 0.5) * r * 1.5, y = cy + (rnd() - 0.5) * r * 1.5, cr = r * (0.1 + rnd() * 0.18);
           s.fillStyle = rgba(c3, 0.35); s.beginPath(); s.arc(x, y, cr, 0, TAU); s.fill();
           s.strokeStyle = rgba(c0, 0.25); s.lineWidth = r * 0.04; s.beginPath(); s.arc(x - cr * 0.12, y - cr * 0.12, cr, Math.PI * 0.9, Math.PI * 1.7); s.stroke();
         }
-      } else {
-        // wavy bands of cloud
-        for (let b = -5; b <= 5; b++) {
-          const y0 = cy + b * r * 0.19 + (rnd() - 0.5) * r * 0.06;
-          const th = r * (0.04 + rnd() * 0.09);
-          s.fillStyle = rgba(b % 2 ? c3 : c0, 0.1 + rnd() * 0.14);
-          s.beginPath();
-          s.moveTo(cx - r, y0);
-          for (let x = -r; x <= r; x += r / 10) s.lineTo(cx + x, y0 + Math.sin((x / r) * 4 + b * 1.3) * r * 0.03);
-          for (let x = r; x >= -r; x -= r / 10) s.lineTo(cx + x, y0 + th + Math.sin((x / r) * 4 + b * 1.3 + 0.6) * r * 0.03);
-          s.closePath(); s.fill();
-        }
-        // a storm
-        s.fillStyle = rgba(c0, 0.22);
-        s.beginPath(); s.ellipse(cx + r * (rnd() - 0.3) * 0.8, cy + r * (rnd() - 0.5) * 0.7, r * 0.16, r * 0.08, 0, 0, TAU); s.fill();
-      }
-      // night side
-      const night = s.createRadialGradient(cx - r * 0.45, cy - r * 0.5, r * 0.2, cx - r * 0.1, cy - r * 0.1, r * 1.45);
-      night.addColorStop(0, "rgba(0,0,0,0)"); night.addColorStop(0.62, "rgba(0,0,0,0.08)"); night.addColorStop(1, "rgba(2,4,8,0.78)");
-      s.fillStyle = night; s.fillRect(cx - r, cy - r, r * 2, r * 2);
-      s.restore();
-      // a rim of light on the day side
-      s.strokeStyle = rgba(c0, 0.55); s.lineWidth = Math.max(1, r * 0.035);
-      s.beginPath(); s.arc(cx, cy, r - r * 0.02, Math.PI * 0.95, Math.PI * 1.75); s.stroke();
-      return { cv, half: r + pad };
+        const night = s.createRadialGradient(cx - r * 0.45, cy - r * 0.5, r * 0.2, cx - r * 0.1, cy - r * 0.1, r * 1.45);
+        night.addColorStop(0, "rgba(0,0,0,0)"); night.addColorStop(1, "rgba(2,4,8,0.78)");
+        s.fillStyle = night; s.fillRect(cx - r, cy - r, r * 2, r * 2);
+        s.restore();
+      });
+      return { cv, half };
     }
 
     /* ---------------- HUD ---------------- */
@@ -477,7 +514,6 @@
       els.name.textContent = L.title;
       els.launches.textContent = String(levelLaunches);
       els.stars.textContent = `${totalStars()} of ${MAX_STARS}`;
-      els.power.style.setProperty("--p", aim.power.toFixed(2));
       els.strip.innerHTML = "";
       G.LEVELS.forEach((M, i) => {
         const li = document.createElement("li");
@@ -488,6 +524,7 @@
         b.disabled = !open;
         b.className = [i === level ? "now" : "", got ? "done" : "", open ? "" : "locked"].join(" ").trim();
         b.setAttribute("aria-label", open ? `Mission ${i + 1}, ${M.title}, ${got ? `${got} of 3 stars` : "not landed yet"}` : `Mission ${i + 1}, locked`);
+        b.title = open ? M.title : "Locked";
         if (i === level) b.setAttribute("aria-current", "step");
         const num = document.createElement("span");
         num.textContent = String(i + 1);
@@ -495,10 +532,37 @@
         st.setAttribute("aria-hidden", "true");
         for (let k = 0; k < 3; k++) { const d = document.createElement("b"); if (k < got) d.className = "on"; st.appendChild(d); }
         b.append(num, st);
-        b.addEventListener("click", () => { sfx("click"); loadLevel(i); canvas.focus({ preventScroll: true }); });
+        b.addEventListener("click", () => {
+          sfx("click");
+          if (introOpen()) closeIntro();
+          loadLevel(i);
+          canvas.focus({ preventScroll: true });
+        });
         li.appendChild(b);
         els.strip.appendChild(li);
       });
+      telemetry();
+    }
+
+    /** The three readouts under the board: aim and power while aiming, time and speed in flight. */
+    function telemetry() {
+      const L = lv();
+      if (flight) {
+        const s = flight.s;
+        const sp = Math.hypot(s.vx, s.vy);
+        els.t1k.textContent = "Flight time"; els.t1.textContent = `${(s.t / G.STEPS_PER_SECOND).toFixed(1)} s`;
+        els.t2k.textContent = "Speed"; els.t2.textContent = `${(sp * 10).toFixed(0)} km/s`;
+        els.power.style.setProperty("--p", Math.min(1, sp / (G.VMAX * 1.5)).toFixed(3));
+        els.t3k.textContent = "Shards"; els.t3.textContent = `${bitCount(s.got)} of ${L.shards.length}`;
+      } else {
+        let deg = Math.round((-aim.angle * 180) / Math.PI) % 360;
+        if (deg > 180) deg -= 360;
+        if (deg <= -180) deg += 360;
+        els.t1k.textContent = "Aim"; els.t1.textContent = `${deg}°`;
+        els.t2k.textContent = "Power"; els.t2.textContent = `${Math.round(aim.power * 100)}%`;
+        els.power.style.setProperty("--p", aim.power.toFixed(3));
+        els.t3k.textContent = "Shards"; els.t3.textContent = `${L.shards.length} to find`;
+      }
     }
 
     function loadLevel(i) {
@@ -506,6 +570,8 @@
       levelLaunches = 0;
       flight = null;
       ghost = null;
+      lastAim = null;
+      dock = null;
       parts = []; rings = []; floats = [];
       clearTimeout(pendingCard);
       const L = lv();
@@ -522,17 +588,37 @@
 
     /* ---------------- flying ---------------- */
     function launch() {
-      if (flight || !els.card.hidden || aim.power < 0.06) return;
+      if (flight || !els.card.hidden || introOpen() || aim.power < 0.06) return;
       const L = lv();
-      flight = { s: G.newState(L, aim.angle, aim.power), trail: [[L.start.x, L.start.y]] };
+      const s = G.newState(L, aim.angle, aim.power);
+      flight = { s, trail: [[L.start.x, L.start.y, Math.hypot(s.vx, s.vy)]], fuel: 1, closest: Infinity, assisted: new Set(), prev: [] };
+      lastAim = { ...aim };
       levelLaunches += 1;
       snap = 8;
       renderHud();
-      setStatus("Probe away. Tap the board or press Space to call it back.");
+      setStatus("Probe away. Tap the board or press Space once to fire the thruster, and again to call the probe back.", "fly");
       sfx("launch");
-      burst(L.start.x, L.start.y, 14, [C.goldHi, C.text], 2.2, aim.angle + Math.PI, 0.9);
+      burst(L.start.x, L.start.y, 16, [C.goldHi, C.text], 2.4, aim.angle + Math.PI, 0.9);
       rings.push({ x: L.start.x, y: L.start.y, r: 6, vr: 2.2, life: 22, max: 22, color: C.goldHi, w: 1.6 });
       kick();
+    }
+
+    /** A tap in flight: the thruster first, then the recall. */
+    function flightTap() {
+      if (!flight) return;
+      if (flight.fuel > 0) {
+        const s = flight.s;
+        G.thrust(s);
+        flight.fuel = 0;
+        sfx("boost");
+        const sp = Math.hypot(s.vx, s.vy) || 1;
+        burst(s.x, s.y, 26, [C.ember, C.goldHi, "#ffffff"], 3, Math.atan2(-s.vy, -s.vx), 0.5);
+        rings.push({ x: s.x, y: s.y, r: 4, vr: 2.6, life: 18, max: 18, color: C.ember, w: 2 });
+        floats.push({ x: s.x, y: s.y - 16, text: "Thruster", life: 50, max: 50, color: C.ember });
+        shake = Math.max(shake, 4);
+        flight.trail.push([s.x, s.y, sp]);
+        setStatus("Thruster fired. Tap again to call the probe back.", "fly");
+      } else land("recalled");
     }
 
     function onShard(i) {
@@ -540,26 +626,46 @@
       const d = L.shards[i];
       const got = bitCount(flight.s.got);
       sfx("shard");
-      burst(d.x, d.y, 22, [C.ice, "#ffffff", C.goldHi], 2.6);
+      burst(d.x, d.y, 24, [C.ice, "#ffffff", C.goldHi], 2.8);
       rings.push({ x: d.x, y: d.y, r: 8, vr: 2.6, life: 24, max: 24, color: C.ice, w: 2 });
-      floats.push({ x: d.x, y: d.y - 18, text: `Shard ${got} of ${L.shards.length}`, life: 70, max: 70 });
-      setStatus(`Data shard collected, ${got} of ${L.shards.length}.`);
+      floats.push({ x: d.x, y: d.y - 18, text: `Shard ${got} of ${L.shards.length}`, life: 70, max: 70, color: C.ice });
+      setStatus(`Data shard collected, ${got} of ${L.shards.length}.`, "fly");
     }
 
     function onWarp(fromX, fromY) {
       const s = flight.s;
       sfx("warp");
-      burst(fromX, fromY, 16, [C.ice, "#ffffff"], 2);
-      burst(s.x, s.y, 18, [C.goldHi, "#ffffff"], 2.4);
-      rings.push({ x: s.x, y: s.y, r: 6, vr: 3, life: 20, max: 20, color: C.goldHi, w: 2 });
+      burst(fromX, fromY, 18, [C.ice, "#ffffff"], 2.2);
+      burst(s.x, s.y, 20, [C.goldHi, "#ffffff"], 2.6);
+      rings.push({ x: fromX, y: fromY, r: 26, vr: -0.9, life: 24, max: 24, color: C.ice, w: 2 });
+      rings.push({ x: s.x, y: s.y, r: 6, vr: 3, life: 22, max: 22, color: C.goldHi, w: 2 });
+      flash = { a: 0.18, color: C.ice };
       flight.trail.push(null);   // break the trail so it does not cross the board
-      flight.trail.push([s.x, s.y]);
+      flight.trail.push([s.x, s.y, Math.hypot(s.vx, s.vy)]);
+    }
+
+    /** Close passes: track the nearest approach, and call out a gravity assist once per body. */
+    function checkPasses() {
+      const s = flight.s;
+      lv().planets.forEach((p, i) => {
+        const d = Math.hypot(p.x - s.x, p.y - s.y) - p.r;
+        if (d < flight.closest) flight.closest = d;
+        const before = flight.prev[i];
+        flight.prev[i] = d;
+        if (d < 24 && before !== undefined && d > before && !flight.assisted.has(i)) {
+          flight.assisted.add(i);
+          floats.push({ x: s.x, y: s.y - 18, text: p.look === "hole" ? "Grazed the event horizon" : "Gravity assist", life: 60, max: 60, color: C.goldHi });
+          rings.push({ x: s.x, y: s.y, r: 4, vr: 1.8, life: 18, max: 18, color: C.goldHi, w: 1.4 });
+          sfx("assist");
+        }
+      });
     }
 
     function land(state) {
       const L = lv();
-      const s = flight.s;
-      ghost = flight.trail;
+      const f = flight;
+      const s = f.s;
+      ghost = f.trail;
       flight = null;
       if (state === "win") {
         const earned = G.starsFor(L, s.got);
@@ -570,34 +676,42 @@
         sfx(level === N - 1 ? "win" : "found");
         const g = L.target;
         for (let k = 0; k < 3; k++) rings.push({ x: g.x, y: g.y, r: g.r * 0.6, vr: 2.2 + k * 1.3, life: 40 + k * 8, max: 40 + k * 8, color: k ? C.gold : "#ffffff", w: 2.4 - k * 0.5 });
-        burst(g.x, g.y, 46, [C.goldHi, C.gold, "#ffffff"], 3.6);
-        setStatus(`${projectTitle(L)} unlocked, ${earned} of 3 stars.`);
+        burst(g.x, g.y, 50, [C.goldHi, C.gold, "#ffffff"], 3.8);
+        flash = { a: 0.22, color: C.goldHi };
+        dock = reduce ? null : { x: s.x, y: s.y, a: Math.atan2(s.vy, s.vx), life: 46, max: 46 };
+        setStatus(`${projectTitle(L)} unlocked, ${earned} of 3 stars.`, "win");
         renderHud();
-        pendingCard = setTimeout(() => showCard(earned, before), reduce ? 0 : 650);
+        const stats = { launches: levelLaunches, shards: bitCount(s.got), time: s.t / G.STEPS_PER_SECOND, closest: f.closest, assists: f.assisted.size };
+        pendingCard = setTimeout(() => showCard(earned, before, stats), reduce ? 0 : 750);
       } else if (state === "crash") {
         sfx("crash");
         explode(s.x, s.y);
-        setStatus("Crashed. Try another angle, or more power.");
+        setStatus("Crashed. Try another angle, or more power. Your last flight stays on the board as a dotted line.", "bad");
       } else if (state === "recalled") {
         sfx("click");
-        burst(s.x, s.y, 8, [C.muted], 1.2);
+        burst(s.x, s.y, 10, [C.muted], 1.4);
+        rings.push({ x: s.x, y: s.y, r: 10, vr: -0.4, life: 20, max: 20, color: C.muted, w: 1.2 });
         setStatus("Probe called back. The dotted line is that flight.");
       } else {
         sfx("click");
-        setStatus("Lost in deep space. The dotted line is your last flight.");
+        setStatus("Lost in deep space. The dotted line is your last flight.", "bad");
       }
+      telemetry();
       kick();
       draw();
     }
 
-    function showCard(earned, before) {
+    function showCard(earned, before, stats) {
       const L = lv();
       const p = projects()[L.project] || { title: L.project, subtitle: "" };
       const last = level === N - 1;
       els.card.innerHTML = "";
-      const add = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; els.card.appendChild(e); return e; };
-      add("p", "game-card-kicker", `Mission ${level + 1} landed in ${levelLaunches} ${levelLaunches === 1 ? "launch" : "launches"}`);
-      const row = add("p", "game-card-stars", "");
+      const panel = document.createElement("div");
+      panel.className = "game-card-panel";
+      els.card.appendChild(panel);
+      const add = (parent, tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; parent.appendChild(e); return e; };
+      add(panel, "p", "game-card-kicker", last ? "All missions complete" : `Mission ${level + 1} complete`);
+      const row = add(panel, "p", "game-card-stars", "");
       row.setAttribute("role", "img");
       row.setAttribute("aria-label", `${earned} of 3 stars`);
       for (let k = 0; k < 3; k++) {
@@ -606,22 +720,45 @@
         st.style.setProperty("--k", String(k));
         row.appendChild(st);
       }
-      add("h3", "", p.title);
-      if (p.subtitle) add("p", "game-card-sub", p.subtitle);
+      const dl = add(panel, "dl", "game-card-stats", "");
+      const stat = (dt, dd) => { const d = add(dl, "div", "", ""); add(d, "dt", "", dt); add(d, "dd", "", dd); };
+      stat("Launches", String(stats.launches));
+      stat("Shards", `${stats.shards} of ${L.shards.length}`);
+      stat("Flight", `${stats.time.toFixed(1)} s`);
+      stat("Closest pass", Number.isFinite(stats.closest) ? `${Math.max(0, Math.round(stats.closest))} km` : "None");
+      const unlock = add(panel, "div", "game-card-unlock", "");
+      add(unlock, "p", "game-card-label", "Unlocked");
+      add(unlock, "h3", "", p.title);
+      if (p.subtitle) add(unlock, "p", "game-card-sub", p.subtitle);
       let note;
-      if (last) note = `All ${N} missions landed, ${totalStars()} of ${MAX_STARS} stars.`;
+      if (last) note = `${totalStars()} of ${MAX_STARS} stars across all ${N} missions.${totalStars() < MAX_STARS ? " Missions with fewer than three stars are waiting in the mission bar." : " A perfect run."}`;
       else if (earned === 3) note = "Three stars: both shards on one flight.";
       else note = `Collect both data shards on one flight for three stars.${before > earned ? ` Your best here is ${before}.` : ""}`;
-      add("p", "game-card-note", note);
-      const actions = add("div", "game-card-actions", "");
+      add(panel, "p", "game-card-note", note);
+      const actions = add(panel, "div", "game-card-actions", "");
       const btn = (text, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = text; b.addEventListener("click", fn); actions.appendChild(b); return b; };
       const next = btn(last ? "Back to mission 1" : "Next mission", "button button-primary", () => { loadLevel(last ? 0 : level + 1); canvas.focus({ preventScroll: true }); });
       if (earned < 3) btn("Try for three stars", "button button-secondary", () => { loadLevel(level); canvas.focus({ preventScroll: true }); });
       btn("Open project", "button button-secondary", () => window.openProject && window.openProject(L.project));
       if ((last || earned === 3) && typeof window.__starBurst === "function") window.__starBurst(last ? 10 : 4);
+      for (let k = 0; k < earned; k++) setTimeout(() => sfx(`star${k + 1}`), 200 + k * 160);
       els.card.hidden = false;
       next.focus({ preventScroll: true });
     }
+
+    /* ---------------- title screen ---------------- */
+    function openIntro() {
+      if (!els.intro) return;
+      const anyProgress = save.stars.some(Boolean) || level > 0;
+      els.start.textContent = anyProgress ? `Continue: mission ${level + 1}` : "Start mission 1";
+      els.intro.hidden = false;
+    }
+    function closeIntro() {
+      if (!els.intro) return;
+      els.intro.hidden = true;
+      try { sessionStorage.setItem("slingshot-started", "1"); } catch (e) { /* storage blocked */ }
+    }
+    if (els.start) els.start.addEventListener("click", () => { sfx("click"); closeIntro(); canvas.focus({ preventScroll: true }); draw(); });
 
     /* ---------------- effects ---------------- */
     function burst(x, y, n, colors, speed, dirAngle, spread) {
@@ -631,18 +768,23 @@
         const v = rand(0.3, 1) * speed;
         parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(24, 50), max: 50, size: rand(1, 2.6), color: colors[i % colors.length], drag: 0.95 });
       }
-      if (parts.length > 500) parts.splice(0, parts.length - 500);
+      if (parts.length > 600) parts.splice(0, parts.length - 600);
     }
     function explode(x, y) {
-      rings.push({ x, y, r: 4, vr: 3.4, life: 26, max: 26, color: "#ffb86b", w: 2.4 });
-      rings.push({ x, y, r: 2, vr: 1.6, life: 34, max: 34, color: C.goldHi, w: 1.2 });
+      rings.push({ x, y, r: 4, vr: 3.6, life: 28, max: 28, color: C.ember, w: 2.6 });
+      rings.push({ x, y, r: 2, vr: 1.6, life: 36, max: 36, color: C.goldHi, w: 1.2 });
+      flash = { a: 0.3, color: "#ffd8a8" };
       if (reduce) return;
-      burst(x, y, 40, ["#ffffff", "#ffd28a", "#ff9e5e", C.gold], 3.4);
-      for (let i = 0; i < 10; i++) {
-        const a = rand(0, TAU), v = rand(0.6, 2);
-        parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(50, 80), max: 80, size: rand(2, 3.6), color: "#6b778a", drag: 0.97, rock: true, spin: rand(-0.2, 0.2), rot: rand(0, TAU) });
+      burst(x, y, 46, ["#ffffff", "#ffd28a", "#ff9e5e", C.gold], 3.6);
+      for (let i = 0; i < 12; i++) {
+        const a = rand(0, TAU), v = rand(0.6, 2.2);
+        parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(50, 85), max: 85, size: rand(2, 3.8), color: "#6b778a", drag: 0.97, rock: true, spin: rand(-0.2, 0.2), rot: rand(0, TAU) });
       }
-      shake = 14;
+      for (let i = 0; i < 10; i++) {
+        const a = rand(0, TAU), v = rand(0.1, 0.5);
+        parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(60, 90), max: 90, size: rand(5, 9), color: "rgba(120,130,150,0.18)", drag: 0.98, smoke: true });
+      }
+      shake = 15;
     }
     function exhaust(s) {
       if (reduce) return;
@@ -651,7 +793,7 @@
       for (let i = 0; i < 2; i++) {
         const a = Math.atan2(-dy, -dx) + rand(-0.35, 0.35);
         const v = rand(0.4, 1.1);
-        parts.push({ x: s.x - dx * 6, y: s.y - dy * 6, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(14, 26), max: 26, size: rand(1, 2.2), color: Math.random() < 0.5 ? C.goldHi : "#ffb86b", drag: 0.92 });
+        parts.push({ x: s.x - dx * 7, y: s.y - dy * 7, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(14, 26), max: 26, size: rand(1, 2.2), color: Math.random() < 0.5 ? C.goldHi : C.ember, drag: 0.92 });
       }
     }
 
@@ -666,14 +808,17 @@
       let ox = 0, oy = 0;
       if (shake > 0) { ox = rand(-1, 1) * shake * 0.35 * dpr; oy = rand(-1, 1) * shake * 0.35 * dpr; }
       ctx.drawImage(bgLayer, 0, 0);
+      ctx.setTransform(k, 0, 0, k, 0, 0);
+      twinkles(t);
+      drawComet();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.drawImage(gridLayer, ox, oy);
       ctx.setTransform(k, 0, 0, k, ox, oy);
 
-      twinkles(t);
       if (ghost) trailPath(ghost, rgba(C.muted, 0.35), 1.2 * u, [3 * u, 6 * u]);
       (L.holes || []).forEach((h) => { wormhole(h.a, h.r, C.ice, t, 1); wormhole(h.b, h.r, C.gold, t, -1); });
       (L.moons || []).forEach((m) => orbitPath(m));
-      L.planets.forEach((p, i) => planet(p, sprites[i]));
+      L.planets.forEach((p, i) => (p.look === "hole" ? blackHole(p, t) : planet(p, layers[i], t)));
       const ft = flight ? flight.s.t : 0;
       (L.moons || []).forEach((m) => {
         const at = G.moonAt(m, ft);
@@ -681,25 +826,31 @@
       });
       L.rocks.forEach(rock);
       L.shards.forEach((d, i) => shard(d, i, t));
-      beacon(L, t);
-      cradle(L);
+      station(L, t);
+      cradle(L, t);
       if (flight) {
         flightTrail(flight.trail);
-        probe(flight.s.x, flight.s.y, Math.atan2(flight.s.vy, flight.s.vx), true);
-      } else if (els.card.hidden) {
-        previewDots();
+        probe(flight.s.x, flight.s.y, Math.atan2(flight.s.vy, flight.s.vx), true, t, 1);
+      } else if (els.card.hidden && !dock) {
+        if (!introOpen()) previewDots();
         const back = pullBack();
-        probe(L.start.x - Math.cos(aim.angle) * back, L.start.y - Math.sin(aim.angle) * back, aim.angle, false);
+        probe(L.start.x - Math.cos(aim.angle) * back, L.start.y - Math.sin(aim.angle) * back, aim.angle, false, t, 1);
       }
+      if (dock) docking(L);
       effects();
-      shardCounter(L);
+      hudMarks(L);
+      if (flash.a > 0.005) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.fillStyle = rgba(flash.color, flash.a);
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
     }
 
     const pullBack = () => (6 + 26 * aim.power) * u;
 
     function twinkles(t) {
       if (reduce) return;
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < 16; i++) {
         const x = (i * 173.3 + 40) % G.W, y = (i * 97.1 + 30) % G.H;
         const a = Math.max(0, Math.sin(t * (0.8 + (i % 5) * 0.3) + i * 1.7));
         ctx.fillStyle = rgba("#ffffff", a * 0.7);
@@ -707,9 +858,30 @@
       }
     }
 
-    function planet(p, sp) {
+    function drawComet() {
+      if (!comet) return;
+      const f = comet.life / comet.max;
+      const len = 90;
+      const sp = Math.hypot(comet.vx, comet.vy);
+      const tx = comet.x - (comet.vx / sp) * len, ty = comet.y - (comet.vy / sp) * len;
+      const g = ctx.createLinearGradient(comet.x, comet.y, tx, ty);
+      g.addColorStop(0, rgba("#ffffff", 0.75 * Math.min(1, f * 3))); g.addColorStop(1, rgba(C.ice, 0));
+      ctx.strokeStyle = g; ctx.lineWidth = 1.4 * u;
+      ctx.beginPath(); ctx.moveTo(comet.x, comet.y); ctx.lineTo(tx, ty); ctx.stroke();
+    }
+
+    function planet(p, ly, t) {
       if (p.ring) ring(p, true);
-      if (sp) ctx.drawImage(sp.cv, p.x - sp.half, p.y - sp.half, sp.half * 2, sp.half * 2);
+      if (ly) {
+        ctx.drawImage(ly.base, p.x - ly.half, p.y - ly.half, ly.half * 2, ly.half * 2);
+        ctx.save();
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.clip();
+        const span = p.r * 2;
+        const off = reduce ? span * 0.3 : (((t * ly.spin) % span) + span) % span;
+        ctx.drawImage(ly.bands, p.x - p.r - off, p.y - p.r, p.r * 4, p.r * 2);
+        ctx.restore();
+        ctx.drawImage(ly.shade, p.x - ly.half, p.y - ly.half, ly.half * 2, ly.half * 2);
+      }
       if (p.ring) ring(p, false);
     }
     function ring(p, back) {
@@ -722,6 +894,58 @@
         ctx.beginPath();
         ctx.ellipse(0, 0, p.r * m, p.r * m * 0.24, 0, back ? Math.PI : 0, back ? TAU : Math.PI);
         ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    /** A black hole: a wide glow, the far side of its disk bent up over the top and under the
+        bottom by gravity, the shadow with a thin bright ring, and the near side of the disk in front. */
+    function blackHole(p, t) {
+      const r = p.r;
+      const glow = ctx.createRadialGradient(p.x, p.y, r, p.x, p.y, r * 4.4);
+      glow.addColorStop(0, rgba(C.goldHi, 0.34)); glow.addColorStop(0.35, rgba(C.gold, 0.11)); glow.addColorStop(1, rgba(C.gold, 0));
+      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y, r * 4.4, 0, TAU); ctx.fill();
+      ctx.strokeStyle = rgba(C.ice, 0.14); ctx.lineWidth = u;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.3, 0, TAU); ctx.stroke();
+      disk(p, t, false);
+      const lens = ctx.createLinearGradient(0, p.y - r * 1.5, 0, p.y + r * 1.5);
+      lens.addColorStop(0, "rgba(255, 244, 222, 0.95)"); lens.addColorStop(0.5, rgba(C.goldHi, 0.3)); lens.addColorStop(1, rgba(C.gold, 0.6));
+      ctx.strokeStyle = lens; ctx.lineWidth = r * 0.34;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r * 1.27, 0, TAU); ctx.stroke();
+      ctx.fillStyle = "#000";
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, TAU); ctx.fill();
+      const pulse = reduce ? 0.85 : 0.75 + 0.25 * Math.sin(t * 3);
+      ctx.strokeStyle = rgba("#fff6e6", 0.95 * pulse); ctx.lineWidth = 1.4 * u;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r * 1.05, 0, TAU); ctx.stroke();
+      disk(p, t, true);
+    }
+    function disk(p, t, front) {
+      const r = p.r;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(-0.24);
+      const from = front ? 0 : Math.PI, to = front ? Math.PI : TAU;
+      for (let i = 0; i < 6; i++) {
+        const rr = r * (1.45 + i * 0.34);
+        const hot = 1 - i / 6;
+        // the side turning towards you is brighter
+        const g = ctx.createLinearGradient(-rr, 0, rr, 0);
+        g.addColorStop(0, i < 2 ? rgba("#fff4e0", 0.95) : rgba(C.goldHi, 0.3 + hot * 0.5));
+        g.addColorStop(1, rgba(C.gold, (0.3 + hot * 0.5) * 0.4));
+        ctx.strokeStyle = g;
+        ctx.lineWidth = (3.6 - i * 0.45) * u;
+        ctx.beginPath(); ctx.ellipse(0, 0, rr, rr * 0.22, 0, from, to); ctx.stroke();
+      }
+      if (!reduce) {
+        // glowing motes racing round, the inner ones fastest
+        for (let i = 0; i < 30; i++) {
+          const rr = r * (1.5 + (i % 6) * 0.32);
+          const a = (i * 2.39 + t * (9 / (rr / r))) % TAU;
+          const y = Math.sin(a) * rr * 0.22;
+          if ((y > 0) !== front) continue;
+          ctx.fillStyle = rgba(i % 3 ? C.goldHi : "#ffffff", 0.85);
+          ctx.beginPath(); ctx.arc(Math.cos(a) * rr, y, 1.3 * u, 0, TAU); ctx.fill();
+        }
       }
       ctx.restore();
     }
@@ -762,7 +986,7 @@
 
     function wormhole(c, r, col, t, dir) {
       const glow = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, r * 2);
-      glow.addColorStop(0, "rgba(2,4,8,0.95)"); glow.addColorStop(0.45, rgba(col, 0.22)); glow.addColorStop(1, rgba(col, 0));
+      glow.addColorStop(0, "rgba(2,4,8,0.95)"); glow.addColorStop(0.45, rgba(col, 0.24)); glow.addColorStop(1, rgba(col, 0));
       ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(c.x, c.y, r * 2, 0, TAU); ctx.fill();
       const spin = reduce ? 0 : t * 1.6 * dir;
       for (let i = 0; i < 3; i++) {
@@ -772,9 +996,8 @@
         ctx.beginPath(); ctx.arc(c.x, c.y, r * (1 - i * 0.24), a0, a0 + Math.PI * 1.3); ctx.stroke();
       }
       if (reduce) return;
-      // motes spiralling in
-      for (let i = 0; i < 8; i++) {
-        const f = (t * 0.45 + i / 8) % 1;
+      for (let i = 0; i < 10; i++) {
+        const f = (t * 0.45 + i / 10) % 1;
         const a = i * 0.8 + f * 5 * dir;
         const rr = r * 1.7 * (1 - f);
         ctx.fillStyle = rgba(col, f * 0.9);
@@ -792,9 +1015,9 @@
         ctx.beginPath(); ctx.moveTo(x, y - sz); ctx.lineTo(x + sz * 0.7, y); ctx.lineTo(x, y + sz); ctx.lineTo(x - sz * 0.7, y); ctx.closePath(); ctx.stroke();
         return;
       }
-      const halo = ctx.createRadialGradient(x, y, 0, x, y, sz * 2.6);
-      halo.addColorStop(0, rgba(C.ice, 0.4)); halo.addColorStop(1, rgba(C.ice, 0));
-      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(x, y, sz * 2.6, 0, TAU); ctx.fill();
+      const halo = ctx.createRadialGradient(x, y, 0, x, y, sz * 2.8);
+      halo.addColorStop(0, rgba(C.ice, 0.42)); halo.addColorStop(1, rgba(C.ice, 0));
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(x, y, sz * 2.8, 0, TAU); ctx.fill();
       const turn = reduce ? 1 : Math.cos(t * 2.4 + i * 1.3);
       const wdt = sz * 0.7 * (0.35 + 0.65 * Math.abs(turn));
       const face = ctx.createLinearGradient(x - wdt, y - sz, x + wdt, y + sz);
@@ -802,33 +1025,58 @@
       ctx.fillStyle = face;
       ctx.beginPath(); ctx.moveTo(x, y - sz); ctx.lineTo(x + wdt, y); ctx.lineTo(x, y + sz); ctx.lineTo(x - wdt, y); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = "rgba(255,255,255,0.8)"; ctx.lineWidth = 0.8 * u; ctx.stroke();
+      // a glint that sweeps across now and then
+      if (!reduce) {
+        const g = (t * 0.7 + i * 0.37) % 1;
+        if (g < 0.12) {
+          ctx.fillStyle = rgba("#ffffff", 1 - g / 0.12);
+          ctx.beginPath(); ctx.arc(x + sz * 0.25, y - sz * 0.35, 1.6 * u, 0, TAU); ctx.fill();
+        }
+      }
     }
 
-    function beacon(L, t) {
+    /** The beacon: a small station that turns, with a docking ring the probe has to reach. */
+    function station(L, t) {
       const g = L.target;
       const pulse = reduce ? 0.5 : 0.5 + 0.5 * Math.sin(t * 2.6);
-      const halo = ctx.createRadialGradient(g.x, g.y, g.r * 0.2, g.x, g.y, g.r * 1.9);
+      const halo = ctx.createRadialGradient(g.x, g.y, g.r * 0.2, g.x, g.y, g.r * 2);
       halo.addColorStop(0, rgba(C.gold, 0.22 + pulse * 0.1)); halo.addColorStop(1, rgba(C.gold, 0));
-      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(g.x, g.y, g.r * 1.9, 0, TAU); ctx.fill();
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(g.x, g.y, g.r * 2, 0, TAU); ctx.fill();
       ctx.save();
       ctx.translate(g.x, g.y);
-      ctx.rotate(reduce ? 0 : t * 0.5);
+      // outer dashed approach ring, turning slowly
+      ctx.save();
+      ctx.rotate(reduce ? 0 : t * 0.4);
       ctx.setLineDash([6 * u, 5 * u]);
-      ctx.strokeStyle = rgba(C.gold, 0.55);
+      ctx.strokeStyle = rgba(C.gold, 0.5);
       ctx.lineWidth = 1.2 * u;
-      ctx.beginPath(); ctx.arc(0, 0, g.r + 8 * u, 0, TAU); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.rotate(reduce ? 0 : -t * 1.1);
-      ctx.strokeStyle = rgba(C.goldHi, 0.7);
-      for (let i = 0; i < 4; i++) {
-        ctx.rotate(Math.PI / 2);
-        ctx.beginPath(); ctx.moveTo(g.r * 0.45, 0); ctx.lineTo(g.r * 0.8, 0); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, g.r + 9 * u, 0, TAU); ctx.stroke();
+      ctx.restore();
+      // the docking ring
+      ctx.strokeStyle = C.gold; ctx.lineWidth = 2 * u;
+      ctx.beginPath(); ctx.arc(0, 0, g.r, 0, TAU); ctx.stroke();
+      // modules on spokes, turning the other way
+      ctx.rotate(reduce ? 0.3 : -t * 0.6);
+      for (let i = 0; i < 3; i++) {
+        ctx.rotate(TAU / 3);
+        ctx.strokeStyle = rgba(C.goldHi, 0.65); ctx.lineWidth = 1.2 * u;
+        ctx.beginPath(); ctx.moveTo(5 * u, 0); ctx.lineTo(g.r * 0.62, 0); ctx.stroke();
+        ctx.fillStyle = "#c9d2de";
+        ctx.fillRect(g.r * 0.62 - 3 * u, -4 * u, 7 * u, 8 * u);
+        ctx.fillStyle = "#3d5f82";
+        ctx.fillRect(g.r * 0.62 - 1.5 * u, -9 * u, 4 * u, 4 * u);
+        ctx.fillRect(g.r * 0.62 - 1.5 * u, 5 * u, 4 * u, 4 * u);
       }
       ctx.restore();
-      ctx.strokeStyle = C.gold; ctx.lineWidth = 2 * u;
-      ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, TAU); ctx.stroke();
+      // hub and a blinking light
+      ctx.fillStyle = "#0c1119"; ctx.strokeStyle = C.goldHi; ctx.lineWidth = 1.4 * u;
+      ctx.beginPath(); ctx.arc(g.x, g.y, 5.5 * u, 0, TAU); ctx.fill(); ctx.stroke();
       ctx.fillStyle = C.goldHi;
-      ctx.beginPath(); ctx.arc(g.x, g.y, (3 + pulse * 1.5) * u, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(g.x, g.y, (2 + pulse * 1.4) * u, 0, TAU); ctx.fill();
+      if (reduce || Math.sin(t * 5) > 0.6) {
+        ctx.fillStyle = C.ice;
+        ctx.beginPath(); ctx.arc(g.x, g.y - g.r, 2 * u, 0, TAU); ctx.fill();
+      }
       // the project's name, kept on the board
       const size = 13 * u;
       ctx.font = `600 ${size}px 'Chakra Petch', 'Archivo', sans-serif`;
@@ -837,17 +1085,17 @@
       const label = projectTitle(L).toUpperCase();
       const half = ctx.measureText(label).width / 2;
       const lx = clamp(g.x, half + 8, G.W - half - 8);
-      const below = g.y + g.r + 12 * u + size;
-      ctx.fillText(label, lx, below > G.H - 6 ? g.y - g.r - 14 * u : below);
+      const below = g.y + g.r + 14 * u + size;
+      ctx.fillText(label, lx, below > G.H - 6 ? g.y - g.r - 16 * u : below);
     }
 
-    function cradle(L) {
+    function cradle(L, t) {
       const { x, y } = L.start;
       const a = aim.angle;
       const nx = -Math.sin(a), ny = Math.cos(a);
       const prong = 13 * u;
       const tipA = [x + nx * prong, y + ny * prong], tipB = [x - nx * prong, y - ny * prong];
-      const aiming = !flight && els.card.hidden;
+      const aiming = !flight && els.card.hidden && !dock;
       // power ring
       ctx.strokeStyle = rgba(C.ice, 0.18); ctx.lineWidth = 2 * u;
       ctx.beginPath(); ctx.arc(x, y, 24 * u, 0, TAU); ctx.stroke();
@@ -855,6 +1103,16 @@
         ctx.strokeStyle = aim.power > 0.85 ? C.goldHi : aim.power > 0.5 ? C.gold : C.ice;
         ctx.lineWidth = 2.4 * u;
         ctx.beginPath(); ctx.arc(x, y, 24 * u, -Math.PI / 2, -Math.PI / 2 + TAU * aim.power); ctx.stroke();
+        // where the last launch was aimed
+        if (lastAim) {
+          const la = lastAim.angle, rr = 30 * u;
+          ctx.save();
+          ctx.translate(x + Math.cos(la) * rr, y + Math.sin(la) * rr);
+          ctx.rotate(la);
+          ctx.fillStyle = rgba(C.muted, 0.85);
+          ctx.beginPath(); ctx.moveTo(-3 * u, 0); ctx.lineTo(3 * u, -3.5 * u); ctx.lineTo(3 * u, 3.5 * u); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
       }
       // the band, pulled back with the probe, snapping forward after a launch, or slack between the posts
       let px = null, py = null, alpha = 0.85;
@@ -871,7 +1129,6 @@
       if (px !== null) ctx.lineTo(px, py);
       ctx.lineTo(tipB[0], tipB[1]); ctx.stroke();
       ctx.lineCap = "butt";
-      // the two posts
       for (const [tx, ty] of [tipA, tipB]) {
         ctx.fillStyle = "#c9d2de";
         ctx.beginPath(); ctx.arc(tx, ty, 3.2 * u, 0, TAU); ctx.fill();
@@ -880,26 +1137,52 @@
       }
     }
 
-    function probe(x, y, angle, flying) {
+    /** The probe: a small craft with two solar panels, a lit window and, in flight, an engine flame. */
+    function probe(x, y, angle, flying, t, size) {
       ctx.save();
       ctx.translate(x, y);
       if (flying) {
-        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 14 * u);
-        g.addColorStop(0, rgba(C.goldHi, 0.55)); g.addColorStop(1, rgba(C.goldHi, 0));
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 14 * u, 0, TAU); ctx.fill();
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 20 * u * size);
+        g.addColorStop(0, rgba(C.goldHi, 0.5)); g.addColorStop(1, rgba(C.goldHi, 0));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 20 * u * size, 0, TAU); ctx.fill();
       }
       ctx.rotate(angle);
-      ctx.scale(u, u);
+      ctx.scale(u * size * 1.3, u * size * 1.3);
       if (flying) {
-        const flick = reduce ? 1 : 0.75 + Math.random() * 0.5;
-        ctx.fillStyle = "#ffb86b";
-        ctx.beginPath(); ctx.moveTo(-4, -2.4); ctx.lineTo(-4 - 9 * flick, 0); ctx.lineTo(-4, 2.4); ctx.closePath(); ctx.fill();
+        const flick = reduce ? 1 : 0.7 + Math.random() * 0.6;
+        ctx.fillStyle = C.ember;
+        ctx.beginPath(); ctx.moveTo(-6, -2.6); ctx.lineTo(-6 - 11 * flick, 0); ctx.lineTo(-6, 2.6); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#fff4dc";
+        ctx.beginPath(); ctx.moveTo(-6, -1.2); ctx.lineTo(-6 - 5 * flick, 0); ctx.lineTo(-6, 1.2); ctx.closePath(); ctx.fill();
       }
+      // solar panels
+      ctx.fillStyle = "#2c4a6b"; ctx.strokeStyle = C.ice; ctx.lineWidth = 0.6;
+      ctx.fillRect(-4, -12, 6, 7); ctx.strokeRect(-4, -12, 6, 7);
+      ctx.fillRect(-4, 5, 6, 7); ctx.strokeRect(-4, 5, 6, 7);
+      ctx.strokeStyle = "#8b97a9"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(-1, -5); ctx.lineTo(-1, 5); ctx.stroke();
+      // body and nose
       ctx.fillStyle = C.text;
-      ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(-6, -6); ctx.lineTo(-3, 0); ctx.lineTo(-6, 6); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = C.ice;
-      ctx.beginPath(); ctx.arc(2.5, 0, 1.8, 0, TAU); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-6, -3.6); ctx.lineTo(5, -3.6); ctx.quadraticCurveTo(11, 0, 5, 3.6); ctx.lineTo(-6, 3.6); ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = C.gold;
+      ctx.beginPath(); ctx.moveTo(5, -3.6); ctx.quadraticCurveTo(11, 0, 5, 3.6); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = flying || reduce || Math.sin(t * 4) > 0 ? C.ice : "#2f6f8c";
+      ctx.beginPath(); ctx.arc(1, 0, 1.6, 0, TAU); ctx.fill();
       ctx.restore();
+    }
+
+    /** After a landing the probe spirals into the station's hub and shrinks away. */
+    function docking(L) {
+      const g = L.target;
+      const f = 1 - dock.life / dock.max;
+      const ease = 1 - Math.pow(1 - f, 3);
+      const spin = ease * Math.PI * 1.5;
+      const dx = dock.x - g.x, dy = dock.y - g.y;
+      const x = g.x + (dx * Math.cos(spin) - dy * Math.sin(spin)) * (1 - ease);
+      const y = g.y + (dx * Math.sin(spin) + dy * Math.cos(spin)) * (1 - ease);
+      probe(x, y, dock.a + spin, false, 0, 1 - ease * 0.7);
     }
 
     /** The first stretch of the flight, as fading dots; a cross where it would crash. */
@@ -948,17 +1231,19 @@
       ctx.restore();
     }
 
+    /** The flight so far, with a bright tail that runs from gold to white-hot as the probe speeds up. */
     function flightTrail(points) {
       trailPath(points, rgba(C.gold, 0.28), 1.2 * u);
-      // a bright tail that fades out behind the probe
-      const tail = 70;
+      const tail = 80;
       const from = Math.max(1, points.length - tail);
       for (let i = from; i < points.length; i++) {
         const a = points[i - 1], b = points[i];
         if (!a || !b) continue;
         const f = (i - from) / tail;
-        ctx.strokeStyle = rgba(C.goldHi, f * 0.9);
-        ctx.lineWidth = (0.6 + f * 2.4) * u;
+        const heat = clamp((b[2] || 0) / (G.VMAX * 1.25), 0, 1);
+        const r = 239 + (255 - 239) * heat, gg = 199 + (246 - 199) * heat, bb = 119 + (226 - 119) * heat;
+        ctx.strokeStyle = `rgba(${r | 0}, ${gg | 0}, ${bb | 0}, ${f * 0.92})`;
+        ctx.lineWidth = (0.6 + f * (2.2 + heat * 1.4)) * u;
         ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
       }
     }
@@ -968,7 +1253,7 @@
         const f = r.life / r.max;
         ctx.strokeStyle = rgba(r.color, f * 0.9);
         ctx.lineWidth = r.w * u * (0.4 + f);
-        ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, TAU); ctx.stroke();
+        ctx.beginPath(); ctx.arc(r.x, r.y, Math.max(0.5, r.r), 0, TAU); ctx.stroke();
       }
       for (const p of parts) {
         const f = p.life / p.max;
@@ -978,6 +1263,8 @@
           ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
           ctx.fillRect(-p.size * u, -p.size * 0.7 * u, p.size * 2 * u, p.size * 1.4 * u);
           ctx.restore();
+        } else if (p.smoke) {
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.size * u * (1.6 - f * 0.6), 0, TAU); ctx.fill();
         } else {
           ctx.beginPath(); ctx.arc(p.x, p.y, p.size * u * (0.5 + f * 0.5), 0, TAU); ctx.fill();
         }
@@ -988,23 +1275,30 @@
       ctx.textAlign = "center";
       for (const fl of floats) {
         const f = fl.life / fl.max;
-        ctx.fillStyle = rgba(C.ice, Math.min(1, f * 2));
-        ctx.fillText(fl.text, fl.x, fl.y - (1 - f) * 22);
+        ctx.fillStyle = rgba(fl.color || C.ice, Math.min(1, f * 2));
+        ctx.fillText(fl.text, clamp(fl.x, 70 * u, G.W - 70 * u), Math.max(16 * u, fl.y - (1 - f) * 22));
       }
     }
 
-    /** Diamonds in the corner: the shards this flight has collected. */
-    function shardCounter(L) {
-      const n = L.shards.length;
-      if (!n) return;
+    /** Top-left of the board: the shards this flight has collected, and whether the thruster is ready. */
+    function hudMarks(L) {
       const got = flight ? flight.s.got : 0;
       const sz = 6 * u;
-      for (let i = 0; i < n; i++) {
-        const x = 22 * u + i * sz * 2.6, y = 22 * u;
+      const y = 32 * u;
+      let x = 40 * u;
+      for (let i = 0; i < L.shards.length; i++) {
         ctx.beginPath(); ctx.moveTo(x, y - sz); ctx.lineTo(x + sz * 0.7, y); ctx.lineTo(x, y + sz); ctx.lineTo(x - sz * 0.7, y); ctx.closePath();
         if (got & (1 << i)) { ctx.fillStyle = C.ice; ctx.fill(); }
         else { ctx.strokeStyle = rgba(C.ice, 0.55); ctx.lineWidth = u; ctx.stroke(); }
+        x += sz * 2.6;
       }
+      // thruster: a small flame, lit while it is ready
+      const ready = !flight || flight.fuel > 0;
+      x += sz * 0.8;
+      ctx.beginPath();
+      ctx.moveTo(x, y - sz); ctx.quadraticCurveTo(x + sz * 0.9, y, x, y + sz); ctx.quadraticCurveTo(x - sz * 0.9, y, x, y - sz);
+      if (ready) { ctx.fillStyle = C.ember; ctx.fill(); }
+      else { ctx.strokeStyle = rgba(C.ember, 0.45); ctx.lineWidth = u; ctx.stroke(); }
     }
 
     /* ---------------- the loop ---------------- */
@@ -1023,6 +1317,18 @@
       floats = floats.filter((fl) => fl.life > 0);
       if (shake > 0) shake = Math.max(0, shake - f * 1.2);
       if (snap > 0) snap = Math.max(0, snap - f);
+      if (flash.a > 0) flash.a = Math.max(0, flash.a - 0.02 * f);
+      if (dock) { dock.life -= f; if (dock.life <= 0) dock = null; }
+      if (!reduce) {
+        if (comet) {
+          comet.x += comet.vx * f; comet.y += comet.vy * f; comet.life -= f;
+          if (comet.life <= 0) comet = null;
+        } else if ((cometIn -= dt / 1000) <= 0) {
+          const fromLeft = Math.random() < 0.5;
+          comet = { x: fromLeft ? rand(-40, 300) : rand(700, 1040), y: rand(-30, 60), vx: (fromLeft ? 1 : -1) * rand(5, 8), vy: rand(2, 4), life: 90, max: 90 };
+          cometIn = rand(5, 10);
+        }
+      }
     }
 
     function frame(ts) {
@@ -1032,8 +1338,8 @@
       if (flight) {
         const L = lv();
         // a fixed number of physics steps per second, whatever the screen's refresh rate
-        acc += (dt / 1000) * G.STEPS_PER_SECOND;
-        let n = Math.min(8, Math.floor(acc));
+        acc += (dt / 1000) * G.STEPS_PER_SECOND * speedMul;
+        let n = Math.min(16, Math.floor(acc));
         acc -= n;
         while (n-- > 0 && flight) {
           const s = flight.s;
@@ -1043,28 +1349,32 @@
             for (let i = 0; i < L.shards.length; i++) if ((s.got & (1 << i)) && !(gotBefore & (1 << i))) onShard(i);
           }
           if (state === "warp") { onWarp(fx, fy); continue; }
-          if (s.t % 2 === 0) flight.trail.push([s.x, s.y]);
-          if (state !== "fly") { flight.trail.push([s.x, s.y]); land(state); }
+          if (s.t % 2 === 0) flight.trail.push([s.x, s.y, Math.hypot(s.vx, s.vy)]);
+          if (state !== "fly") { flight.trail.push([s.x, s.y, Math.hypot(s.vx, s.vy)]); land(state); }
+          else checkPasses();
         }
-        if (flight) exhaust(flight.s);
+        if (flight) {
+          exhaust(flight.s);
+          if (++hudTick % 6 === 0) telemetry();
+        }
       } else acc = 0;
       tick(dt);
       draw();
-      const busy = flight || parts.length || rings.length || floats.length || shake > 0 || snap > 0;
+      const busy = flight || parts.length || rings.length || floats.length || shake > 0 || snap > 0 || flash.a > 0 || dock;
       if (visible && (busy || !reduce)) raf = requestAnimationFrame(frame);
       else last = 0;
     }
     function kick() { if (!raf && visible) { last = 0; raf = requestAnimationFrame(frame); } }
 
-    /* ---------------- input: drag back from anywhere and let go ---------------- */
+    /* ---------------- input: pull back from anywhere and let go ---------------- */
     function toWorld(e) {
       const r = canvas.getBoundingClientRect();
       return { x: (e.clientX - r.left) / scale, y: (e.clientY - r.top) / scale };
     }
     canvas.addEventListener("pointerdown", (e) => {
-      // a tap during a flight calls the probe back, so a long miss never makes you wait
-      if (flight) { land("recalled"); return; }
-      if (!els.card.hidden) return;
+      if (introOpen()) return;
+      if (flight) { flightTap(); return; }
+      if (!els.card.hidden || dock) return;
       canvas.setPointerCapture(e.pointerId);
       drag = { from: toWorld(e) };
       kick();
@@ -1081,7 +1391,7 @@
       const reach = Math.max(120, 170 * scale);
       aim.power = Math.min(1, (len * scale) / reach);
       drag.moved = true;
-      els.power.style.setProperty("--p", aim.power.toFixed(2));
+      telemetry();
       draw();
     });
     const endDrag = () => {
@@ -1096,12 +1406,17 @@
     canvas.addEventListener("keydown", (e) => {
       const k = e.key;
       if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " ", "Enter"].includes(k)) e.preventDefault();
-      if (flight) {
-        if (k === " " || k === "Enter") land("recalled");
-        else if (k === "r" || k === "R") loadLevel(level);
+      if (k === "f" || k === "F") { toggleFull(); return; }
+      if (introOpen()) {
+        if (k === " " || k === "Enter") { closeIntro(); draw(); }
         return;
       }
-      if (!els.card.hidden) return;
+      if (flight) {
+        if (k === " " || k === "Enter") flightTap();
+        else if (k === "r" || k === "R") land("recalled");
+        return;
+      }
+      if (!els.card.hidden || dock) return;
       // small steps by default, big ones with Shift
       const turn = e.shiftKey ? 0.05 : 0.01;
       const push = e.shiftKey ? 0.1 : 0.02;
@@ -1112,17 +1427,44 @@
       else if (k === " " || k === "Enter") { launch(); return; }
       else if (k === "r" || k === "R") { loadLevel(level); return; }
       else return;
-      els.power.style.setProperty("--p", aim.power.toFixed(2));
+      telemetry();
       draw();
     });
 
-    els.restart.addEventListener("click", () => { sfx("click"); loadLevel(level); });
+    /* ---------------- the console's buttons ---------------- */
+    els.restart.addEventListener("click", () => { sfx("click"); if (introOpen()) closeIntro(); loadLevel(level); });
     els.skip.addEventListener("click", () => {
       sfx("click");
+      if (introOpen()) closeIntro();
       save.open = Math.min(N, Math.max(save.open, level + 2));
       persist();
       loadLevel((level + 1) % N);
     });
+    if (els.speed) {
+      els.speed.addEventListener("click", () => {
+        speedMul = speedMul === 1 ? 2 : 1;
+        els.speed.setAttribute("aria-pressed", String(speedMul === 2));
+        els.speed.textContent = `${speedMul}×`;
+        els.speed.setAttribute("aria-label", speedMul === 2 ? "Flight speed: double. Switch to normal" : "Flight speed: normal. Switch to double");
+        sfx("click");
+      });
+    }
+    const canFull = !!(els.game && els.game.requestFullscreen && document.fullscreenEnabled);
+    function toggleFull() {
+      if (!canFull) return;
+      if (document.fullscreenElement) document.exitFullscreen();
+      else els.game.requestFullscreen().catch(() => {});
+    }
+    if (els.full) {
+      if (!canFull) els.full.hidden = true;
+      els.full.addEventListener("click", () => { sfx("click"); toggleFull(); });
+      document.addEventListener("fullscreenchange", () => {
+        const on = document.fullscreenElement === els.game;
+        els.full.setAttribute("aria-label", on ? "Leave full screen" : "Play full screen");
+        els.full.classList.toggle("on", on);
+        if (on) canvas.focus({ preventScroll: true });
+      });
+    }
 
     new IntersectionObserver((entries) => {
       visible = entries[0].isIntersecting;
@@ -1138,5 +1480,8 @@
     level = first;
     resize();
     loadLevel(first);
+    let started = false;
+    try { started = sessionStorage.getItem("slingshot-started") === "1"; } catch (e) { /* storage blocked */ }
+    if (!started) openIntro();
   }
 })(typeof window !== "undefined" ? window : globalThis);
