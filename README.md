@@ -31,7 +31,7 @@ Project screenshots in `assets/projects/` come from each project's repository.
 - An engineering section that names where each practice is enforced, linking to those projects
 - Command palette (`Ctrl/⌘ + K`); type a question in the palette to ask mission control
 - One typeface (Archivo, wide cut for headings) and one gold accent on flat panels
-- Motion: headings rise word by word, sections slide in as you scroll, the timeline fills as you pass it, constellations draw themselves, and a stack ticker runs under the hero. All of it is off for visitors who ask for reduced motion
+- Motion: headings rise word by word, sections slide in as you scroll, the timeline fills as you pass it, and constellations draw themselves. All of it is off for visitors who ask for reduced motion
 - Link previews (Open Graph image and tags) and structured data for search engines
 - Fully responsive, keyboard accessible, respects `prefers-reduced-motion`
 

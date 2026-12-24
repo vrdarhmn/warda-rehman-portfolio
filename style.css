@@ -1014,23 +1014,6 @@ body.locked .chat-launcher { opacity: 0; pointer-events: none; }
           mask-image: radial-gradient(ellipse 34% 58% at 76% 52%, #000, transparent 72%);
 }
 
-/* Stack ticker */
-.ticker {
-  position: relative;
-  border-block: 1px solid var(--rule);
-  background: var(--hull);
-  overflow: hidden;
-  padding: 18px 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-}
-.ticker-track { display: flex; width: max-content; animation: ticker 55s linear infinite; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
-.ticker li { display: flex; align-items: center; gap: 30px; padding-right: 30px; font-size: 15px; font-weight: 600; font-stretch: var(--wide); color: var(--muted); white-space: nowrap; }
-.ticker li::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--foil); }
-@keyframes ticker { to { transform: translateX(-50%); } }
-.ticker + .section { border-top: 0; }
-
 /* Section tags: number, name and a line that draws out */
 .section-tag {
   display: flex; align-items: center; gap: 12px;

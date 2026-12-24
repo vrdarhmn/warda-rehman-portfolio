@@ -738,7 +738,7 @@ $$(".showcase").forEach((card) => {
 /* =========================================================
    MOTION
    Hero entrance, scroll reveals, counters, the typing line,
-   the tracking clock, the ticker and the timeline. The <head>
+   the tracking clock and the timeline. The <head>
    sets html.motion, which hides what will animate in; for
    reduced motion it is never set and everything shows at once.
 ========================================================= */
@@ -841,16 +841,6 @@ if (hudClock) {
   const tickClock = () => { hudClock.textContent = fmt.format(new Date()); };
   tickClock();
   setInterval(tickClock, 1000);
-}
-
-// Ticker: a second copy of the list makes the loop seamless
-const tickerTrack = $(".ticker-track");
-if (tickerTrack) {
-  [...tickerTrack.children].forEach((li) => {
-    const copy = li.cloneNode(true);
-    copy.setAttribute("aria-hidden", "true");
-    tickerTrack.appendChild(copy);
-  });
 }
 
 // Scroll progress bar, and the timeline line filling as you pass it
