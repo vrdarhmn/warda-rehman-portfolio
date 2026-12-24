@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lost in space — Syeda Warda Rehman</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#06090f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='13' fill='%23e9edf3'/%3E%3Cellipse cx='32' cy='32' rx='28' ry='8' fill='none' stroke='%23e2b45c' stroke-width='3.5' transform='rotate(-20 32 32)'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Self-contained on purpose: this page must work for any broken link,
+       so it does not depend on the site's stylesheet or scripts */
+    :root { --space: #06090f; --hull: #0c1119; --rule-strong: #2b3648; --text: #e9edf3; --muted: #9aa4b5; --foil: #e2b45c; --ice: #7cc7e8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; background: var(--space); color: var(--text); }
+    body {
+      display: grid; place-items: center; min-height: 100vh; padding: 40px 24px;
+      font: 400 17px/1.6 "Archivo", system-ui, sans-serif;
+      background:
+        radial-gradient(1px 1px at 12% 22%, rgba(233, 237, 243, 0.7), transparent),
+        radial-gradient(1px 1px at 78% 14%, rgba(233, 237, 243, 0.5), transparent),
+        radial-gradient(1.5px 1.5px at 64% 72%, rgba(233, 237, 243, 0.6), transparent),
+        radial-gradient(1px 1px at 30% 84%, rgba(233, 237, 243, 0.4), transparent),
+        radial-gradient(1px 1px at 90% 58%, rgba(233, 237, 243, 0.5), transparent),
+        radial-gradient(ellipse 50% 40% at 50% 40%, rgba(124, 199, 232, 0.06), transparent 70%),
+        var(--space);
+    }
+    main { width: min(560px, 100%); text-align: center; }
+    .orbit { display: block; width: 180px; height: 120px; margin: 0 auto 6px; overflow: visible; }
+    .drift { animation: drift 9s ease-in-out infinite; transform-origin: 90px 60px; }
+    @keyframes drift { 50% { transform: translate(10px, -6px) rotate(14deg); } }
+    .code { display: inline-block; margin-bottom: 18px; padding: 4px 9px 3px; border: 1px solid rgba(226, 180, 92, 0.5); font: 600 13px/1 "Chakra Petch", sans-serif; letter-spacing: 0.16em; color: var(--foil); }
+    h1 { margin-bottom: 14px; font: 700 clamp(44px, 11vw, 76px)/0.95 "Chakra Petch", sans-serif; letter-spacing: 0.01em; }
+    p { color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
+    a { display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border: 1px solid var(--rule-strong); border-radius: 2px; color: var(--text); text-decoration: none; font: 600 15px/1 "Chakra Petch", sans-serif; letter-spacing: 0.03em; transition: border-color 0.2s, background 0.2s; }
+    a:hover { border-color: var(--muted); background: var(--hull); }
+    a.primary { border-color: var(--foil); background: var(--foil); color: var(--space); }
+    a.primary:hover { background: #efc777; }
+    a:focus-visible { outline: 2px solid var(--foil); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .drift { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="orbit" viewBox="0 0 180 120" aria-hidden="true">
+      <ellipse cx="90" cy="60" rx="80" ry="26" fill="none" stroke="#2b3648" stroke-dasharray="2 7" transform="rotate(-12 90 60)" />
+      <g class="drift">
+        <path d="M108 52 L84 44 L89 52 L84 60 Z" fill="#e9edf3" />
+        <path d="M84 52 H58" stroke="#e2b45c" stroke-width="1.4" stroke-dasharray="3 5" />
+      </g>
+    </svg>
+    <span class="code">ERROR 404</span>
+    <h1>Lost in space</h1>
+    <p>This page drifted out of range, or it never existed. The rest of the site is still on course.</p>
+    <div class="actions">
+      <a class="primary" href="/warda-rehman-portfolio/">Back to the homepage</a>
+      <a href="/warda-rehman-portfolio/#work">See my work</a>
+    </div>
+  </main>
+</body>
+</html>

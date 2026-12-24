@@ -1805,3 +1805,84 @@ h3 { letter-spacing: 0; }
   .xp-timeline .timeline-content { padding: 20px 18px 22px; }
   .archive-tag { display: none; }
 }
+
+/* =========================================================
+   SKIP LINK, HERO EXTRAS, FOOTERS AND THE SLINGSHOT GAME
+========================================================= */
+
+.skip-link {
+  position: fixed; left: 16px; top: -64px; z-index: 600;
+  padding: 10px 16px; border-radius: 2px;
+  background: var(--foil); color: var(--space);
+  font-family: var(--display); font-weight: 700; letter-spacing: 0.04em;
+  transition: top 0.2s var(--ease);
+}
+.skip-link:focus { top: 12px; }
+
+.hero-role .typed { color: var(--text); }
+.hero-facts b { font-weight: 600; color: var(--text); }
+
+.mobile-nav-footer { display: grid; gap: 14px; }
+.mobile-nav-footer span { display: flex; flex-wrap: wrap; gap: 22px; }
+.mobile-nav-footer a:hover { color: var(--text); }
+.footer-links { flex-wrap: wrap; gap: 12px 24px; }
+
+/* ---- Slingshot ---- */
+/* The board keeps its 1000:560 shape; on short screens it narrows so the
+   readout, board and controls fit on one screen */
+.game { display: grid; gap: 14px; width: min(100%, max(560px, calc((100svh - 300px) * 1.7857))); margin-inline: auto; }
+.game-hud { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.game-mission p { margin-bottom: 4px; font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--foil); }
+.game-mission h3 { font-size: clamp(22px, 2.4vw, 30px); }
+.game-pips { display: flex; gap: 8px; margin-right: auto; margin-left: 12px; align-self: center; }
+.game-pips i { width: 26px; height: 6px; background: var(--rule-strong); transform: skewX(-24deg); transition: background 0.4s, box-shadow 0.4s; }
+.game-pips i.done { background: var(--foil); }
+.game-pips i.now { box-shadow: 0 0 0 1px var(--hull), 0 0 0 2px var(--foil); }
+.game-stats { display: flex; gap: 28px; }
+.game-stats dt { font-size: 12.5px; color: var(--dim); }
+.game-stats dd { font-family: var(--display); font-size: 18px; font-weight: 600; color: var(--text); }
+
+.game-stage {
+  position: relative; overflow: hidden;
+  border: 1px solid var(--rule); border-radius: var(--r-panel);
+  background: radial-gradient(ellipse 60% 70% at 66% 45%, rgba(124, 199, 232, 0.06), transparent 70%), var(--hull);
+}
+#gameCanvas { display: block; width: 100%; touch-action: none; cursor: crosshair; }
+#gameCanvas:focus-visible { outline: 2px solid var(--foil); outline-offset: -2px; }
+.game-card {
+  position: absolute; left: 50%; top: 50%;
+  width: min(430px, calc(100% - 32px));
+  padding: 24px 26px;
+  border: 1px solid rgba(226, 180, 92, 0.5); border-radius: var(--r-panel);
+  background: rgba(9, 13, 20, 0.94);
+  transform: translate(-50%, -50%);
+  animation: game-card-in 0.5s var(--ease);
+}
+@keyframes game-card-in { from { opacity: 0; transform: translate(-50%, -42%); } }
+.game-card-kicker { margin-bottom: 8px; font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--foil); }
+.game-card h3 { margin-bottom: 6px; font-size: 26px; }
+.game-card-sub { margin-bottom: 16px; color: var(--muted); }
+.game-card-total { margin: -4px 0 16px; font-weight: 600; color: var(--go); }
+.game-card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.game-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.game-status { flex: 1 1 320px; min-height: 1.5em; font-size: 15px; color: var(--muted); }
+.game-power { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--dim); }
+.game-power b { position: relative; width: 120px; height: 6px; overflow: hidden; background: var(--rule-strong); }
+.game-power b i { position: absolute; inset: 0; background: var(--foil); transform-origin: 0 50%; transform: scaleX(var(--p, 0.6)); transition: transform 0.12s; }
+.game-buttons { display: flex; gap: 8px; }
+.game-btn {
+  height: 36px; padding: 0 14px;
+  border: 1px solid var(--rule-strong); border-radius: 2px;
+  font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--text);
+  transition: border-color 0.2s, background 0.2s;
+}
+.game-btn:hover { border-color: var(--muted); background: var(--hull-2); }
+.game-keys { font-size: 13px; color: var(--dim); }
+
+@media (max-width: 680px) {
+  .game-pips { order: 3; margin: 0; }
+  .game-card { position: static; width: auto; margin: 0 12px 12px; transform: none; animation-name: pop; }
+  .game-power b { width: 84px; }
+  .game-keys { display: none; }
+}

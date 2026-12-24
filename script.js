@@ -1525,6 +1525,12 @@ window.addEventListener("keydown", (event) => {
 
   // GitHub data arrives after the page loads; redraw the views that use it
   window.addEventListener("telemetry:data", (event) => {
+    // The hero's "last pushed" note shows once telemetry.js has filled it in
+    setTimeout(() => {
+      const push = $("[data-last-push]");
+      const note = $(".push-note");
+      if (push && note && push.textContent.trim()) note.hidden = false;
+    }, 60);
     gh = event.detail || gh;
     ghFailed = !gh;
     if (["now", "builds", "activity"].includes(view)) show(view, true);

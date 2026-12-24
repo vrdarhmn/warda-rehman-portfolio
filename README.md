@@ -1,6 +1,6 @@
 # Syeda Warda Rehman — Portfolio
 
-The portfolio of Syeda Warda Rehman, an AI and machine learning engineer looking for graduate and junior roles. It is space-themed and lively: a twinkling starfield, a planet hero in a tracking frame, projects presented as missions and skills as constellations, with an Experience section and a one-page CV for recruiters. Each project card shows its **live build status** from GitHub, and **mission control**, a chat in the corner, answers questions about the projects by quoting their docs.
+The portfolio of Syeda Warda Rehman, an AI and machine learning engineer looking for graduate and junior roles. It is space-themed and lively: a twinkling starfield, a planet hero in a tracking frame, projects presented as missions and skills as constellations, with an Experience section, a one-page CV for recruiters and a small gravity game. Each project card shows its **live build status** from GitHub, and **mission control**, a chat in the corner, answers questions about the projects by quoting their docs.
 
 Live: https://vrdarhmn.github.io/warda-rehman-portfolio/
 
@@ -24,7 +24,10 @@ Live: https://vrdarhmn.github.io/warda-rehman-portfolio/
 Project screenshots in `assets/projects/` come from each project's repository.
 
 ## Features
-- Sections in the order a recruiter reads: Work, Experience, Method, the flight deck, About, Skills, Services and Contact, with a downloadable CV (`Syeda-Warda-Rehman-CV.pdf`) in the header, the hero, Experience and Contact
+- Sections in the order a recruiter reads: Work, Experience, Skills, About, Method, the flight deck, Play, Services and Contact, numbered 01 to 09, with a downloadable CV (`Syeda-Warda-Rehman-CV.pdf`) in the header, the hero, Experience, Contact, the footer and the mobile menu
+- The hero names the role it is aimed at, types a few more ways of saying it, links GitHub and LinkedIn, and says when I last pushed to GitHub (read live, shown only once GitHub answers)
+- Slingshot (`assets/game.js`): an original gravity game. Drag back from the probe and let go, and every planet bends its path; land on the beacon to unlock one of five projects, then open it. Five missions with planets and debris fields, a dotted preview of the first part of each flight, keyboard controls, a tap (or Space) to call a long flight back, and your best total saved in the browser. The board narrows on short screens so it fits on one screen, and its marks and labels keep a readable size on phones
+- A skip link for keyboard users, and a `404.html` that sends lost visitors back home
 - Experience: the 10Pearls internship, the current role and the final-year project as a timeline, next to the degree, CGPA and convocation date
 - Projects in three tiers (in service, recent builds, earlier projects and coursework), filterable by area, each with a detail pop-up
 - Live status on each card from the public GitHub API: the latest run of its CI or pipeline, and when it was last pushed
@@ -40,7 +43,7 @@ Project screenshots in `assets/projects/` come from each project's repository.
 - Command palette (`Ctrl/⌘ + K`); type a question in the palette to ask mission control
 - Two typefaces: Chakra Petch, an angular face from aerospace lettering, for the name, titles, tags and buttons, and Archivo for reading; one gold accent on flat panels. The hero name arrives with two gold outlines trailing behind it, and on wide screens a ruler on the left edge shows which numbered section you are in
 - Motion: headings rise word by word, sections slide in as you scroll, the timeline fills as you pass it, and constellations draw themselves. Stars stretch into streaks when you scroll fast, a few faint constellations drift in the right-hand margin, and project cards settle back in when you change the filter. All of it is off for visitors who ask for reduced motion
-- Link previews (Open Graph image and tags) and structured data for search engines
+- Link previews (Open Graph image and tags) and structured data for search engines. `assets/og.png` shows the hero lettering next to the ringed planet
 - Fully responsive, keyboard accessible, respects `prefers-reduced-motion`
 
 ## Live status
@@ -64,10 +67,13 @@ It ranks passages with BM25, quotes the best one with its best-matching sentence
 
 ```bash
 npm run kb     # fetches the public READMEs and writes assets/chat/kb.js
-npm test       # accuracy, refusals, links, live status, and private projects staying private
+npm test       # accuracy, refusals, links, live status, private projects staying private, and the game
 ```
 
 A new project needs three things: its entry in `projects` in `script.js` (with a `gh` field if its repository is public), its card in `index.html`, and its aliases (and README, if public) in `content/sources.json`. The tests fail if one is missing.
+
+## Slingshot
+The physics is a small, deterministic simulation in `assets/game.js` that runs the same in Node and the browser, so `tests/game.test.mjs` can check every mission: each one points at a real project, nothing starts inside a planet or on the beacon, a search over angles and powers finds several winning shots, a straight shot never wins from mission 2 on, and the same launch always flies the same path. After moving a planet or changing its pull, run `npm test`: a mission that can no longer be won fails the build.
 
 ## CV
 `Syeda-Warda-Rehman-CV.pdf` is printed from `cv/cv.html` (US Letter, one page). After editing the HTML, print it again from Chrome or Edge with headers and footers turned off, or headless:

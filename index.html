@@ -8,11 +8,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vrdarhmn.github.io/warda-rehman-portfolio/" />
   <meta property="og:title" content="Syeda Warda Rehman — AI and Machine Learning Engineer" />
-  <meta property="og:description" content="16 projects in AI agents, retrieval, evals, voice and computer vision, with live build status from GitHub and a chat that answers from the project docs." />
+  <meta property="og:description" content="AI and machine learning engineer, open to graduate and junior roles: 16 projects in agents, retrieval, forecasting and computer vision, live build status from GitHub, a CV and a small gravity game." />
   <meta property="og:image" content="https://vrdarhmn.github.io/warda-rehman-portfolio/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Syeda Warda Rehman, AI Developer, next to a ringed planet" />
+  <meta property="og:image:alt" content="Syeda Warda Rehman, AI and machine learning engineer, next to a ringed planet" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=18" />
+  <link rel="stylesheet" href="style.css?v=20" />
   <script>
     // Hide what will animate in before the first paint. If script.js never
     // starts the animations, show everything after three seconds.
@@ -49,6 +49,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#top">Skip to main content</a>
   <!-- Deep space background -->
   <!-- Launch countdown: plays once a visit; click or any key skips it -->
   <div class="launch" id="launch" aria-hidden="true">
@@ -94,8 +95,9 @@
     <nav class="desktop-nav" aria-label="Primary navigation">
       <a href="#work" data-nav="work">Work</a>
       <a href="#experience" data-nav="experience">Experience</a>
-      <a href="#about" data-nav="about">About</a>
       <a href="#skills" data-nav="skills">Skills</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#play" data-nav="play">Play</a>
       <a href="#contact" data-nav="contact">Contact</a>
     </nav>
 
@@ -111,10 +113,14 @@
     <div class="mobile-nav-inner">
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
-      <a href="#about">About</a>
       <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#play">Play</a>
       <a href="#contact">Contact</a>
-      <div class="mobile-nav-footer"><a href="mailto:s.wardarehman22@gmail.com">s.wardarehman22@gmail.com</a></div>
+      <div class="mobile-nav-footer">
+        <a href="mailto:s.wardarehman22@gmail.com">s.wardarehman22@gmail.com</a>
+        <span><a href="Syeda-Warda-Rehman-CV.pdf" download>CV ↓</a><a href="https://github.com/vrdarhmn" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/warda-rehman22" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></span>
+      </div>
     </div>
   </div>
 
@@ -128,7 +134,7 @@
           <span class="hero-name-word" data-text="WARDA" aria-hidden="true">WARDA</span>
           <span class="sr-only">Syeda Warda Rehman, AI and machine learning engineer</span>
         </h1>
-        <p class="hero-role" data-enter>AI &amp; machine learning engineer<span class="block-caret" aria-hidden="true"></span></p>
+        <p class="hero-role" data-enter><span class="sr-only">AI engineer, machine learning engineer and Python developer</span><span class="typed" id="heroTyped" aria-hidden="true" data-phrases='["AI &amp; machine learning engineer", "Python developer", "Generative AI developer", "Computer vision developer"]'>AI &amp; machine learning engineer</span><span class="block-caret" aria-hidden="true"></span></p>
         <p class="hero-description" data-enter>
           I've just finished a B.Sc. in Computer Science, and I build AI that shows its work:
           answers that cite their sources, forecasts that explain themselves, and tests that
@@ -138,10 +144,12 @@
           <a href="#work" class="button button-primary">See my work</a>
           <a href="Syeda-Warda-Rehman-CV.pdf" class="button button-secondary" download>Download CV</a>
           <a href="https://github.com/vrdarhmn" class="button button-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/warda-rehman22" class="button button-secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
         <ul class="hero-facts" data-enter>
           <li><span class="status-dot ping" aria-hidden="true"></span>Open to graduate and junior roles in AI, machine learning and Python</li>
           <li><span class="fact-ring" aria-hidden="true"></span><span>Karachi, Pakistan, <span id="heroClock">00:00:00</span> local time</span></li>
+          <li><span class="fact-ring" aria-hidden="true"></span><span>16 projects and 3 live demos<span class="push-note" hidden>, last pushed to GitHub <b data-last-push></b><i data-last-push-label hidden></i></span></span></li>
         </ul>
       </div>
 
@@ -550,6 +558,106 @@
       </div>
     </section>
 
+    <!-- ============ SKILLS ============ -->
+    <section class="section skills-section" id="skills">
+      <div class="section-shell">
+        <div class="section-heading">
+          <div class="title-block">
+            <h2 class="split">Skills</h2>
+            <p class="section-tag"><span>03</span>Constellations<i></i></p>
+          </div>
+          <p class="section-intro">The tools I use across generative AI, machine learning and software development.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-panel">
+            <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="8,48 30,20 54,34 80,10 112,26" /><circle cx="8" cy="48" r="2.4"/><circle cx="30" cy="20" r="2.4"/><circle cx="54" cy="34" r="2.4"/><circle cx="80" cy="10" r="2.4"/><circle cx="112" cy="26" r="2.4"/></svg>
+            <h3>AI and generative AI</h3>
+            <p>Building applications around modern language models, retrieval and intelligent interaction.</p>
+            <div class="skill-tags"><span>Claude API</span><span>Claude Agent SDK</span><span>MCP</span><span>RAG</span><span>LLM evals</span><span>OpenAI API</span><span>Gemini</span><span>LangChain</span><span>Pinecone</span><span>Ollama</span><span>Prompt Engineering</span></div>
+          </article>
+
+          <article class="skill-panel">
+            <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="10,46 34,26 58,40 84,16 110,30" /><polyline points="34,26 40,8" /><circle cx="10" cy="46" r="2.4"/><circle cx="34" cy="26" r="2.4"/><circle cx="58" cy="40" r="2.4"/><circle cx="84" cy="16" r="2.4"/><circle cx="110" cy="30" r="2.4"/><circle cx="40" cy="8" r="2.4"/></svg>
+            <h3>Machine learning</h3>
+            <p>Models trained, compared and explained on held-out data, then retrained on a schedule.</p>
+            <div class="skill-tags"><span>scikit-learn</span><span>XGBoost</span><span>TensorFlow</span><span>SHAP</span><span>pandas</span><span>NumPy</span><span>Time-series features</span><span>Model evaluation</span></div>
+          </article>
+
+          <article class="skill-panel">
+            <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="10,14 40,30 70,18 96,44" /><polyline points="40,30 52,54" /><circle cx="10" cy="14" r="2.4"/><circle cx="40" cy="30" r="2.4"/><circle cx="70" cy="18" r="2.4"/><circle cx="96" cy="44" r="2.4"/><circle cx="52" cy="54" r="2.4"/></svg>
+            <h3>Programming</h3>
+            <p>Strong programming foundations across multiple languages and software paradigms.</p>
+            <div class="skill-tags"><span>Python</span><span>TypeScript</span><span>Java</span><span>C++</span><span>OOP</span><span>DSA</span></div>
+          </article>
+
+          <article class="skill-panel">
+            <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="14,40 44,12 76,40 106,12" /><circle cx="14" cy="40" r="2.4"/><circle cx="44" cy="12" r="2.4"/><circle cx="76" cy="40" r="2.4"/><circle cx="106" cy="12" r="2.4"/></svg>
+            <h3>Backend and APIs</h3>
+            <p>Connecting applications to external services, APIs and intelligent backend workflows.</p>
+            <div class="skill-tags"><span>FastAPI</span><span>Flask</span><span>Spring Boot</span><span>PostgreSQL</span><span>pgvector</span><span>REST APIs</span><span>Microservices</span></div>
+          </article>
+
+          <article class="skill-panel">
+            <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polygon points="30,12 90,12 104,46 16,46" /><circle cx="30" cy="12" r="2.4"/><circle cx="90" cy="12" r="2.4"/><circle cx="104" cy="46" r="2.4"/><circle cx="16" cy="46" r="2.4"/></svg>
+            <h3>Computer vision</h3>
+            <p>Hand, face and pose tracking on small devices, as in a gesture-controlled smart mirror.</p>
+            <div class="skill-tags"><span>MediaPipe</span><span>OpenCV</span><span>Pose estimation</span><span>Gesture recognition</span><span>TensorFlow Lite</span><span>Raspberry Pi</span></div>
+          </article>
+
+          <article class="skill-panel">
+            <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="12,30 46,30 66,10 66,50 100,30" /><circle cx="12" cy="30" r="2.4"/><circle cx="46" cy="30" r="2.4"/><circle cx="66" cy="10" r="2.4"/><circle cx="66" cy="50" r="2.4"/><circle cx="100" cy="30" r="2.4"/></svg>
+            <h3>Development tools</h3>
+            <p>Tests and checks that run on every push, and containers that start with one command.</p>
+            <div class="skill-tags"><span>Git</span><span>GitHub Actions</span><span>Docker</span><span>pytest</span><span>Vitest</span><span>Jupyter</span></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about-section" id="about">
+      <div class="section-shell">
+        <div class="section-heading">
+          <div class="title-block">
+            <h2 class="split">About</h2>
+            <p class="section-tag"><span>04</span>About the pilot<i></i></p>
+          </div>
+          <p class="section-intro">Curious by nature, technical by practice.</p>
+        </div>
+        <div class="about-grid">
+          <div class="id-wrap">
+            <div class="id-card">
+              <p class="id-top">CREW RECORD</p>
+              <div class="id-main">
+                <div class="id-avatar" aria-hidden="true"><span>WR</span><i></i></div>
+                <div>
+                  <p class="id-name">Syeda Warda Rehman</p>
+                  <p class="id-role">AI and machine learning engineer</p>
+                  <p class="id-status"><span class="status-dot"></span>Open to graduate and junior roles</p>
+                </div>
+              </div>
+              <dl class="id-rows">
+                <div><dt>Based in</dt><dd>Karachi, Pakistan</dd></div>
+                <div><dt>Degree</dt><dd>B.Sc. Computer Science</dd></div>
+                <div><dt>CGPA</dt><dd>3.58 / 4.0</dd></div>
+                <div><dt>Convocation</dt><dd>January 2027</dd></div>
+                <div><dt>Focus</dt><dd>Generative AI, ML and vision</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="about-side">
+            <div class="words-panel">
+              <p class="words-label"><span class="status-dot"></span>In my words</p>
+              <p class="words-text" id="wordsText">I've just completed a B.Sc. in Computer Science at Iqra University, and I build software around intelligent systems, machine learning and natural-language interaction: RAG pipelines and Claude agents, forecasting models that explain their predictions, and computer vision that runs on a Raspberry Pi.</p>
+            </div>
+            <a class="cta-bar" href="#contact"><span aria-hidden="true">▸</span>For teams: AI features that show their work, tested before they ship.</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ ENGINEERING / TRAJECTORY ============ -->
     <section class="section engineering-section" id="method">
       <div class="section-shell">
@@ -557,7 +665,7 @@
           <div>
             <div class="title-block">
               <h2 class="split">Method</h2>
-              <p class="section-tag"><span>03</span>Checked before every launch<i></i></p>
+              <p class="section-tag"><span>05</span>Checked before every launch<i></i></p>
             </div>
             <p class="large-copy">Four checks I hold my AI projects to. Each one is enforced in code, not just promised: open a mission to see where.</p>
           </div>
@@ -579,7 +687,7 @@
         <div class="section-heading">
           <div class="title-block">
             <h2 class="split">Flight deck</h2>
-            <p class="section-tag"><span>04</span>Live from GitHub<i></i></p>
+            <p class="section-tag"><span>06</span>Live from GitHub<i></i></p>
           </div>
           <p class="section-intro">What I'm building right now, read from GitHub as you look. Click anything on the deck, or pick a view.</p>
         </div>
@@ -787,101 +895,40 @@
       </div>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="section about-section" id="about">
+    <!-- ============ PLAY ============
+         Slingshot: a small gravity game. Physics and levels are in
+         assets/game.js, and tests/game.test.mjs proves each level can be won. -->
+    <section class="section play-section" id="play">
       <div class="section-shell">
         <div class="section-heading">
           <div class="title-block">
-            <h2 class="split">About</h2>
-            <p class="section-tag"><span>05</span>About the pilot<i></i></p>
+            <h2 class="split">Play</h2>
+            <p class="section-tag"><span>07</span>Slingshot<i></i></p>
           </div>
-          <p class="section-intro">Curious by nature, technical by practice.</p>
+          <p class="section-intro">Five missions, one probe. Drag back from the probe and let go; every planet bends its path. Each landing unlocks one of my projects.</p>
         </div>
-        <div class="about-grid">
-          <div class="id-wrap">
-            <div class="id-card">
-              <p class="id-top">CREW RECORD</p>
-              <div class="id-main">
-                <div class="id-avatar" aria-hidden="true"><span>WR</span><i></i></div>
-                <div>
-                  <p class="id-name">Syeda Warda Rehman</p>
-                  <p class="id-role">AI and machine learning engineer</p>
-                  <p class="id-status"><span class="status-dot"></span>Open to graduate and junior roles</p>
-                </div>
-              </div>
-              <dl class="id-rows">
-                <div><dt>Based in</dt><dd>Karachi, Pakistan</dd></div>
-                <div><dt>Degree</dt><dd>B.Sc. Computer Science</dd></div>
-                <div><dt>CGPA</dt><dd>3.58 / 4.0</dd></div>
-                <div><dt>Convocation</dt><dd>January 2027</dd></div>
-                <div><dt>Focus</dt><dd>Generative AI, ML and vision</dd></div>
-              </dl>
+        <div class="game">
+          <div class="game-hud">
+            <div class="game-mission"><p id="gameNum">Mission 1 of 5</p><h3 id="gameName">PEARLSAQI</h3></div>
+            <div class="game-pips" id="gamePips" aria-hidden="true"></div>
+            <dl class="game-stats">
+              <div><dt>Launches</dt><dd id="gameLaunches">0</dd></div>
+              <div><dt>Best run</dt><dd id="gameBest">Not set yet</dd></div>
+            </dl>
+          </div>
+          <div class="game-stage">
+            <canvas id="gameCanvas" tabindex="0" role="application" aria-roledescription="game" aria-label="Slingshot. Drag back from the probe and let go to launch it, or use the arrow keys to aim and Space to launch." aria-describedby="gameStatus"></canvas>
+            <div class="game-card" id="gameCard" hidden></div>
+          </div>
+          <div class="game-foot">
+            <p class="game-status" id="gameStatus" role="status" aria-live="polite">Drag back from the probe and let go.</p>
+            <div class="game-power" aria-hidden="true"><span>Power</span><b id="gamePower"><i></i></b></div>
+            <div class="game-buttons">
+              <button type="button" class="game-btn" id="gameRestart">Restart mission</button>
+              <button type="button" class="game-btn" id="gameSkip">Skip mission</button>
             </div>
           </div>
-          <div class="about-side">
-            <div class="words-panel">
-              <p class="words-label"><span class="status-dot"></span>In my words</p>
-              <p class="words-text" id="wordsText">I've just completed a B.Sc. in Computer Science at Iqra University, and I build software around intelligent systems, machine learning and natural-language interaction: RAG pipelines and Claude agents, forecasting models that explain their predictions, and computer vision that runs on a Raspberry Pi.</p>
-            </div>
-            <a class="cta-bar" href="#contact"><span aria-hidden="true">▸</span>For teams: AI features that show their work, tested before they ship.</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SKILLS ============ -->
-    <section class="section skills-section" id="skills">
-      <div class="section-shell">
-        <div class="section-heading">
-          <div class="title-block">
-            <h2 class="split">Skills</h2>
-            <p class="section-tag"><span>06</span>Constellations<i></i></p>
-          </div>
-          <p class="section-intro">The tools I use across generative AI, machine learning and software development.</p>
-        </div>
-
-        <div class="skills-grid">
-          <article class="skill-panel">
-            <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="8,48 30,20 54,34 80,10 112,26" /><circle cx="8" cy="48" r="2.4"/><circle cx="30" cy="20" r="2.4"/><circle cx="54" cy="34" r="2.4"/><circle cx="80" cy="10" r="2.4"/><circle cx="112" cy="26" r="2.4"/></svg>
-            <h3>AI and generative AI</h3>
-            <p>Building applications around modern language models, retrieval and intelligent interaction.</p>
-            <div class="skill-tags"><span>Claude API</span><span>Claude Agent SDK</span><span>MCP</span><span>RAG</span><span>LLM evals</span><span>OpenAI API</span><span>Gemini</span><span>LangChain</span><span>Pinecone</span><span>Ollama</span><span>Prompt Engineering</span></div>
-          </article>
-
-          <article class="skill-panel">
-            <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="10,14 40,30 70,18 96,44" /><polyline points="40,30 52,54" /><circle cx="10" cy="14" r="2.4"/><circle cx="40" cy="30" r="2.4"/><circle cx="70" cy="18" r="2.4"/><circle cx="96" cy="44" r="2.4"/><circle cx="52" cy="54" r="2.4"/></svg>
-            <h3>Programming</h3>
-            <p>Strong programming foundations across multiple languages and software paradigms.</p>
-            <div class="skill-tags"><span>Python</span><span>TypeScript</span><span>Java</span><span>C++</span><span>OOP</span><span>DSA</span></div>
-          </article>
-
-          <article class="skill-panel">
-            <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="14,40 44,12 76,40 106,12" /><circle cx="14" cy="40" r="2.4"/><circle cx="44" cy="12" r="2.4"/><circle cx="76" cy="40" r="2.4"/><circle cx="106" cy="12" r="2.4"/></svg>
-            <h3>Backend and APIs</h3>
-            <p>Connecting applications to external services, APIs and intelligent backend workflows.</p>
-            <div class="skill-tags"><span>FastAPI</span><span>Flask</span><span>Spring Boot</span><span>PostgreSQL</span><span>pgvector</span><span>REST APIs</span><span>Microservices</span></div>
-          </article>
-
-          <article class="skill-panel">
-            <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polygon points="30,12 90,12 104,46 16,46" /><circle cx="30" cy="12" r="2.4"/><circle cx="90" cy="12" r="2.4"/><circle cx="104" cy="46" r="2.4"/><circle cx="16" cy="46" r="2.4"/></svg>
-            <h3>Computer vision</h3>
-            <p>Hand, face and pose tracking on small devices, as in a gesture-controlled smart mirror.</p>
-            <div class="skill-tags"><span>MediaPipe</span><span>OpenCV</span><span>Pose estimation</span><span>Gesture recognition</span><span>TensorFlow Lite</span><span>Raspberry Pi</span></div>
-          </article>
-
-          <article class="skill-panel">
-            <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="12,30 46,30 66,10 66,50 100,30" /><circle cx="12" cy="30" r="2.4"/><circle cx="46" cy="30" r="2.4"/><circle cx="66" cy="10" r="2.4"/><circle cx="66" cy="50" r="2.4"/><circle cx="100" cy="30" r="2.4"/></svg>
-            <h3>Development tools</h3>
-            <p>Tests and checks that run on every push, and containers that start with one command.</p>
-            <div class="skill-tags"><span>Git</span><span>GitHub Actions</span><span>Docker</span><span>pytest</span><span>Vitest</span><span>Jupyter</span></div>
-          </article>
-
-          <article class="skill-panel">
-            <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="10,46 34,26 58,40 84,16 110,30" /><polyline points="34,26 40,8" /><circle cx="10" cy="46" r="2.4"/><circle cx="34" cy="26" r="2.4"/><circle cx="58" cy="40" r="2.4"/><circle cx="84" cy="16" r="2.4"/><circle cx="110" cy="30" r="2.4"/><circle cx="40" cy="8" r="2.4"/></svg>
-            <h3>Machine learning</h3>
-            <p>Models trained, compared and explained on held-out data, then retrained on a schedule.</p>
-            <div class="skill-tags"><span>scikit-learn</span><span>XGBoost</span><span>TensorFlow</span><span>SHAP</span><span>pandas</span><span>NumPy</span><span>Time-series features</span><span>Model evaluation</span></div>
-          </article>
+          <p class="game-keys">Keyboard: select the board, then ← → to aim, ↑ ↓ for power (Shift for bigger steps), Space to launch and R to restart.</p>
         </div>
       </div>
     </section>
@@ -892,7 +939,7 @@
         <div class="section-heading">
           <div class="title-block">
             <h2 class="split">Services</h2>
-            <p class="section-tag"><span>07</span>What I can take on<i></i></p>
+            <p class="section-tag"><span>08</span>What I can take on<i></i></p>
           </div>
           <p class="section-intro">Work I have already shipped in my own projects, so you can open each one and see how it was done.</p>
         </div>
@@ -941,7 +988,7 @@
           <div class="contact-main">
             <div class="title-block">
               <h2 class="split">Contact</h2>
-              <p class="section-tag"><span>08</span>Transmission<i></i></p>
+              <p class="section-tag"><span>09</span>Transmission<i></i></p>
             </div>
             <p>I'm looking for a graduate or junior role as an AI engineer, machine learning engineer or Python developer. Email is the quickest way to reach me.</p>
             <p class="contact-open"><span class="status-dot ping"></span>Open to graduate and junior roles</p>
@@ -989,6 +1036,8 @@
       <div class="footer-links">
         <a href="https://github.com/vrdarhmn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://linkedin.com/in/warda-rehman22" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="mailto:s.wardarehman22@gmail.com">Email</a>
+        <a href="Syeda-Warda-Rehman-CV.pdf" download>CV ↓</a>
         <a href="#top">Back to top ↑</a>
       </div>
     </div>
@@ -1031,12 +1080,13 @@
       <div class="command-options">
         <button data-command="#work"><span>01</span>Work<kbd>↵</kbd></button>
         <button data-command="#experience"><span>02</span>Experience<kbd>↵</kbd></button>
-        <button data-command="#method"><span>03</span>Method<kbd>↵</kbd></button>
-        <button data-command="#deck"><span>04</span>Flight deck<kbd>↵</kbd></button>
-        <button data-command="#about"><span>05</span>About<kbd>↵</kbd></button>
-        <button data-command="#skills"><span>06</span>Skills<kbd>↵</kbd></button>
-        <button data-command="#services"><span>07</span>Services<kbd>↵</kbd></button>
-        <button data-command="#contact"><span>08</span>Contact<kbd>↵</kbd></button>
+        <button data-command="#skills"><span>03</span>Skills<kbd>↵</kbd></button>
+        <button data-command="#about"><span>04</span>About<kbd>↵</kbd></button>
+        <button data-command="#method"><span>05</span>Method<kbd>↵</kbd></button>
+        <button data-command="#deck"><span>06</span>Flight deck<kbd>↵</kbd></button>
+        <button data-command="#play"><span>07</span>Play Slingshot<kbd>↵</kbd></button>
+        <button data-command="#services"><span>08</span>Services<kbd>↵</kbd></button>
+        <button data-command="#contact"><span>09</span>Contact<kbd>↵</kbd></button>
         <button data-command="ask"><span>?</span>Ask mission control<kbd>↵</kbd></button>
         <button data-command="github"><span>GH</span>Open GitHub<kbd>↵</kbd></button>
         <button data-command="email"><span>@</span>Send email<kbd>↵</kbd></button>
@@ -1089,10 +1139,11 @@
     <p class="chat-foot">Runs in your browser. Nothing you type is sent anywhere.</p>
   </section>
 
-  <script src="script.js?v=17"></script>
+  <script src="script.js?v=18"></script>
   <script src="assets/planets.js?v=2"></script>
   <script src="assets/telemetry.js?v=3"></script>
   <script src="assets/chat/bot.js?v=1"></script>
   <script src="assets/chat/chat.js?v=1"></script>
+  <script src="assets/game.js?v=3"></script>
 </body>
 </html>
