@@ -1077,8 +1077,11 @@ if (words) {
     launch: () => { tone(220, 1.1, 0.05, 0, 55); tone(110, 1.3, 0.04, 0.05, 40); },
     found: () => { tone(880, 0.1, 0.035); tone(1320, 0.16, 0.035, 0.07); },
     win: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.22, 0.045, i * 0.1)); },
+    shard: () => { tone(1320, 0.09, 0.04); tone(1760, 0.16, 0.035, 0.06); },
+    warp: () => { tone(260, 0.4, 0.045, 0, 1300); },
+    crash: () => { tone(150, 0.5, 0.06, 0, 40); tone(95, 0.65, 0.05, 0.03, 30); },
   };
-  const play = (name) => { if (on && armed) sounds[name](); };
+  const play = (name) => { if (on && armed && sounds[name]) sounds[name](); };
   window.__sfx = play;
 
   function render() {

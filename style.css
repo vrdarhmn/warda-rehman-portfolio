@@ -1834,10 +1834,28 @@ h3 { letter-spacing: 0; }
 .game-hud { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
 .game-mission p { margin-bottom: 4px; font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--foil); }
 .game-mission h3 { font-size: clamp(22px, 2.4vw, 30px); }
-.game-pips { display: flex; gap: 8px; margin-right: auto; margin-left: 12px; align-self: center; }
-.game-pips i { width: 26px; height: 6px; background: var(--rule-strong); transform: skewX(-24deg); transition: background 0.4s, box-shadow 0.4s; }
-.game-pips i.done { background: var(--foil); }
-.game-pips i.now { box-shadow: 0 0 0 1px var(--hull), 0 0 0 2px var(--foil); }
+/* Mission strip: a numbered chip per mission with its best stars; locked ones are dimmed */
+.game-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 auto 0 8px; padding: 0; list-style: none; align-self: center; }
+.game-strip button {
+  display: grid; justify-items: center; gap: 4px;
+  width: 36px; padding: 6px 0 5px;
+  border: 1px solid var(--rule-strong); border-radius: var(--r-chip);
+  background: var(--hull);
+  font-family: var(--display); font-size: 13px; font-weight: 600; line-height: 1; color: var(--muted);
+  cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.game-strip button:hover:not(:disabled) { border-color: var(--muted); color: var(--text); }
+.game-strip button.done { color: var(--text); }
+.game-strip button.now { border-color: var(--foil); background: rgba(226, 180, 92, 0.1); color: var(--text); }
+.game-strip button:disabled { opacity: 0.38; cursor: not-allowed; }
+.game-strip button:focus-visible { outline: 2px solid var(--foil); outline-offset: 2px; }
+.game-strip i { display: flex; gap: 2px; }
+.game-strip b, .game-card-stars i {
+  background: var(--rule-strong);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.game-strip b { width: 7px; height: 7px; }
+.game-strip b.on, .game-card-stars i.on { background: var(--foil); }
 .game-stats { display: flex; gap: 28px; }
 .game-stats dt { font-size: 12.5px; color: var(--dim); }
 .game-stats dd { font-family: var(--display); font-size: 18px; font-weight: 600; color: var(--text); }
@@ -1862,7 +1880,11 @@ h3 { letter-spacing: 0; }
 .game-card-kicker { margin-bottom: 8px; font-family: var(--display); font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--foil); }
 .game-card h3 { margin-bottom: 6px; font-size: 26px; }
 .game-card-sub { margin-bottom: 16px; color: var(--muted); }
-.game-card-total { margin: -4px 0 16px; font-weight: 600; color: var(--go); }
+.game-card-stars { display: flex; gap: 8px; margin-bottom: 12px; }
+.game-card-stars i { width: 30px; height: 30px; }
+.game-card-stars i.on { animation: star-in 0.5s var(--ease) calc(0.15s + var(--k) * 0.14s) backwards; }
+@keyframes star-in { from { opacity: 0; transform: scale(0.2) rotate(-40deg); } 70% { transform: scale(1.2); } }
+.game-card-note { margin: -6px 0 16px; font-size: 14.5px; color: var(--muted); }
 .game-card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .game-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
@@ -1881,7 +1903,8 @@ h3 { letter-spacing: 0; }
 .game-keys { font-size: 13px; color: var(--dim); }
 
 @media (max-width: 680px) {
-  .game-pips { order: 3; margin: 0; }
+  .game-strip { order: 3; width: 100%; margin: 0; }
+  .game-strip button { width: 34px; }
   .game-card { position: static; width: auto; margin: 0 12px 12px; transform: none; animation-name: pop; }
   .game-power b { width: 84px; }
   .game-keys { display: none; }

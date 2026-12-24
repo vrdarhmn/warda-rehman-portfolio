@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20" />
+  <link rel="stylesheet" href="style.css?v=21" />
   <script>
     // Hide what will animate in before the first paint. If script.js never
     // starts the animations, show everything after three seconds.
@@ -905,19 +905,19 @@
             <h2 class="split">Play</h2>
             <p class="section-tag"><span>07</span>Slingshot<i></i></p>
           </div>
-          <p class="section-intro">Five missions, one probe. Drag back from the probe and let go; every planet bends its path. Each landing unlocks one of my projects.</p>
+          <p class="section-intro">Eight missions, one probe. Drag back from the probe and let go, and every planet bends its path. Land on the beacon to unlock one of my projects, and pick up both data shards on the same flight for three stars.</p>
         </div>
         <div class="game">
           <div class="game-hud">
-            <div class="game-mission"><p id="gameNum">Mission 1 of 5</p><h3 id="gameName">PEARLSAQI</h3></div>
-            <div class="game-pips" id="gamePips" aria-hidden="true"></div>
+            <div class="game-mission"><p id="gameNum">Mission 1 of 8, unlocks PEARLSAQI</p><h3 id="gameName">First light</h3></div>
+            <ol class="game-strip" id="gameStrip" aria-label="Missions"></ol>
             <dl class="game-stats">
+              <div><dt>Stars</dt><dd id="gameStars">0 of 24</dd></div>
               <div><dt>Launches</dt><dd id="gameLaunches">0</dd></div>
-              <div><dt>Best run</dt><dd id="gameBest">Not set yet</dd></div>
             </dl>
           </div>
           <div class="game-stage">
-            <canvas id="gameCanvas" tabindex="0" role="application" aria-roledescription="game" aria-label="Slingshot. Drag back from the probe and let go to launch it, or use the arrow keys to aim and Space to launch." aria-describedby="gameStatus"></canvas>
+            <canvas id="gameCanvas" tabindex="0" role="application" aria-roledescription="game" aria-label="Slingshot, a gravity game. Drag back from the probe and let go to launch it, or use the arrow keys to aim and Space to launch. Land on the beacon; data shards on the way earn extra stars." aria-describedby="gameStatus"></canvas>
             <div class="game-card" id="gameCard" hidden></div>
           </div>
           <div class="game-foot">
@@ -928,7 +928,7 @@
               <button type="button" class="game-btn" id="gameSkip">Skip mission</button>
             </div>
           </div>
-          <p class="game-keys">Keyboard: select the board, then ← → to aim, ↑ ↓ for power (Shift for bigger steps), Space to launch and R to restart.</p>
+          <p class="game-keys">Keyboard: select the board, then ← → to aim, ↑ ↓ for power (Shift for bigger steps), Space to launch and R to restart. Your stars are saved in this browser.</p>
         </div>
       </div>
     </section>
@@ -1139,11 +1139,11 @@
     <p class="chat-foot">Runs in your browser. Nothing you type is sent anywhere.</p>
   </section>
 
-  <script src="script.js?v=18"></script>
+  <script src="script.js?v=19"></script>
   <script src="assets/planets.js?v=2"></script>
   <script src="assets/telemetry.js?v=3"></script>
   <script src="assets/chat/bot.js?v=1"></script>
   <script src="assets/chat/chat.js?v=1"></script>
-  <script src="assets/game.js?v=3"></script>
+  <script src="assets/game.js?v=5"></script>
 </body>
 </html>
