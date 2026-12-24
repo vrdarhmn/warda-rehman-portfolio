@@ -34,19 +34,52 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=15" />
   <script>
     // Hide what will animate in before the first paint. If script.js never
     // starts the animations, show everything after three seconds.
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("motion");
       setTimeout(function () { if (!window.__motion) document.documentElement.classList.remove("motion"); }, 3000);
+      try {
+        if (!sessionStorage.getItem("launched")) document.documentElement.classList.add("launching");
+      } catch (e) {}
     }
   </script>
 </head>
 
 <body>
   <!-- Deep space background -->
+  <!-- Launch countdown: plays once a visit; click or any key skips it -->
+  <div class="launch" id="launch" aria-hidden="true">
+    <div class="launch-core">
+      <svg class="launch-system" viewBox="0 30 160 100">
+        <defs>
+          <radialGradient id="launchPlanet" cx="36%" cy="30%" r="75%">
+            <stop offset="0" stop-color="#efe6d2" />
+            <stop offset="0.35" stop-color="#9db7cc" />
+            <stop offset="0.7" stop-color="#3d5f82" />
+            <stop offset="1" stop-color="#0f1c2e" />
+          </radialGradient>
+        </defs>
+        <g transform="rotate(-16 80 80)">
+          <ellipse class="launch-track" cx="80" cy="80" rx="66" ry="22" />
+          <path id="launchPath" class="launch-orbit" d="M14,80 a66,22 0 1,0 132,0 a66,22 0 1,0 -132,0" pathLength="100" />
+        </g>
+        <circle cx="80" cy="80" r="27" fill="url(#launchPlanet)" />
+        <circle class="launch-moon" r="3.6">
+          <animateMotion dur="2.1s" fill="freeze" rotate="0" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+            <mpath href="#launchPath" />
+          </animateMotion>
+        </circle>
+      </svg>
+      <p class="launch-name">Syeda Warda Rehman</p>
+      <p class="launch-status"><span id="launchStatus">Countdown T-3</span></p>
+      <div class="launch-bar"><span></span></div>
+    </div>
+    <p class="launch-skip">Click or press any key to skip</p>
+  </div>
+
   <canvas id="starfield" aria-hidden="true"></canvas>
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
@@ -66,6 +99,7 @@
     </nav>
 
     <div class="header-actions">
+      <button class="sfx-toggle" id="sfxToggle" type="button" aria-pressed="false"><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="sfx-label">Sound off</span></button>
       <button class="command-button" id="commandButton" aria-label="Open command menu">⌘K</button>
       <a class="header-contact" href="mailto:s.wardarehman22@gmail.com">Email me</a>
       <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
@@ -111,6 +145,7 @@
         </div>
       </div>
 
+      <div class="hero-side">
       <!-- Orbital system, framed like a tracking display -->
       <div class="hero-stage" data-enter>
         <div class="hud" aria-hidden="true">
@@ -149,6 +184,21 @@
         </div>
       </div>
       </div>
+
+      <div class="hero-status" data-enter>
+        <p class="live-line"><span class="status-dot ping"></span><span id="liveStatus">Karachi time</span><span class="live-tag">Live</span></p>
+        <div class="moon-picks" role="group" aria-label="Find missions by tool">
+          <span class="moon-picks-label">Click a moon</span>
+          <button type="button" data-moon="Python">Python</button>
+          <button type="button" data-moon="Claude">Claude</button>
+          <button type="button" data-moon="RAG">RAG</button>
+          <button type="button" data-moon="MCP">MCP</button>
+          <button type="button" data-moon="FastAPI">FastAPI</button>
+        </div>
+      </div>
+      </div>
+
+      <a class="scroll-hint" href="#work" aria-label="Scroll to the missions"><span>Scroll</span><i></i></a>
     </section>
 
     <!-- ============ WORK ============ -->
@@ -452,10 +502,6 @@
           <h2 class="split">Curious by nature. Technical by practice.</h2>
         </div>
         <div class="about-grid">
-          <div class="about-statement">
-            <p>I'm a Computer Science student interested in building software around intelligent systems, automation and natural-language interaction.</p>
-            <p>My work combines programming fundamentals with modern AI tools — from APIs and RAG pipelines to voice interaction and computer vision.</p>
-          </div>
           <div class="id-wrap">
             <div class="id-card">
               <p class="id-top">CREW RECORD</p>
@@ -467,13 +513,21 @@
                   <p class="id-status"><span class="status-dot"></span>Open to opportunities</p>
                 </div>
               </div>
-              <dl class="id-fields">
-                <div><dt>EDUCATION</dt><dd>B.Sc. Computer Science</dd><small>Iqra University · 2022–2026</small></div>
-                <div><dt>CERTIFICATION</dt><dd>Cloud Applied Generative AI</dd><small>PIAIC · 2025</small></div>
-                <div><dt>BASE STATION</dt><dd>Karachi, Pakistan</dd></div>
-                <div><dt>SPECIALTY</dt><dd>GenAI, RAG and voice</dd></div>
+              <dl class="id-rows">
+                <div><dt>Base station</dt><dd>Karachi, Pakistan</dd></div>
+                <div><dt>Specialty</dt><dd>GenAI, RAG and voice</dd></div>
+                <div><dt>Missions flown</dt><dd>16</dd></div>
+                <div><dt>Live demos</dt><dd>3</dd></div>
+                <div><dt>Open source</dt><dd>9 repositories</dd></div>
               </dl>
             </div>
+          </div>
+          <div class="about-side">
+            <div class="words-panel">
+              <p class="words-label"><span class="status-dot"></span>In my words</p>
+              <p class="words-text" id="wordsText">I'm a Computer Science student who builds software around intelligent systems, automation and natural-language interaction. My work combines programming fundamentals with modern AI tools, from APIs and RAG pipelines to voice interaction and computer vision.</p>
+            </div>
+            <a class="cta-bar" href="#contact"><span aria-hidden="true">▸</span>For teams: AI features that show their work, tested before they ship.</a>
           </div>
         </div>
       </div>
@@ -545,6 +599,15 @@
         <div class="section-heading">
           <h2 class="split">Learning by building.</h2>
         </div>
+        <div class="journey-grid">
+        <dl class="journey-summary">
+          <div><dt>Studying</dt><dd>B.Sc. Computer Science</dd></div>
+          <div><dt>University</dt><dd>Iqra University, 2022–2026</dd></div>
+          <div><dt>Certification</dt><dd>Generative AI, PIAIC</dd></div>
+          <div><dt>Internship</dt><dd>10Pearls</dd></div>
+          <div><dt>Final-year project</dt><dd>Reflekt AI</dd></div>
+          <div><dt>Status</dt><dd class="go">Open to opportunities</dd></div>
+        </dl>
         <div class="timeline">
           <article class="timeline-item">
             <div class="timeline-date">2022</div>
@@ -567,6 +630,52 @@
             <div class="timeline-content"><p>IN ORBIT · CURRENT</p><h3>Building intelligent software</h3><span>AI · Python · Software Engineering</span></div>
           </article>
         </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHAT I TAKE ON ============ -->
+    <section class="section takeon-section" id="services">
+      <div class="section-shell">
+        <p class="section-tag"><span>06</span>Open missions<i></i></p>
+        <div class="section-heading">
+          <h2 class="split">What I can take on.</h2>
+          <p class="section-intro">Work I have already shipped in my own projects, so you can open each one and see how it was done.</p>
+        </div>
+        <div class="takeon-grid">
+          <article class="takeon-card">
+            <p class="takeon-num"><span class="status-dot"></span>Task 01</p>
+            <svg class="takeon-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h11l5 5v19H8z" /><path d="M19 4v5h5" /><path d="M12 15h8M12 19h8M12 23h5" /></svg>
+            <h3>Answers with sources</h3>
+            <p>Search and Q&amp;A over your documents with RAG. Every answer quotes its source, and says so when the documents don't cover the question.</p>
+            <div class="takeon-proof"><span>Shipped in</span><button type="button" data-open-project="grounded-qa">grounded-qa</button><button type="button" data-ask>Mission control</button></div>
+            <button class="takeon-cta" type="button" data-topic="Answers with sources">Start a conversation <span aria-hidden="true">›</span></button>
+          </article>
+          <article class="takeon-card">
+            <p class="takeon-num"><span class="status-dot"></span>Task 02</p>
+            <svg class="takeon-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="10" width="18" height="14" rx="3" /><path d="M16 5v5M12 16h.01M20 16h.01M12 20h8M4 15v4M28 15v4" /></svg>
+            <h3>Agents and automation</h3>
+            <p>Claude agents and MCP tools that do real work, with rules for what they may touch and a sandbox for everything else.</p>
+            <div class="takeon-proof"><span>Shipped in</span><button type="button" data-open-project="pr-triage-agent">pr-triage-agent</button><button type="button" data-open-project="ci-doctor-mcp">ci-doctor-mcp</button></div>
+            <button class="takeon-cta" type="button" data-topic="Agents and automation">Start a conversation <span aria-hidden="true">›</span></button>
+          </article>
+          <article class="takeon-card">
+            <p class="takeon-num"><span class="status-dot"></span>Task 03</p>
+            <svg class="takeon-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22a11 11 0 1 1 22 0" /><path d="M16 22l6-7" /><path d="M9 22h.01M23 22h.01M16 11v.01" /></svg>
+            <h3>Evals and quality checks</h3>
+            <p>Test sets and CI checks that catch it when a model or prompt change makes the answers worse, before it ships.</p>
+            <div class="takeon-proof"><span>Shipped in</span><button type="button" data-open-project="eval-toolkit">eval-toolkit</button><button type="button" data-open-project="grounded-qa">grounded-qa</button></div>
+            <button class="takeon-cta" type="button" data-topic="Evals and quality checks">Start a conversation <span aria-hidden="true">›</span></button>
+          </article>
+          <article class="takeon-card">
+            <p class="takeon-num"><span class="status-dot"></span>Task 04</p>
+            <svg class="takeon-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="8" rx="2" /><rect x="5" y="18" width="22" height="8" rx="2" /><path d="M9 10h.01M9 22h.01M14 10h8M14 22h8" /></svg>
+            <h3>Backends and dashboards</h3>
+            <p>APIs, data pipelines and the screens on top of them, from FastAPI and PostgreSQL to a React dashboard.</p>
+            <div class="takeon-proof"><span>Shipped in</span><button type="button" data-open-project="pearlsaqi">PEARLSAQI</button><button type="button" data-open-project="flycompare">FlyCompare</button></div>
+            <button class="takeon-cta" type="button" data-topic="Backends and dashboards">Start a conversation <span aria-hidden="true">›</span></button>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -576,14 +685,39 @@
         <div class="contact-card">
           <div class="contact-planet" aria-hidden="true"><canvas class="planet-gl" data-planet="contact"></canvas></div>
           <div class="contact-main">
-            <p class="section-tag"><span>06</span>Transmission<i></i></p>
+            <p class="section-tag"><span>07</span>Transmission<i></i></p>
             <h2 class="split">Let's make something useful.</h2>
             <p>I'm interested in opportunities where I can work with intelligent systems, software, AI and meaningful technical problems.</p>
+            <p class="contact-open"><span class="status-dot ping"></span>Open to internships, roles and projects</p>
             <div class="contact-actions">
-              <a href="mailto:s.wardarehman22@gmail.com" class="button button-primary">Email me</a>
               <button class="email-copy" id="copyEmail"><span>s.wardarehman22@gmail.com</span><span id="copyLabel">Copy</span></button>
             </div>
+            <div class="contact-links">
+              <a class="button button-secondary" href="https://github.com/vrdarhmn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="button button-secondary" href="https://linkedin.com/in/warda-rehman22" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            </div>
           </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="field-row">
+              <label class="field"><span>Your name</span><input id="cfName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your name" /></label>
+              <label class="field"><span>About</span>
+                <select id="cfTopic" name="topic">
+                  <option>Internship or job</option>
+                  <option>Answers with sources</option>
+                  <option>Agents and automation</option>
+                  <option>Evals and quality checks</option>
+                  <option>Backends and dashboards</option>
+                  <option>Something else</option>
+                </select>
+              </label>
+            </div>
+            <label class="field"><span>Message</span><textarea id="cfMessage" name="message" rows="5" maxlength="2000" placeholder="What are you working on, and how could I help?"></textarea></label>
+            <div class="form-foot">
+              <button class="button button-primary" type="submit">Send by email <span aria-hidden="true">›</span></button>
+              <p class="form-note" id="cfNote">Opens your email app with this filled in. Nothing is sent from this page.</p>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -591,7 +725,10 @@
 
   <footer class="site-footer">
     <div class="section-shell footer-inner">
-      <div>© <span id="currentYear"></span> Syeda Warda Rehman · Built among the stars</div>
+      <div class="footer-left">
+        <p class="footer-clock"><span class="status-dot ping"></span><span id="footerClock">00:00:00</span> GMT+5 · Karachi, Pakistan</p>
+        <p>© <span id="currentYear"></span> Syeda Warda Rehman · Built among the stars</p>
+      </div>
       <div class="footer-links">
         <a href="https://github.com/vrdarhmn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://linkedin.com/in/warda-rehman22" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -639,7 +776,8 @@
         <button data-command="#about"><span>02</span>About<kbd>↵</kbd></button>
         <button data-command="#skills"><span>03</span>Skills<kbd>↵</kbd></button>
         <button data-command="#journey"><span>04</span>Journey<kbd>↵</kbd></button>
-        <button data-command="#contact"><span>05</span>Contact<kbd>↵</kbd></button>
+        <button data-command="#services"><span>05</span>What I take on<kbd>↵</kbd></button>
+        <button data-command="#contact"><span>06</span>Contact<kbd>↵</kbd></button>
         <button data-command="ask"><span>?</span>Ask mission control<kbd>↵</kbd></button>
         <button data-command="github"><span>GH</span>Open GitHub<kbd>↵</kbd></button>
         <button data-command="email"><span>@</span>Send email<kbd>↵</kbd></button>
@@ -652,6 +790,11 @@
     <span class="chat-launcher-orb" aria-hidden="true"><i></i></span>
     <span class="chat-launcher-text">Ask mission control</span>
   </button>
+
+  <div class="chat-greet" id="chatGreet" hidden>
+    <button class="chat-greet-text" type="button" data-ask>Hi, I'm mission control. Ask me about any of Warda's 16 missions.</button>
+    <button class="chat-greet-close" type="button" id="chatGreetClose" aria-label="Dismiss">×</button>
+  </div>
 
   <section class="chat-panel" id="chatPanel" role="dialog" aria-labelledby="chatTitle" hidden>
     <header class="chat-head">
@@ -685,7 +828,7 @@
     <p class="chat-foot">Runs in your browser. Nothing you type is sent anywhere.</p>
   </section>
 
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=14"></script>
   <script src="assets/planets.js?v=2"></script>
   <script src="assets/telemetry.js?v=2"></script>
   <script src="assets/chat/bot.js?v=1"></script>

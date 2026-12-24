@@ -737,8 +737,9 @@ $$(".showcase").forEach((card) => {
 
 /* =========================================================
    MOTION
-   Hero entrance, scroll reveals, counters, the typing line,
-   the tracking clock and the timeline. The <head>
+   Launch countdown, hero entrance, scroll reveals, counters, the
+   typing line, clocks, moons, sound, the greeting, the contact
+   form and the timeline. The <head>
    sets html.motion, which hides what will animate in; for
    reduced motion it is never set and everything shows at once.
 ========================================================= */
@@ -777,6 +778,32 @@ function countUp(els, delay = 0) {
   });
 }
 
+// Launch countdown: once a visit, skipped by a click or any key. The CSS
+// hides it on its own if this never runs.
+const launchDone = new Promise((resolve) => {
+  const el = $("#launch");
+  const root = document.documentElement;
+  if (!el || !root.classList.contains("launching")) return resolve();
+  try { sessionStorage.setItem("launched", "1"); } catch (e) { /* private mode */ }
+  el.style.animation = "none";
+  const status = $("#launchStatus");
+  const steps = ["Countdown T-3", "Countdown T-2", "Countdown T-1", "Lift-off"];
+  const timers = steps.map((text, i) => setTimeout(() => { status.textContent = text; }, i * 560));
+  let finished = false;
+  function finish() {
+    if (finished) return;
+    finished = true;
+    timers.forEach(clearTimeout);
+    clearTimeout(auto);
+    window.removeEventListener("keydown", finish);
+    el.classList.add("done");
+    setTimeout(() => { root.classList.remove("launching"); resolve(); }, 450);
+  }
+  const auto = setTimeout(finish, 2350);
+  el.addEventListener("click", finish);
+  window.addEventListener("keydown", finish);
+});
+
 // Hero: each part enters in turn once the fonts are ready (or after 600 ms)
 function enterHero() {
   $$("[data-enter]").forEach((el, i) => {
@@ -785,7 +812,10 @@ function enterHero() {
   });
   countUp($$(".hero-stats [data-count]"), 800);
 }
-Promise.race([document.fonts ? document.fonts.ready : null, new Promise((r) => setTimeout(r, 600))]).then(enterHero);
+Promise.all([
+  Promise.race([document.fonts ? document.fonts.ready : null, new Promise((r) => setTimeout(r, 600))]),
+  launchDone,
+]).then(enterHero);
 
 // Everything below the hero enters as it scrolls into view. Parts that
 // arrive together are staggered.
@@ -793,7 +823,8 @@ const revealSelectors = [
   ".section-tag", ".section-heading h2", ".section-intro", ".project-filters", ".group-head",
   ".showcase", ".featured-project", ".project-tile", ".archive-row",
   ".engineering-section h2", ".large-copy", ".stage",
-  ".about-statement p", ".id-card", ".skill-panel", ".timeline-item", ".contact-card", ".contact-main h2",
+  ".id-card", ".words-panel", ".cta-bar", ".skill-panel", ".journey-summary", ".timeline-item",
+  ".takeon-card", ".contact-card", ".contact-main h2",
 ];
 const revealed = [...new Set($$(revealSelectors.join(",")))];
 revealed.forEach((el) => { if (!el.classList.contains("split")) el.classList.add("rv"); });
@@ -834,13 +865,230 @@ if (typed && !reduceMotion) {
   }, 3600);
 }
 
-// Tracking display clock, in Karachi time
-const hudClock = $("#hudClock");
-if (hudClock) {
-  const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
-  const tickClock = () => { hudClock.textContent = fmt.format(new Date()); };
-  tickClock();
-  setInterval(tickClock, 1000);
+// Karachi time, for the tracking frame, the live status line and the footer
+const clockEls = [$("#hudClock"), $("#footerClock")].filter(Boolean);
+const liveStatus = $("#liveStatus");
+const karachiTime = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
+function guessActivity(hour) {
+  if (hour < 7) return "probably asleep, while the planets keep spinning";
+  if (hour < 9) return "probably starting the day";
+  if (hour < 13) return "probably in class or at the desk";
+  if (hour < 14) return "probably on a lunch break";
+  if (hour < 18) return "probably building something";
+  if (hour < 22) return "probably on a side project";
+  return "probably debugging something";
+}
+function tickClocks() {
+  const time = karachiTime.format(new Date());
+  clockEls.forEach((el) => { el.textContent = time; });
+  if (liveStatus) liveStatus.textContent = `${time.slice(0, 5)} in Karachi · ${guessActivity(Number(time.slice(0, 2)))}`;
+}
+tickClocks();
+setInterval(tickClocks, 1000);
+
+// Moons: click one, in the orbit or under it, to light up the missions that use it
+const moonPatterns = { Python: /\bPython\b/, Claude: /Claude/, RAG: /\bRAG\b|retriev/i, MCP: /\bMCP\b/, FastAPI: /FastAPI/ };
+let spotTimer = 0;
+function spotlight(tech) {
+  const pattern = moonPatterns[tech];
+  const data = window.__missionProjects || {};
+  if (!pattern) return;
+  const ids = Object.keys(data).filter((id) => {
+    const p = data[id];
+    return pattern.test([...(p.stack || []), p.title, p.subtitle, p.overview].join(" "));
+  });
+  const all = $('.filter[data-filter="all"]');
+  if (all && !all.classList.contains("active")) all.click();
+  clearTimeout(spotTimer);
+  $$(".spot").forEach((el) => el.classList.remove("spot"));
+  const cards = $$("[data-project]").filter((el) => ids.includes(el.dataset.project));
+  cards.forEach((el) => el.classList.add("spot"));
+  $$(".moon-picks button").forEach((b) => b.classList.toggle("on", b.dataset.moon === tech));
+  if (cards[0]) cards[0].scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  spotTimer = setTimeout(() => {
+    cards.forEach((el) => el.classList.remove("spot"));
+    $$(".moon-picks button.on").forEach((b) => b.classList.remove("on"));
+  }, 4500);
+}
+$$(".moon-picks button").forEach((b) => b.addEventListener("click", () => spotlight(b.dataset.moon)));
+$$(".moon-label").forEach((label) => {
+  label.addEventListener("pointerdown", (event) => event.stopPropagation());
+  label.addEventListener("click", (event) => {
+    event.stopPropagation();
+    spotlight(label.textContent.trim());
+  });
+});
+
+// "In my words" types itself once it scrolls into view. Screen readers get
+// the whole text at once; a hidden copy keeps the panel from changing height.
+const words = $("#wordsText");
+if (words) {
+  const full = words.textContent.trim();
+  words.textContent = "";
+  const spoken = document.createElement("span");
+  spoken.className = "sr-only";
+  spoken.textContent = full;
+  const ghost = document.createElement("span");
+  ghost.className = "ghost";
+  ghost.setAttribute("aria-hidden", "true");
+  ghost.textContent = full;
+  const shown = document.createElement("span");
+  shown.className = "tw";
+  shown.setAttribute("aria-hidden", "true");
+  const text = document.createTextNode("");
+  const cursor = document.createElement("i");
+  cursor.className = "tw-cursor";
+  shown.append(text, cursor);
+  words.append(spoken, ghost, shown);
+  const done = () => { text.data = full; words.classList.add("typed-done"); };
+  if (reduceMotion || !("IntersectionObserver" in window)) done();
+  else {
+    const watcher = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      watcher.disconnect();
+      let i = 0;
+      setTimeout(function type() {
+        i = Math.min(full.length, i + 2);
+        text.data = full.slice(0, i);
+        if (i < full.length) setTimeout(type, 24);
+        else done();
+      }, 500);
+    }, { threshold: 0.5 });
+    watcher.observe(words);
+  }
+}
+
+// Sound: off unless the visitor turns it on. Soft synthesized ticks on hover
+// and click, made in the browser, so there are no audio files to load.
+(function sound() {
+  const toggle = $("#sfxToggle");
+  if (!toggle) return;
+  let on = false;
+  try { on = localStorage.getItem("sfx") === "on"; } catch (e) { /* storage blocked */ }
+  let audio = null;
+  let armed = false;
+  const arm = () => { armed = true; };
+  window.addEventListener("pointerdown", arm, { once: true, capture: true });
+  window.addEventListener("keydown", arm, { once: true, capture: true });
+
+  function tone(freq, duration, volume, delay = 0, slideTo = 0) {
+    if (!audio) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audio = new Ctx();
+    }
+    if (audio.state === "suspended") audio.resume();
+    const t = audio.currentTime + delay;
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, t);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + duration);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(volume, t + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(t);
+    osc.stop(t + duration + 0.02);
+  }
+  const sounds = {
+    click: () => tone(1250, 0.07, 0.035, 0, 880),
+    hover: () => tone(2100, 0.04, 0.01),
+    chime: () => { tone(660, 0.14, 0.05); tone(990, 0.2, 0.05, 0.09); },
+  };
+  const play = (name) => { if (on && armed) sounds[name](); };
+
+  function render() {
+    toggle.setAttribute("aria-pressed", String(on));
+    toggle.querySelector(".sfx-label").textContent = on ? "Sound on" : "Sound off";
+  }
+  render();
+  toggle.addEventListener("click", () => {
+    on = !on;
+    try { localStorage.setItem("sfx", on ? "on" : "off"); } catch (e) { /* storage blocked */ }
+    render();
+    if (on) sounds.chime();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("#sfxToggle")) return;
+    if (event.target.closest("a, button, .project-card, .moon-label")) play("click");
+  }, true);
+
+  const hoverables = ".button, .desktop-nav a, .project-card, .showcase, .takeon-card, .moon-picks button, .moon-label, .filter, .cta-bar, .chat-launcher";
+  let current = null;
+  let last = 0;
+  document.addEventListener("pointerover", (event) => {
+    if (event.pointerType !== "mouse") return;
+    const el = event.target.closest(hoverables);
+    if (!el || el === current) return;
+    current = el;
+    const now = performance.now();
+    if (now - last < 70) return;
+    last = now;
+    play("hover");
+  });
+  document.addEventListener("pointerout", (event) => {
+    if (current && !current.contains(event.relatedTarget)) current = null;
+  });
+})();
+
+// Mission control says hello once a visit, a few seconds after landing
+const greet = $("#chatGreet");
+if (greet) {
+  let greeted = false;
+  try { greeted = sessionStorage.getItem("greeted") === "1"; } catch (e) { /* private mode */ }
+  const dismiss = () => {
+    greet.hidden = true;
+    try { sessionStorage.setItem("greeted", "1"); } catch (e) { /* private mode */ }
+  };
+  if (!greeted) {
+    launchDone.then(() => setTimeout(() => {
+      const launcher = $("#chatLauncher");
+      if (!launcher || launcher.hidden || document.body.classList.contains("chat-open")) return;
+      greet.hidden = false;
+      setTimeout(dismiss, 15000);
+    }, 3500));
+  }
+  $("#chatGreetClose").addEventListener("click", dismiss);
+  greet.querySelector(".chat-greet-text").addEventListener("click", dismiss);
+  document.addEventListener("click", (event) => { if (event.target.closest("#chatLauncher")) dismiss(); });
+}
+
+// Contact form: builds an email in the visitor's own email app
+const contactForm = $("#contactForm");
+if (contactForm) {
+  const message = $("#cfMessage");
+  const note = $("#cfNote");
+  const noteText = note.textContent;
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = $("#cfName").value.trim();
+    const topic = $("#cfTopic").value;
+    const body = message.value.trim();
+    if (!body) {
+      message.closest(".field").classList.add("invalid");
+      note.textContent = "Write a message first, then send it.";
+      note.classList.add("warn");
+      message.focus();
+      return;
+    }
+    const subject = name ? `${topic}, from ${name}` : topic;
+    const signed = name ? `${body}\n\n${name}` : body;
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(signed)}`;
+    note.textContent = "Your email app should open with this filled in.";
+  });
+  message.addEventListener("input", () => {
+    message.closest(".field").classList.remove("invalid");
+    note.classList.remove("warn");
+    note.textContent = noteText;
+  });
+  // "Start a conversation" on a task card picks that topic in the form
+  $$(".takeon-cta").forEach((button) => button.addEventListener("click", () => {
+    $("#cfTopic").value = button.dataset.topic;
+    $("#contact").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    setTimeout(() => message.focus({ preventScroll: true }), reduceMotion ? 0 : 700);
+  }));
 }
 
 // Scroll progress bar, and the timeline line filling as you pass it

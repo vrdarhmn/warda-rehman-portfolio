@@ -28,6 +28,10 @@ Project screenshots in `assets/projects/` come from each project's repository.
 - Live status on each card from the public GitHub API: the latest run of its CI or pipeline, and when it was last pushed
 - 3D planets drawn on the GPU (`assets/planets.js`): each project has its own invented world (gas giants, an ocean world, ice, lava, desert, crystal) with lighting, atmosphere and shadowed rings; drag the hero planet to spin it. Without WebGL2, or where the browser has no GPU to draw with, the CSS planets stay; on a slow machine they drop to fewer pixels instead of stuttering
 - Mission control: ask about any project and get a quote from its docs, with a link to the source
+- A launch countdown on the first page load of a visit (click or any key skips it), a live Karachi status line under the hero planet, and moons you can click to light up the missions that use that tool
+- "What I can take on": four kinds of work, each linked to the projects that already do it
+- A contact form that opens the visitor's own email app with the message filled in; nothing is sent from the page
+- Optional sound: soft ticks on hover and click, synthesized in the browser and off until the visitor turns them on
 - An engineering section that names where each practice is enforced, linking to those projects
 - Command palette (`Ctrl/⌘ + K`); type a question in the palette to ask mission control
 - One typeface (Archivo, wide cut for headings) and one gold accent on flat panels
