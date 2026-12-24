@@ -1318,3 +1318,101 @@ body.locked .chat-launcher { opacity: 0; pointer-events: none; }
 @media print {
   .chat-launcher, .chat-panel { display: none !important; }
 }
+
+/* =========================================================
+   MISSION TIERS, ARCHIVE AND LIVE TELEMETRY
+========================================================= */
+
+.mission-group + .mission-group { margin-top: 72px; }
+.group-head { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+.group-name { font: 500 12px/1 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--text); }
+.group-rule { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line-strong), transparent); }
+.group-meta { font: 11px/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+
+/* Earlier missions: one dense list instead of five large cards */
+.archive {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+}
+.archive-row {
+  position: relative;
+  display: grid;
+  /* fixed tracks, so the columns line up from row to row */
+  grid-template-columns: 40px 260px minmax(0, 1fr) 230px 38px;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 24px;
+  cursor: pointer;
+}
+.archive-row + .archive-row { border-top: 1px solid var(--line); }
+.archive-row::before {
+  content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 2px; border-radius: 2px;
+  background: var(--planet); opacity: 0; transition: opacity 0.3s;
+}
+.archive-row:hover { background: color-mix(in srgb, var(--planet) 6%, transparent); }
+.archive-row:hover::before { opacity: 1; }
+.archive-num { font: 12px var(--font-mono); letter-spacing: 0.1em; color: var(--planet); }
+.archive-row h3 { font-size: 19px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.archive-row > p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.archive-row .tech-list { flex-wrap: nowrap; justify-content: flex-end; }
+.archive-row .project-arrow { width: 38px; height: 38px; font-size: 15px; }
+.archive-row:hover .project-arrow { background: var(--planet); color: var(--void); transform: rotate(45deg); border-color: transparent; }
+
+/* Live status line on a card, filled in by assets/telemetry.js */
+.telemetry {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+  min-height: 18px;
+  font: 11px/1.5 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.tm-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); flex-shrink: 0; }
+.telemetry[data-state="passing"] .tm-dot { background: var(--green); box-shadow: 0 0 0 3px rgba(141, 255, 193, 0.14); }
+.telemetry[data-state="failing"] .tm-dot { background: #ff6b8a; box-shadow: 0 0 0 3px rgba(255, 107, 138, 0.16); }
+.telemetry[data-state="running"] .tm-dot { background: var(--amber); animation: tm-pulse 1.4s ease-in-out infinite; }
+.telemetry[data-state="idle"] .tm-dot { background: var(--cyan); opacity: 0.75; }
+.telemetry[data-state="private"] { color: var(--dim); }
+.telemetry a { color: var(--text); border-bottom: 1px dotted var(--line-strong); transition: border-color 0.2s; }
+.telemetry a:hover { border-bottom-color: currentColor; }
+.telemetry[data-state="failing"] a { color: #ff9db1; }
+.tm-rest { padding-left: 10px; border-left: 1px solid var(--line-strong); color: var(--dim); }
+@keyframes tm-pulse { 50% { opacity: 0.35; } }
+
+.project-tile .telemetry { margin-top: auto; margin-bottom: 16px; }
+.project-tile .telemetry + .tile-foot { margin-top: 0; }
+.showcase-body .telemetry { margin: -4px 0 16px; }
+.featured-project .telemetry { margin: -12px 0 24px; }
+.featured-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+
+/* Engineering checks: each names where it is enforced */
+.stage > span:first-child { grid-row: 1 / span 3; }
+.stage small { line-height: 1.5; }
+.stage-links { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.stage-links em { font: normal 10px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-right: 4px; }
+.stage-links button {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font: 11px var(--font-mono);
+  color: var(--muted);
+  transition: color 0.2s, border-color 0.2s;
+}
+.stage-links button:hover { color: var(--cyan); border-color: var(--cyan); }
+
+@media (max-width: 900px) {
+  .archive-row { grid-template-columns: 34px minmax(0, 1fr) 38px; gap: 4px 16px; padding: 16px 18px; }
+  .archive-num { grid-column: 1; grid-row: 1 / span 2; align-self: start; padding-top: 5px; }
+  .archive-row h3 { grid-column: 2; grid-row: 1; font-size: 17px; }
+  .archive-row > p { grid-column: 2; grid-row: 2; font-size: 13px; }
+  .archive-row .tech-list { display: none; }
+  .archive-row .project-arrow { grid-column: 3; grid-row: 1 / span 2; }
+}
+@media (max-width: 680px) {
+  .mission-group + .mission-group { margin-top: 56px; }
+  .group-head { gap: 12px; }
+  .stage { grid-template-columns: 48px 1fr; }
+}

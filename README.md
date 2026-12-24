@@ -1,26 +1,41 @@
 # Syeda Warda Rehman — Portfolio
 
-A space-themed personal portfolio: animated starfield with parallax and shooting stars, an orbiting "planet" hero, projects presented as missions, skills as constellations and a flight-path timeline. **Mission control**, a chat in the corner, answers questions about the projects by quoting their docs.
+A space-themed personal portfolio: animated starfield with parallax and shooting stars, an orbiting "planet" hero, projects presented as missions, skills as constellations and a flight-path timeline. Each project card shows its **live build status** from GitHub, and **mission control**, a chat in the corner, answers questions about the projects by quoting their docs.
 
 Live: https://vrdarhmn.github.io/warda-rehman-portfolio/
 
-## Featured projects
+## Projects
+**In service** (deployed)
 - **[PEARLSAQI](https://github.com/vrdarhmn/PEARLSAQI)**: AQI forecasting for 12 Pakistani cities ([live](https://pearlsaqi.vercel.app))
 - **[FlyCompare AI](https://github.com/vrdarhmn/flycompare-ai)**: flight fare comparison and price alerts ([live](https://flycompare-ai.vercel.app))
+
+**Recent builds**
+- **[Zen](https://github.com/vrdarhmn/zen-ai-assistant)**: a hands-free AI assistant for Windows with 104 skills and a Unity interface
+- **[Reflekt AI](https://github.com/vrdarhmn/reflekt-ai)**: a gesture-controlled smart mirror on a Raspberry Pi 5 (final-year project)
 - **[pr-triage-agent](https://github.com/vrdarhmn/pr-triage-agent)**: a pull request reviewer built on the Claude Agent SDK
 - **[ci-doctor-mcp](https://github.com/vrdarhmn/ci-doctor-mcp)**: an MCP server that explains failed GitHub Actions builds
 - **[grounded-qa](https://github.com/vrdarhmn/grounded-qa)**: question answering that cites its sources or refuses
 - **[Bilingual Support Bot](https://github.com/vrdarhmn/bilingual-support-bot)**: a stylist and support chatbot in English, Urdu and Roman Urdu ([live](https://vrda01-bilingual-support-bot.static.hf.space))
+- **[ShipTrack](https://github.com/vrdarhmn/ShipTrack)**: a logistics backend built as Java microservices
 - eval-toolkit and sheet-skills (private repositories)
+
+**Earlier missions**: NovaDesk, PetSearchRAG, VocaMate, a C++ vending machine and a Java bank management system.
 
 Project screenshots in `assets/projects/` come from each project's repository.
 
 ## Features
-- Canvas starfield (depth parallax on scroll and mouse) and drifting nebulae
-- Filterable project "mission log" with detail modal
+- Projects in three tiers (in service, recent builds, earlier missions), filterable by area, each with a detail pop-up
+- Live status on each card from the public GitHub API: the latest run of its CI or pipeline, and when it was last pushed
 - Mission control: ask about any project and get a quote from its docs, with a link to the source
+- An engineering section that names where each practice is enforced, linking to those projects
 - Command palette (`Ctrl/⌘ + K`), custom cursor, magnetic buttons, card tilt; type a question in the palette to ask mission control
+- Link previews (Open Graph image and tags) and structured data for search engines
 - Fully responsive, keyboard accessible, respects `prefers-reduced-motion`
+
+## Live status
+`assets/telemetry.js` reads each project's `gh` field in `script.js`: the repository, and optionally a workflow file and its label. A label of `CI` shows "CI passing" or "CI failing"; any other label (such as "Hourly data pipeline") shows when that job last ran. Projects without a workflow show when they were last pushed, and private projects show no live data.
+
+A visit makes one request for the repository list and one per workflow, cached in the browser for 15 minutes, well within GitHub's limit of 60 unauthenticated requests an hour. When GitHub can't be reached, the cards keep their static text. Failures are shown as failures.
 
 ## Mission control
 
@@ -32,19 +47,19 @@ A search engine, not an AI model: it runs in the visitor's browser, sends nothin
 
 It ranks passages with BM25, quotes the best one with its best-matching sentence highlighted, and links the source. When nothing matches well enough, it says so instead of guessing. The knowledge base (`assets/chat/kb.js`) loads the first time someone opens the chat, not with the page.
 
-**How well it works.** 40 development questions are all answered from the right project, and 10 off-topic questions are all declined. A held-out set of 20 questions, written before any tuning and run once, scored 16 of 20, with 4 of 4 off-topic questions declined; the four misses were fixed afterwards, so that set is no longer blind.
+**How well it works.** 47 development questions are all answered from the right project, and 10 off-topic questions are all declined. A held-out set of 20 questions, written before any tuning and run once, scored 16 of 20, with 4 of 4 off-topic questions declined; the four misses were fixed afterwards, so that set is no longer blind.
 
 **Updating it.** After changing a mission file in `script.js`, a note in `content/notes.json` or a project README, rebuild the knowledge base and run the tests (Node 22.12 or newer):
 
 ```bash
 npm run kb     # fetches the public READMEs and writes assets/chat/kb.js
-npm test       # accuracy, refusals, links, and private projects staying private
+npm test       # accuracy, refusals, links, live status, and private projects staying private
 ```
 
-A new project needs three things: its entry in `projects` in `script.js`, its card in `index.html`, and its aliases (and README, if public) in `content/sources.json`. The tests fail if one is missing.
+A new project needs three things: its entry in `projects` in `script.js` (with a `gh` field if its repository is public), its card in `index.html`, and its aliases (and README, if public) in `content/sources.json`. The tests fail if one is missing.
 
 ## Run
-Open `index.html` in a browser. No build step required — plain HTML, CSS and JavaScript. Mission control works from the file too.
+Open `index.html` in a browser. No build step required — plain HTML, CSS and JavaScript. Mission control and the live status work from the file too.
 
 ## Deploy
 Works as-is on GitHub Pages: Settings → Pages → Deploy from branch → `main` / root.

@@ -11,6 +11,18 @@
       "aliases": ["flycompare ai", "flycompare", "fly compare", "flight", "flights", "fare", "fares", "airfare"],
       "readme": { "repo": "flycompare-ai", "ref": "origin/main", "branch": "main" }
     },
+    "zen-ai-assistant": {
+      "aliases": ["zen-ai-assistant", "zen ai assistant", "zen assistant", "zen ai", "zen", "z.e.n", "zero-effort navigator", "zero effort navigator", "hey zen"],
+      "readme": { "repo": "zen-ai-assistant", "ref": "origin/main", "branch": "main" }
+    },
+    "reflekt-ai": {
+      "aliases": ["reflekt-ai", "reflekt ai", "reflekt", "smart mirror", "mirror", "final-year project", "final year project", "fyp"],
+      "readme": { "repo": "reflekt-ai", "ref": "origin/main", "branch": "main" }
+    },
+    "shiptrack": {
+      "aliases": ["shiptrack", "ship track", "logistics backend", "logistics", "shipment tracking", "microservices"],
+      "readme": { "repo": "ShipTrack", "ref": "origin/main", "branch": "main" }
+    },
     "novadesk": {
       "aliases": ["novadesk", "nova desk", "desktop assistant"]
     },

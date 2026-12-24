@@ -29,7 +29,8 @@ const projects = {
       ["aqi-forecast.webp", "Forecast and hourly outlook"],
       ["aqi-insights.webp", "Air quality insights"],
       ["aqi-explainability.webp", "Model explainability"]
-    ]
+    ],
+    gh: { repo: "PEARLSAQI", workflow: "hourly_data_pipeline.yml", label: "Hourly data pipeline" }
   },
 
   flycompare: {
@@ -57,29 +58,54 @@ const projects = {
       ["fly-travel-guide.webp", "Travel guide"],
       ["fly-insights.webp", "Insights"],
       ["fly-how-its-built.webp", "How it's built"]
-    ]
+    ],
+    gh: { repo: "flycompare-ai", workflow: "price-alerts.yml", label: "Price-alert check" }
   },
 
-  novadesk: {
+  "zen-ai-assistant": {
     number: "MISSION 03",
-    category: "AI / AUTOMATION",
-    eyebrow: "AI ASSISTANT",
-    title: "NovaDesk",
-    subtitle: "AI-Powered Desktop Assistant",
+    category: "AI / VOICE ASSISTANT",
+    eyebrow: "OPEN SOURCE · WINDOWS · UNITY",
+    title: "Zen",
+    subtitle: "Zero-Effort Navigator: a hands-free AI assistant for Windows",
     overview:
-      "A desktop assistant designed to automate desktop tasks through natural-language and voice interaction.",
+      "Say “Hey Zen” and it runs your PC, looks at your screen or webcam, fetches live information, and keeps your tasks, notes, routines and memories. Common commands are matched instantly and for free; anything else goes to Gemini, which can call all 104 skills itself, and a small Ollama model takes over when Gemini can't answer. It understands English in any accent, Urdu and Roman Urdu, and a Unity frontend draws it as a particle avatar that reacts to its own voice.",
     features: [
-      "GPT-4 integration for natural-language interaction",
-      "Desktop task automation through PyAutoGUI",
-      "SpeechRecognition for voice input",
-      "Text-to-speech for voice interaction",
-      "Natural-language control of desktop applications"
+      "104 skills: apps, files, reminders, focus sessions, routines, maps and live information",
+      "Offline “Hey Zen” wake word with Vosk: woke for every test phrase and ignored 78 of 80 soundalikes",
+      "Gemini as the brain, with an offline Ollama fallback that is offered only the ten best-matching skills",
+      "Answers from your own notes and files, and says which file the answer came from",
+      "A rulebook checked on every action; shutting down or sending a message always asks first",
+      "Unity 6 frontend: about 14,000 GPU particles, a 3D memory palace and live system telemetry"
     ],
-    stack: ["Python", "GPT-4", "PyAutoGUI", "SpeechRecognition", "TTS"]
+    stack: ["Python", "Gemini", "Ollama", "Vosk", "edge-tts", "Unity", "MediaPipe"],
+    repo: "https://github.com/vrdarhmn/zen-ai-assistant",
+    gh: { repo: "zen-ai-assistant" }
+  },
+
+  "reflekt-ai": {
+    number: "MISSION 04",
+    category: "COMPUTER VISION / EMBEDDED",
+    eyebrow: "FINAL-YEAR PROJECT · RASPBERRY PI 5",
+    title: "Reflekt AI",
+    subtitle: "A smart mirror you control with hand gestures",
+    overview:
+      "My final-year project. A camera behind a two-way mirror watches your hand, face and body, and the screen behind the glass gives you a skin analysis, a workout coach that counts your reps and checks your form, a personal diet plan and a progress dashboard for each person who uses it. Everything runs on a Raspberry Pi 5, and no photos or personal data leave the mirror.",
+    features: [
+      "Hand-gesture cursor with MediaPipe Hands: point to move, a V-sign to click, a fist to go back",
+      "Skin analysis on the skin only, with eyes, brows, lips and hair masked out using Face Mesh",
+      "Rep counting and form warnings for squats, push-ups, curls and shoulder press from 33 pose points",
+      "Diet plans from the Mifflin-St Jeor formula, adjusted for each person's goal",
+      "Profiles made with an on-screen keyboard, and a guest mode that saves nothing",
+      "107 automatic tests, including a click-through of every screen with no camera"
+    ],
+    stack: ["Python", "MediaPipe", "OpenCV", "pygame", "Raspberry Pi 5"],
+    repo: "https://github.com/vrdarhmn/reflekt-ai",
+    gh: { repo: "reflekt-ai" }
   },
 
   "pr-triage-agent": {
-    number: "MISSION 04",
+    number: "MISSION 05",
     category: "AI AGENTS / CODE REVIEW",
     eyebrow: "OPEN SOURCE · CLAUDE AGENT SDK",
     title: "pr-triage-agent",
@@ -95,11 +121,12 @@ const projects = {
       "Measured on 16 pull requests with planted bugs"
     ],
     stack: ["Python", "Claude Agent SDK", "FastAPI", "OpenTelemetry", "GitHub Actions"],
-    repo: "https://github.com/vrdarhmn/pr-triage-agent"
+    repo: "https://github.com/vrdarhmn/pr-triage-agent",
+    gh: { repo: "pr-triage-agent", workflow: "ci.yml", label: "CI" }
   },
 
   "ci-doctor-mcp": {
-    number: "MISSION 05",
+    number: "MISSION 06",
     category: "MCP / DEVELOPER TOOLS",
     eyebrow: "OPEN SOURCE · MODEL CONTEXT PROTOCOL",
     title: "ci-doctor-mcp",
@@ -115,11 +142,12 @@ const projects = {
       "Scored on blind holdout sets written before tuning"
     ],
     stack: ["TypeScript", "Node.js", "MCP SDK", "Zod", "Vitest", "GitHub API"],
-    repo: "https://github.com/vrdarhmn/ci-doctor-mcp"
+    repo: "https://github.com/vrdarhmn/ci-doctor-mcp",
+    gh: { repo: "ci-doctor-mcp", workflow: "ci.yml", label: "CI" }
   },
 
   "grounded-qa": {
-    number: "MISSION 06",
+    number: "MISSION 07",
     category: "AI / RAG",
     eyebrow: "OPEN SOURCE · RETRIEVAL",
     title: "grounded-qa",
@@ -135,11 +163,12 @@ const projects = {
       "FastAPI service with API-key protection"
     ],
     stack: ["Python", "Claude API", "FastAPI", "PostgreSQL", "pgvector", "NumPy"],
-    repo: "https://github.com/vrdarhmn/grounded-qa"
+    repo: "https://github.com/vrdarhmn/grounded-qa",
+    gh: { repo: "grounded-qa", workflow: "ci.yml", label: "CI" }
   },
 
   "bilingual-support-bot": {
-    number: "MISSION 07",
+    number: "MISSION 08",
     category: "AI / CONVERSATIONAL",
     eyebrow: "LIVE DEMO · ENGLISH · URDU · ROMAN URDU",
     title: "Bilingual Support Bot",
@@ -156,11 +185,12 @@ const projects = {
     ],
     stack: ["Python", "Claude API", "FastAPI", "Pyodide", "Hugging Face Spaces"],
     live: "https://vrda01-bilingual-support-bot.static.hf.space",
-    repo: "https://github.com/vrdarhmn/bilingual-support-bot"
+    repo: "https://github.com/vrdarhmn/bilingual-support-bot",
+    gh: { repo: "bilingual-support-bot", workflow: "ci.yml", label: "CI" }
   },
 
   "eval-toolkit": {
-    number: "MISSION 08",
+    number: "MISSION 09",
     category: "LLM EVALUATION",
     eyebrow: "PRIVATE REPOSITORY",
     title: "eval-toolkit",
@@ -179,7 +209,7 @@ const projects = {
   },
 
   "sheet-skills": {
-    number: "MISSION 09",
+    number: "MISSION 10",
     category: "AI AGENTS / DATA",
     eyebrow: "PRIVATE REPOSITORY",
     title: "sheet-skills",
@@ -197,8 +227,47 @@ const projects = {
     stack: ["Python", "Claude Agent Skills", "openpyxl", "pandas"]
   },
 
+  shiptrack: {
+    number: "MISSION 11",
+    category: "BACKEND / MICROSERVICES",
+    eyebrow: "OPEN SOURCE · JAVA 21",
+    title: "ShipTrack",
+    subtitle: "A logistics backend built as Java microservices",
+    overview:
+      "Customers create shipments, drivers move them through delivery and post live locations, and the system bills each delivered shipment automatically. Four services (auth, shipments, billing and tracking) sit behind one API gateway, each with its own database, built with Spring Boot and Micronaut and started with one Docker Compose command.",
+    features: [
+      "JWT sign-in with three roles; every service checks the token itself",
+      "A shipment lifecycle that can't skip steps, with a status history",
+      "Delivery needs the receiver's four-digit code, stored only as a BCrypt hash",
+      "Invoices created on delivery; billing being down never fails a delivery",
+      "Idempotency keys and optimistic locking against duplicate and concurrent requests",
+      "Testcontainers tests, Checkstyle and a 70% coverage gate"
+    ],
+    stack: ["Java 21", "Spring Boot", "Micronaut", "MySQL", "Docker", "AWS"],
+    repo: "https://github.com/vrdarhmn/ShipTrack",
+    gh: { repo: "ShipTrack" }
+  },
+
+  novadesk: {
+    number: "MISSION 12",
+    category: "AI / AUTOMATION",
+    eyebrow: "AI ASSISTANT",
+    title: "NovaDesk",
+    subtitle: "AI-Powered Desktop Assistant",
+    overview:
+      "A desktop assistant designed to automate desktop tasks through natural-language and voice interaction.",
+    features: [
+      "GPT-4 integration for natural-language interaction",
+      "Desktop task automation through PyAutoGUI",
+      "SpeechRecognition for voice input",
+      "Text-to-speech for voice interaction",
+      "Natural-language control of desktop applications"
+    ],
+    stack: ["Python", "GPT-4", "PyAutoGUI", "SpeechRecognition", "TTS"]
+  },
+
   petsearch: {
-    number: "MISSION 10",
+    number: "MISSION 13",
     category: "AI / SEMANTIC SEARCH",
     eyebrow: "AI PROJECT",
     title: "PetSearchRAG",
@@ -216,7 +285,7 @@ const projects = {
   },
 
   vocamate: {
-    number: "MISSION 11",
+    number: "MISSION 14",
     category: "AI / VOICE",
     eyebrow: "AI PROJECT",
     title: "VocaMate",
@@ -235,7 +304,7 @@ const projects = {
   },
 
   vending: {
-    number: "MISSION 12",
+    number: "MISSION 15",
     category: "DSA / C++",
     eyebrow: "SOFTWARE ENGINEERING",
     title: "Vending Machine",
@@ -254,7 +323,7 @@ const projects = {
   },
 
   bank: {
-    number: "MISSION 13",
+    number: "MISSION 16",
     category: "OOP / JAVA",
     eyebrow: "SOFTWARE ENGINEERING",
     title: "Bank Management System",
@@ -272,6 +341,9 @@ const projects = {
     stack: ["Java", "OOP", "Encapsulation", "Inheritance"]
   }
 };
+
+// assets/telemetry.js reads each project's `gh` field to show live build status
+window.__missionProjects = projects;
 
 const EMAIL = "s.wardarehman22@gmail.com";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -366,7 +438,8 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
     sparks = sparks.filter((p) => p.life < p.max);
     for (const p of sparks) {
       p.life++; p.x += p.vx; p.y += p.vy;
-      const f = 1 - p.life / p.max;
+      // max can be fractional, so the last frame can overshoot: a negative radius makes arc() throw and stops the starfield
+      const f = Math.max(0, 1 - p.life / p.max);
       ctx.globalAlpha = f;
       ctx.fillStyle = p.c;
       ctx.beginPath();
@@ -540,12 +613,12 @@ if (orbit && !reduceMotion) {
 }
 
 /* =========================================================
-   NOVADESK TYPING DEMO
+   ZEN TYPING DEMO (commands from the Zen README)
 ========================================================= */
 
 const typeTarget = $("#typeTarget");
 if (typeTarget && !reduceMotion) {
-  const phrases = ["Open workspace", "Read my reminders", "Launch the browser", "Summarise this document"];
+  const phrases = ["What's this error on my screen?", "Study mode", "Remind me to drink water in 20 minutes", "Is it a good day for a walk?"];
   let p = 0, i = phrases[0].length, deleting = true;
 
   setTimeout(function tick() {
@@ -580,6 +653,10 @@ filters.forEach((btn) => {
       const match = key === "all" || card.dataset.category.split(" ").includes(key);
       card.classList.toggle("hidden", !match);
       if (match) { shown++; card.classList.add("visible"); }
+    });
+    // A tier with nothing left in it disappears, heading and all
+    $$(".mission-group").forEach((group) => {
+      group.hidden = !group.querySelector(".project-card:not(.hidden)");
     });
     emptyState.hidden = shown > 0;
   });

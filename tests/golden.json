@@ -40,7 +40,14 @@
     { "q": "Who are you?", "project": "about", "id": "note:about" },
     { "q": "What skills does Warda have?", "project": "about", "id": "note:skills" },
     { "q": "How does this chatbot work?", "project": "site", "id": "note:site" },
-    { "q": "Are you an AI?", "project": "site", "id": "note:site" }
+    { "q": "Are you an AI?", "project": "site", "id": "note:site" },
+    { "q": "How does the Hey Zen wake word work?", "project": "zen-ai-assistant" },
+    { "q": "Can Zen speak Urdu?", "project": "zen-ai-assistant" },
+    { "q": "What hardware does the smart mirror need?", "project": "reflekt-ai" },
+    { "q": "What was Warda's final-year project?", "project": "reflekt-ai" },
+    { "q": "How does ShipTrack bill a delivery?", "project": "shiptrack" },
+    { "q": "How does ShipTrack stop duplicate shipments?", "project": "shiptrack" },
+    { "q": "Where's Warda's code?", "project": "about", "id": "note:contact" }
   ],
   "unanswerable": [
     "How do I fix my car engine?",

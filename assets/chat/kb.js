@@ -35,16 +35,39 @@ window.MISSION_KB = {
     "airfare"
    ]
   },
-  "novadesk": {
-   "label": "NovaDesk",
+  "zen-ai-assistant": {
+   "label": "Zen",
    "mission": true,
    "public": true,
    "live": null,
-   "repo": null,
+   "repo": "https://github.com/vrdarhmn/zen-ai-assistant",
    "aliases": [
-    "novadesk",
-    "nova desk",
-    "desktop assistant"
+    "zen-ai-assistant",
+    "zen ai assistant",
+    "zen assistant",
+    "zen ai",
+    "zen",
+    "z.e.n",
+    "zero-effort navigator",
+    "zero effort navigator",
+    "hey zen"
+   ]
+  },
+  "reflekt-ai": {
+   "label": "Reflekt AI",
+   "mission": true,
+   "public": true,
+   "live": null,
+   "repo": "https://github.com/vrdarhmn/reflekt-ai",
+   "aliases": [
+    "reflekt-ai",
+    "reflekt ai",
+    "reflekt",
+    "smart mirror",
+    "mirror",
+    "final-year project",
+    "final year project",
+    "fyp"
    ]
   },
   "pr-triage-agent": {
@@ -140,6 +163,33 @@ window.MISSION_KB = {
     "sheet-reconcile",
     "sheet-report",
     "skillbench"
+   ]
+  },
+  "shiptrack": {
+   "label": "ShipTrack",
+   "mission": true,
+   "public": true,
+   "live": null,
+   "repo": "https://github.com/vrdarhmn/ShipTrack",
+   "aliases": [
+    "shiptrack",
+    "ship track",
+    "logistics backend",
+    "logistics",
+    "shipment tracking",
+    "microservices"
+   ]
+  },
+  "novadesk": {
+   "label": "NovaDesk",
+   "mission": true,
+   "public": true,
+   "live": null,
+   "repo": null,
+   "aliases": [
+    "novadesk",
+    "nova desk",
+    "desktop assistant"
    ]
   },
   "petsearch": {
@@ -1049,22 +1099,839 @@ window.MISSION_KB = {
    "text": "Fares: Aviasales via Travelpayouts (optionally Duffel). Airports: OurAirports (public domain) with timezones from mwgg/Airports (MIT). Weather: Open-Meteo (CC BY 4.0). Photos and summaries: Wikipedia / Wikimedia Commons under their stated free licences, credited on each image. Exchange rates: ECB via Frankfurter, plus Rates By Exchange Rate API for other currencies. Map: Natural Earth (public domain). Airline names and logos are trademarks of their respective airlines.\nFlyCompare compares fares; it does not sell or issue tickets."
   },
   {
-   "id": "mission:novadesk",
+   "id": "mission:zen-ai-assistant",
    "kind": "mission",
-   "project": "novadesk",
-   "title": "NovaDesk: AI-Powered Desktop Assistant",
+   "project": "zen-ai-assistant",
+   "title": "Zen: Zero-Effort Navigator: a hands-free AI assistant for Windows",
    "url": "#work",
    "keywords": [
-    "NovaDesk",
+    "Zen",
     "AI",
-    "AUTOMATION",
+    "VOICE",
+    "ASSISTANT",
     "Python",
-    "GPT-4",
-    "PyAutoGUI",
-    "SpeechRecognition",
-    "TTS"
+    "Gemini",
+    "Ollama",
+    "Vosk",
+    "edge-tts",
+    "Unity",
+    "MediaPipe"
    ],
-   "text": "A desktop assistant designed to automate desktop tasks through natural-language and voice interaction.\nGPT-4 integration for natural-language interaction.\nDesktop task automation through PyAutoGUI.\nSpeechRecognition for voice input.\nText-to-speech for voice interaction.\nNatural-language control of desktop applications.\nTechnologies: Python, GPT-4, PyAutoGUI, SpeechRecognition, TTS."
+   "text": "Say “Hey Zen” and it runs your PC, looks at your screen or webcam, fetches live information, and keeps your tasks, notes, routines and memories. Common commands are matched instantly and for free; anything else goes to Gemini, which can call all 104 skills itself, and a small Ollama model takes over when Gemini can't answer. It understands English in any accent, Urdu and Roman Urdu, and a Unity frontend draws it as a particle avatar that reacts to its own voice.\n104 skills: apps, files, reminders, focus sessions, routines, maps and live information.\nOffline “Hey Zen” wake word with Vosk: woke for every test phrase and ignored 78 of 80 soundalikes.\nGemini as the brain, with an offline Ollama fallback that is offered only the ten best-matching skills.\nAnswers from your own notes and files, and says which file the answer came from.\nA rulebook checked on every action; shutting down or sending a message always asks first.\nUnity 6 frontend: about 14,000 GPU particles, a 3D memory palace and live system telemetry.\nTechnologies: Python, Gemini, Ollama, Vosk, edge-tts, Unity, MediaPipe."
+  },
+  {
+   "id": "zen-ai-assistant:intro:0",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Zen / Zen",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant",
+   "text": "Zen is a hands-free AI assistant for Windows, with Google Gemini (free tier) as its brain. It has 104 skills, an animated desktop HUD, a natural voice and a \"Hey Zen\" wake word. It runs your PC, sees your screen and webcam, fetches live information, and keeps your tasks, notes, routines and memories. For anything else, Gemini answers, and it can use every one of those skills itself."
+  },
+  {
+   "id": "zen-ai-assistant:intro:1",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Zen",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant",
+   "text": "\"Hey Zen, what's this error on my screen?\" · \"Good morning\" · \"Study mode\" · \"Remind me to drink water in 20 minutes\" · \"Is it a good day for a walk?\" (Gemini checks the weather, then answers).\nCreated by Warda Rehman.\nZen understands English in any accent, Urdu and Roman Urdu. Ask in Urdu script and it answers in proper Urdu, written right to left and read aloud by a Pakistani voice; otherwise it answers in English. Ask it a computer science question (processes and threads, quicksort, deadlock, TCP, normalisation) and it explains the idea, how it works and an example."
+  },
+  {
+   "id": "zen-ai-assistant:intro:2",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Zen",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant",
+   "text": "Zen controls your computer, so it is built to be safe: see SECURITY.md for how it keeps keys private, resists instructions hidden in web pages and documents, and locks down its local connection."
+  },
+  {
+   "id": "zen-ai-assistant:what-makes-it-different:0",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What makes it different / It sees",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-makes-it-different",
+   "text": "It sees. Gemini can look at your screen (\"explain this error\", \"summarise this page\") or through the webcam (\"what am I holding?\")."
+  },
+  {
+   "id": "zen-ai-assistant:what-makes-it-different:1",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What makes it different / It acts",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-makes-it-different",
+   "text": "It acts. Gemini can call any of the 104 skills (and search the web quietly, without opening anything) to get things done, not just talk about them."
+  },
+  {
+   "id": "zen-ai-assistant:what-makes-it-different:2",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What makes it different / It's fast",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-makes-it-different",
+   "text": "It's fast. Common commands are matched instantly and for free. Gemini's answers are spoken sentence by sentence as they stream in, and phrases Zen has said before play instantly from a cache."
+  },
+  {
+   "id": "zen-ai-assistant:what-makes-it-different:3",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What makes it different / It's hands-free",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-makes-it-different",
+   "text": "It's hands-free. Say \"Hey Zen\", then ask follow-ups without the wake word. The wake word runs offline, and saying \"Zen\" also interrupts it."
+  },
+  {
+   "id": "zen-ai-assistant:what-makes-it-different:4",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What makes it different / It remembers",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-makes-it-different",
+   "text": "It remembers. Long-term memories, reminders and alarms that survive restarts, focus-time tracking, and routines you create just by asking."
+  },
+  {
+   "id": "zen-ai-assistant:what-makes-it-different:5",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What makes it different / It's careful",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-makes-it-different",
+   "text": "It's careful. Shutting down, emptying the recycle bin, sending WhatsApp messages and clearing tasks always ask \"are you sure?\" first."
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:0",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Apps, sites, folders",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Apps, sites, folders: \"open notepad / vs code / spotify\", \"open my portfolio\", \"open downloads\", \"close chrome\", \"find the file named resume\"."
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:1",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Search",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Search: \"search for python courses\", \"play shape of you on youtube\", \"search wikipedia for alan turing\"."
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:2",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Live info",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Live info: \"weather in karachi\", \"forecast for lahore\", \"news about technology\", \"where am I\", \"what's my ip address\"."
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:3",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Time",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Time: \"set a timer for 5 minutes\", \"remind me to call Ammi in 1 hour\", \"set an alarm for 7:30 am\", \"what are my reminders\"."
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:4",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Productivity",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Productivity: \"add buy milk to my to do list\", \"show my tasks\", \"complete task 1\", \"take a note that the exam is on monday\", \"read my notes\"."
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:5",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Memory",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Memory: \"remember that my favourite colour is purple\", \"what do you remember\", \"forget purple\"."
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:6",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Words & maths",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Words & maths: \"meaning of serendipity\", \"translate good morning into urdu\", \"calculate 15 percent of 2400\", \"solve x squared minus 4 equals 0\", \"convert 100 dollars to rupees\"."
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:7",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Computer",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Computer: \"system info\", \"battery\", \"volume up\", \"mute\", \"set brightness to 60\", \"pause the music\", \"next song\", \"switch the window\", \"show desktop\", \"lock my laptop\", \"shut down the computer\"."
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:8",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Screen & camera",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Screen & camera: \"take a screenshot\", \"open the camera\", \"take a selfie\", \"read my clipboard\", \"type hello world\"."
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:9",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Social",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Social: \"save contact Ammi as +92...\", \"send a whatsapp message to Ammi saying I'm on my way\", \"instagram profile of nasa\"."
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:10",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Fun",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Fun: \"tell me a joke\", \"flip a coin\", \"roll a dice\"."
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:11",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Vision",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Vision: \"what's on my screen?\", \"explain this error\", \"summarise this page\", \"look at me\", \"what am I holding?\""
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:12",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Your day",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Your day: \"good morning\" (weather, reminders, tasks, headlines), \"what's my day like\"."
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:13",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Routines",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Routines: \"zen mode\", \"study mode\", \"coding mode\", \"night mode\", \"create a routine called gaming that opens Steam and Discord\"."
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:14",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Focus",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Focus: \"start a focus session\", \"focus for 45 minutes\", \"how long did I study today?\""
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:15",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Settings",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Settings: \"turn on dark mode\", \"light mode\"."
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:16",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do / Anything else",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Anything else: Gemini answers, and remembers the conversation. Say \"new conversation\" to start fresh."
+  },
+  {
+   "id": "zen-ai-assistant:what-it-can-do:17",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "What it can do",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#what-it-can-do",
+   "text": "Weather, news, Wikipedia, dictionary, translation and currency all work without API keys."
+  },
+  {
+   "id": "zen-ai-assistant:setup:0",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Setup",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#setup",
+   "text": "Requirements: Windows and Python 3.12 (some voice packages don't install on 3.14 yet).\nConnect the brain (free): get a Gemini key at https://aistudio.google.com/apikey (a Google account is enough, no card), copy .env.example to .env and put the key on the GEMINI_API_KEY= line. Without a key, all the built-in commands still work; only open questions need it. The free tier allows about 5 requests a minute per model, so when Zen's main model (Gemini 3.5 Flash) runs out it carries on with Gemini 3.5 Flash-Lite until the main one is free again.\nOptional: in .env you can also add your own news or weather keys, a default WhatsApp number, or to switch off web search."
+  },
+  {
+   "id": "zen-ai-assistant:run:0",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Run",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#run",
+   "text": "Double-click Start Zen.bat, or:\nSay \"bye\" to stop, \"stop\" to cut Zen off. To see every skill: python skills.py."
+  },
+  {
+   "id": "zen-ai-assistant:run:1",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Run",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#run",
+   "text": "Optional settings for .env: ZEN_VOICE_NAME (force one edge-tts voice; by default English is spoken by the British en-GB-RyanNeural and Urdu by the Pakistani ur-PK-AsadNeural; Zen understands any accent, Urdu and Roman Urdu but answers in English unless asked otherwise; say \"change your voice to pakistani / female / american / old\" to switch), ZEN_VOICE_RATE (-10 to 10), ZEN_LANGUAGES (speech recognition languages tried in order, default en-IN,ur-PK, so any accent and Urdu work), ZEN_NEURAL_VOICE=off (use the Windows voice), ZEN_WAKE_THRESHOLD (custom wake-word models only: 0 to 1, default 0.5; lower is more sensitive), ZEN_SPOTTER_MODEL (folder of a different Vosk model), ZEN_LANGUAGE (speech recognition language, default en-IN)."
+  },
+  {
+   "id": "zen-ai-assistant:run:2",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Run",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#run",
+   "text": "Zen follows the speaker and microphone Windows is using, so plugging in a headset mid-conversation just works (needs pycaw). It accepts yes or no in English or Urdu (\"haan\", \"theek hai, bhej do\", \"nahi\"), matches contact names the way they sound (\"Vardha\" finds Warda), and if it hears you but can't make out the words it asks you to say it again instead of going quiet."
+  },
+  {
+   "id": "zen-ai-assistant:your-own-knowledge-base-rag:0",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Your own knowledge base (RAG)",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#your-own-knowledge-base-rag",
+   "text": "knowledge.py lets Zen answer from your own files: lecture notes, assignments, PDFs, Word files, code. Say \"learn the file lecture 3.pdf\" (or drop files in the folder that \"open my knowledge folder\" opens), then ask \"when is my OS quiz?\" or \"search my notes for deadlocks\". Zen splits each file into short passages and stores an embedding (a list of numbers capturing the meaning) for each one, so it finds the right passage even when you use different words, and says which file the answer came from. Your notes and memories are searched the same way. Embeddings come from Ollama on your laptop when it's installed (private and offline), otherwise from Gemini's free embedding model, otherwise plain keyword matching."
+  },
+  {
+   "id": "zen-ai-assistant:the-offline-brain-ollama:0",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The offline brain (Ollama)",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-offline-brain-ollama",
+   "text": "local_brain.py runs a small open model (Qwen, Llama or Gemma) on your laptop with Ollama: free, private, no internet needed. Zen uses it automatically when Gemini can't answer (no internet, or the free per-minute limit is used up). Say \"set up the offline brain\" once to download it (qwen3.5:2b, the newest small Qwen, about 2.7 GB, plus embeddinggemma for searching your files offline), \"use the offline brain\" to keep everything on the laptop, \"use Gemini\" for online only, or \"use automatic mode\" for both. Small models are slow when they have to read every skill, so for each question Zen offers only the ten skills that best match it. Tested on an 8 GB laptop: about 25 seconds for the first answer while the model loads, then 1 to 8 seconds, including tool use (time, tasks, searching your documents)."
+  },
+  {
+   "id": "zen-ai-assistant:places-routes-and-traffic:0",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Places, routes and traffic",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#places-routes-and-traffic",
+   "text": "All free, in places.py:"
+  },
+  {
+   "id": "zen-ai-assistant:places-routes-and-traffic:1",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Places, routes and traffic / \"Where am I?\"",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#places-routes-and-traffic",
+   "text": "\"Where am I?\" Your street and area from Windows location (usually within about 100 metres), or your city from the internet connection if Windows location is off."
+  },
+  {
+   "id": "zen-ai-assistant:places-routes-and-traffic:2",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Places, routes and traffic",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#places-routes-and-traffic",
+   "text": "\"Food near me\", \"pizza places near me\", \"hotels nearby\", \"nearest pharmacy\", \"universities nearby\", or \"what's near me\" for the nearest of each kind (food, cafe, shops, groceries, hotel, university, hospital, pharmacy, ATM, petrol, mosque, park). Data from OpenStreetMap, with a backup source when its places servers are busy.\n\"Directions to Frere Hall\", \"how do I get to Karachi University by bike\", \"shortest route to number 2 on foot\": the shortest route, how long it takes, the fastest alternative and the first turns."
+  },
+  {
+   "id": "zen-ai-assistant:places-routes-and-traffic:3",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Places, routes and traffic / \"Traffic to Saddar\"",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#places-routes-and-traffic",
+   "text": "\"Traffic to Saddar\": live travel time and traffic delay with a free TomTom key (TOMTOM_API_KEY in .env). \"Show it on the map\" opens Google Maps with the route and live traffic."
+  },
+  {
+   "id": "zen-ai-assistant:places-routes-and-traffic:4",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Places, routes and traffic / In the window",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#places-routes-and-traffic",
+   "text": "In the window: a radar card with you in the middle and each place as a glowing dot at its real direction and distance (north is up), a numbered list beside it, and a route card with the distance, the travel time and the traffic delay. Click it to close it."
+  },
+  {
+   "id": "zen-ai-assistant:places-routes-and-traffic:5",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Places, routes and traffic",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#places-routes-and-traffic",
+   "text": "Follow-ups work: \"directions to number 1\", then \"how long to walk there?\", then \"show it on the map\".\nYour position is only sent to these map services when you ask a location question; Zen doesn't track you in the background."
+  },
+  {
+   "id": "zen-ai-assistant:life-and-trust-tools:0",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Life and trust tools",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#life-and-trust-tools",
+   "text": "All offline and free (life.py):"
+  },
+  {
+   "id": "zen-ai-assistant:life-and-trust-tools:1",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Life and trust tools / Prediction ledger",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#life-and-trust-tools",
+   "text": "Prediction ledger. \"I predict I'll finish the report by Friday\" or \"I'm 80% sure that Ali will win\". On the day, Zen asks whether it came true (just say yes or no) and keeps a calibration score that shows if you tend to be over- or under-confident."
+  },
+  {
+   "id": "zen-ai-assistant:life-and-trust-tools:2",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Life and trust tools / Rulebook",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#life-and-trust-tools",
+   "text": "Rulebook. Rules in plain words: \"never message my boss without asking\", \"never shut down the computer\", \"don't spend over 1000 rupees\". Zen checks every action against them, whether you asked for it directly or Gemini chose it, and refuses or asks first."
+  },
+  {
+   "id": "zen-ai-assistant:life-and-trust-tools:3",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Life and trust tools / Forget ritual",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#life-and-trust-tools",
+   "text": "Forget ritual. \"Forget that\" or \"forget biryani\" really deletes the memory, including notes and any cached spoken copies. In the frontend, its star swells and bursts into dust."
+  },
+  {
+   "id": "zen-ai-assistant:life-and-trust-tools:4",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Life and trust tools / Incognito",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#life-and-trust-tools",
+   "text": "Incognito. \"Go incognito\": nothing is saved (no memories, notes, predictions, capsules, voice cache or history), and the conversation is dropped when you leave."
+  },
+  {
+   "id": "zen-ai-assistant:life-and-trust-tools:5",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Life and trust tools / Time capsules",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#life-and-trust-tools",
+   "text": "Time capsules. \"Time capsule: you did it, when I get my first salary\", or \"...on 1 January\". They open the moment you mention the event, or on the date."
+  },
+  {
+   "id": "zen-ai-assistant:life-and-trust-tools:6",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Life and trust tools / People memory",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#life-and-trust-tools",
+   "text": "People memory. \"Remember that Ali's sister was in hospital\". The next time you mention Ali, Zen gently reminds you to ask."
+  },
+  {
+   "id": "zen-ai-assistant:life-and-trust-tools:7",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Life and trust tools / Anniversaries",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#life-and-trust-tools",
+   "text": "Anniversaries. \"Three months ago today you told me...\", 100 days together, garden milestones."
+  },
+  {
+   "id": "zen-ai-assistant:life-and-trust-tools:8",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Life and trust tools / Interrupt budget",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#life-and-trust-tools",
+   "text": "Interrupt budget. \"Interrupt me at most 3 times a day\". Zen holds the rest until you ask \"what did I miss?\". \"Quiet mode\" holds everything that isn't urgent; reminders you set always come through."
+  },
+  {
+   "id": "zen-ai-assistant:life-and-trust-tools:9",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Life and trust tools / \"Why did you say that?\"",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#life-and-trust-tools",
+   "text": "\"Why did you say that?\" Explains which route, tools, memories and rules shaped the last answer (the WHY? button draws it as a graph)."
+  },
+  {
+   "id": "zen-ai-assistant:life-and-trust-tools:10",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Life and trust tools / Work mode",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#life-and-trust-tools",
+   "text": "Work mode. \"Start work mode\": focus music, quiet mode and a 25-minute focus session."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:0",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "unity/ is a Unity 6 project that gives Zen a futuristic 3D interface:"
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:1",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend / A living avatar instead of a face",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "A living avatar instead of a face: a glowing entity made of about 14,000 particles, all moved on the graphics card. Calm swirls flow around it when it's idle. While it reasons, it pulls into a tight, fast three-armed spiral. When it finds an answer, it bursts into a bloom of light."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:2",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend / Lip-sync without a face",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "Lip-sync without a face: the spectrum of Zen's voice (8 frequency bands) reaches every particle, so the body pulses with each sound it says."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:3",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend / Emotions",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "Emotions: the colour blends with the mood of each reply. When Zen isn't sure, particles blink out and jitter, so it literally flickers."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:4",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend / Eye contact",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "Eye contact: a bright nucleus looks at you. By default it follows your mouse pointer, and when the mouse rests it looks straight at you. Say \"eye contact on\" (or click EYES) and Zen uses your webcam with Google's MediaPipe face detector to follow your head around the room. Only the position of your face is used: frames are never saved or sent anywhere. \"Eye contact off\" closes the camera."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:5",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend / A holographic frame around it",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "A holographic frame around it that reacts to Zen's real voice and to your microphone: tilted rings, orbiting lights, a clock face and a ring of 120 waveform bars. It turns teal when listening and amber when thinking."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:6",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend / Bloom post-processing",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "Bloom post-processing: bright parts spill soft light, with a faint colour fringe towards the edges and a split-second glitch whenever Zen changes state."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:7",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "A boot sequence, then panels that fade in one by one, with scanning lines sweeping across them."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:8",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend / Live system telemetry",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "Live system telemetry: CPU, memory, battery and disk meters, a one-minute CPU graph, network speed, and a process monitor showing the five busiest programs."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:9",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend / Your day",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "Your day: clock, date and weather; a to-do list where you click a task to tick it off; reminders; and a focus-session countdown, plus a ring around the core that empties as the session runs down."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:10",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend / The conversation",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "The conversation: Zen's replies type themselves out. The command bar suggests matching skills as you type (Tab completes). Use MIC or Ctrl+Space to talk without saying \"Hey Zen\", and Stop to interrupt."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:11",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend / Pop-up notifications",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "Pop-up notifications when a reminder or timer goes off."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:12",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend / Emotions you can see",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "Emotions you can see: Zen reads the mood of its own replies. The core warms up and grows livelier when the news is good, cools to violet when it's bad, and flickers when Zen isn't sure of its answer. The readout shows the mood and how confident Zen is."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:13",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend / Watch it think",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "Watch it think: words from your request float up as embers while Zen works, and each tool shows up as an object: a probe streaks off for a web search, a glowing card flies in when it reads a memory or document."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:14",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend / A 3D memory palace",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "A 3D memory palace (Memory Palace button, the M key, or \"show my memory palace\"): every memory and note is a star. Related ones form constellations, older ones drift further out and dim, important ones glow brighter. Drag to orbit, scroll to zoom, hover to read. When Zen uses a memory to answer you, the camera flies to that star and a beam of light links it to the core. \"Show me everything about my startup\" flies you through those memories in date order."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:15",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend / A world that follows yours",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "A world that follows yours: the scene changes with the real time of day (stars at night) and the weather outside (rain, snow, fog, lightning)."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:16",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend / A focus garden",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "A focus garden: a glowing tree that grows each time you finish a task, and droops and turns amber while old tasks sit waiting. Everything is generated in code (a few small shaders, no image files). Unity talks to Python through bridge.py over a local connection (127.0.0.1:47800) that nothing outside your laptop can reach."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:17",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend / Build it once",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "Build it once: open unity/ in Unity Hub (Unity 6000.3), then choose the menu Zen → Build Windows App. This creates unity/Build/Zen.exe. From then on, Start Zen.bat / python zen.py opens the Unity frontend. Opening Zen.exe directly also starts Zen's Python core. Closing the window closes Zen. F11 toggles full screen."
+  },
+  {
+   "id": "zen-ai-assistant:the-unity-frontend:18",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The Unity frontend",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-unity-frontend",
+   "text": "To work on the frontend inside the Unity Editor, run python zen.py --core and press Play."
+  },
+  {
+   "id": "zen-ai-assistant:the-hey-zen-wake-word:0",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The \"Hey Zen\" wake word",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-hey-zen-wake-word",
+   "text": "Zen listens for its name offline, on your laptop. A small Vosk speech model (about 40 MB, downloaded automatically the first time Zen starts) listens only for \"Zen\". It also knows a list of soundalike words such as \"seven\", \"then\", \"Jen\" and \"zinc\", so those don't wake it by mistake. Nothing you say leaves the computer until you say the name. Only that one sentence is then sent to speech recognition, so \"Hey Zen, what's the time?\" works in one breath. Saying \"Zen\" while it's talking interrupts it."
+  },
+  {
+   "id": "zen-ai-assistant:the-hey-zen-wake-word:1",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The \"Hey Zen\" wake word",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-hey-zen-wake-word",
+   "text": "In tests with four different neural voices, it woke for every \"Hey Zen\" and ignored 78 of 80 sentences with similar sounds (the two misses were \"zenith\"). Checking the microphone uses a fraction of one CPU core, and it reacts about half a second after you stop speaking.\nOther options:"
+  },
+  {
+   "id": "zen-ai-assistant:the-hey-zen-wake-word:2",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The \"Hey Zen\" wake word / Custom model",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-hey-zen-wake-word",
+   "text": "Custom model. Train an openWakeWord model for \"hey zen\" with its free automatic training notebook (synthetic voices, no recordings needed) and save it as models/hey_zen.onnx. Zen uses it instead of the spotter."
+  },
+  {
+   "id": "zen-ai-assistant:the-hey-zen-wake-word:3",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "The \"Hey Zen\" wake word / Online fallback",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#the-hey-zen-wake-word",
+   "text": "Online fallback. If the offline model can't be downloaded, Zen sends each phrase to Google's speech service and wakes when it contains \"Zen\"."
+  },
+  {
+   "id": "zen-ai-assistant:tests:0",
+   "kind": "readme",
+   "project": "zen-ai-assistant",
+   "title": "Tests",
+   "url": "https://github.com/vrdarhmn/zen-ai-assistant#tests",
+   "text": "92 offline tests cover the command router (70+ example phrases, plus two commands in one sentence), places and routes (with fake map services), reminders at a clock time (\"tomorrow at 9am\"), wake-name spotting, maths, tasks, notes, memory, routines, focus sessions, reminders that survive restarts, the safety confirmations, the link to the Unity frontend, the memory map and mood reading, the life and trust tools, eye contact (with a fake camera; the real webcam is never opened), and Gemini's tool loop (using a fake Gemini, so no internet or quota is used)."
+  },
+  {
+   "id": "mission:reflekt-ai",
+   "kind": "mission",
+   "project": "reflekt-ai",
+   "title": "Reflekt AI: A smart mirror you control with hand gestures",
+   "url": "#work",
+   "keywords": [
+    "Reflekt",
+    "AI",
+    "COMPUTER",
+    "VISION",
+    "EMBEDDED",
+    "Python",
+    "MediaPipe",
+    "OpenCV",
+    "pygame",
+    "Raspberry",
+    "Pi",
+    "5"
+   ],
+   "text": "My final-year project. A camera behind a two-way mirror watches your hand, face and body, and the screen behind the glass gives you a skin analysis, a workout coach that counts your reps and checks your form, a personal diet plan and a progress dashboard for each person who uses it. Everything runs on a Raspberry Pi 5, and no photos or personal data leave the mirror.\nHand-gesture cursor with MediaPipe Hands: point to move, a V-sign to click, a fist to go back.\nSkin analysis on the skin only, with eyes, brows, lips and hair masked out using Face Mesh.\nRep counting and form warnings for squats, push-ups, curls and shoulder press from 33 pose points.\nDiet plans from the Mifflin-St Jeor formula, adjusted for each person's goal.\nProfiles made with an on-screen keyboard, and a guest mode that saves nothing.\n107 automatic tests, including a click-through of every screen with no camera.\nTechnologies: Python, MediaPipe, OpenCV, pygame, Raspberry Pi 5."
+  },
+  {
+   "id": "reflekt-ai:intro:0",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Reflekt AI",
+   "url": "https://github.com/vrdarhmn/reflekt-ai",
+   "text": "A smart mirror you control with hand gestures. A camera behind a two-way mirror watches your hand, face and body, and the screen behind the glass gives you a skin analysis, a workout coach that counts your reps and checks your form, a personal diet plan, a daily overview, and a progress dashboard for each person who uses it.\nEverything runs on the device (Raspberry Pi 5). No photos or personal data leave the mirror."
+  },
+  {
+   "id": "reflekt-ai:features:0",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Features / Hand-gesture control",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#features",
+   "text": "Hand-gesture control: Point to move the cursor, hold a ✌ V-sign to click, a fist to go back, an open palm to go home. Built on MediaPipe Hands."
+  },
+  {
+   "id": "reflekt-ai:features:1",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Features / Profiles",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#features",
+   "text": "Profiles: Each person has a profile with their body stats and history. Profiles can be made with the on-screen keyboard, no physical keyboard needed. A guest mode saves nothing."
+  },
+  {
+   "id": "reflekt-ai:features:2",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Features / Skin analysis",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#features",
+   "text": "Skin analysis: MediaPipe Face Mesh finds the face, and only the skin is measured (eyes, eyebrows, lips and hair are cut out). It reports skin type, oiliness, tone evenness and blemishes, with care tips."
+  },
+  {
+   "id": "reflekt-ai:features:3",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Features / Gym & posture",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#features",
+   "text": "Gym & posture: MediaPipe Pose tracks 33 body points. It counts reps for squats, push-ups, bicep curls and shoulder press, gives form warnings (knees over toes, hips sagging, too deep…), and runs 3 sets with a rest timer."
+  },
+  {
+   "id": "reflekt-ai:features:4",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Features / Diet plan",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#features",
+   "text": "Diet plan: Daily calories from the Mifflin-St Jeor formula and the person's activity level, adjusted for the goal (lose weight / stay healthy / build muscle), with 5 meals, macros and tips. Works offline."
+  },
+  {
+   "id": "reflekt-ai:features:5",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Features / Daily overview",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#features",
+   "text": "Daily overview: Clock, greeting, quote and tip of the day, wellness goals and all-time stats."
+  },
+  {
+   "id": "reflekt-ai:features:6",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Features / My progress",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#features",
+   "text": "My progress: History of skin scans, workouts and diet plans, with BMI."
+  },
+  {
+   "id": "reflekt-ai:screenshots:0",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Screenshots",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#screenshots",
+   "text": "These were taken by the automatic tests (see Testing), running the real app with test photos instead of a camera. Faces are pixelated."
+  },
+  {
+   "id": "reflekt-ai:controls:0",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Controls / ☝ Index finger up",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#controls",
+   "text": "☝ Index finger up: Mouse (backup) Move the mouse; Keyboard; Does Move the cursor."
+  },
+  {
+   "id": "reflekt-ai:controls:1",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Controls / ✌ Index + middle finger, hold ~¼ s",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#controls",
+   "text": "✌ Index + middle finger, hold ~¼ s: Mouse (backup) Left click; Keyboard; Does Click."
+  },
+  {
+   "id": "reflekt-ai:controls:2",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Controls / ✊ Fist, hold ~½ s",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#controls",
+   "text": "✊ Fist, hold ~½ s: Mouse (backup) Right click; Keyboard Backspace (in a module); Does Back."
+  },
+  {
+   "id": "reflekt-ai:controls:3",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Controls / 🖐 Open palm, hold ~½ s",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#controls",
+   "text": "🖐 Open palm, hold ~½ s: Mouse (backup); Keyboard H; Does Home."
+  },
+  {
+   "id": "reflekt-ai:controls:4",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Controls",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#controls",
+   "text": "Mouse (backup); Keyboard F11 / Esc; Does Fullscreen / quit.\nThe cursor is mirrored like a real mirror: move your hand right, and the cursor moves right on the glass in front of you."
+  },
+  {
+   "id": "reflekt-ai:hardware:0",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Hardware",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#hardware",
+   "text": "Raspberry Pi 5.\nRaspberry Pi Camera (v2 or v3), mounted upside down behind the mirror (the app rotates the image).\nA monitor behind a two-way mirror (1920×1080)."
+  },
+  {
+   "id": "reflekt-ai:on-the-raspberry-pi:0",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Setup / On the Raspberry Pi",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#on-the-raspberry-pi",
+   "text": "See SETUP.md for the full guide (Python 3.11 with pyenv, the Pi Camera, running over SSH). In short:"
+  },
+  {
+   "id": "reflekt-ai:on-a-windows-or-mac-laptop-no-pi-needed:0",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Setup / On a Windows or Mac laptop (no Pi needed)",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#on-a-windows-or-mac-laptop-no-pi-needed",
+   "text": "Uses the laptop webcam, in a window that fits your screen.\nNo good camera? Use a photo or video as a pretend camera:\nSettings (screen size, camera, gesture timings, colours) are in config.py."
+  },
+  {
+   "id": "reflekt-ai:testing:0",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Testing",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#testing",
+   "text": "107 automatic checks, no camera needed:"
+  },
+  {
+   "id": "reflekt-ai:testing:1",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Testing / Logic",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#testing",
+   "text": "Logic: saving profiles, the diet maths (checked against hand calculations), rep counting for every exercise, every hand gesture, the on-screen keyboard."
+  },
+  {
+   "id": "reflekt-ai:testing:2",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Testing / Real AI",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#testing",
+   "text": "Real AI: MediaPipe on real photos of hands (V-sign, fist, pointing, thumbs-up), a face and a full body."
+  },
+  {
+   "id": "reflekt-ai:testing:3",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Testing / Click-through",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#testing",
+   "text": "Click-through: starts the real app without a window and clicks through every screen: create a profile, diet plan, skin scan, a full 3-set workout, progress, guest mode, switch user. It saves the screenshots above to tests/screenshots/."
+  },
+  {
+   "id": "reflekt-ai:testing:4",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Testing",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#testing",
+   "text": "Your real profiles are never touched; the tests use a temporary folder."
+  },
+  {
+   "id": "reflekt-ai:privacy:0",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Privacy",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#privacy",
+   "text": "All processing happens on the device; nothing is uploaded.\nProfiles (body stats and history) are stored in data/profiles/, which is kept out of git.\nGuest sessions are never saved."
+  },
+  {
+   "id": "reflekt-ai:limitations:0",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Limitations",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#limitations",
+   "text": "The skin analysis uses colour and shape rules, not a trained model, so it is a rough guide. Smile lines can still count as blemishes. It is a wellness tool, not a medical diagnosis.\nRep counting watches the left side of the body, so face the mirror or turn your left side towards it."
+  },
+  {
+   "id": "reflekt-ai:credits:0",
+   "kind": "readme",
+   "project": "reflekt-ai",
+   "title": "Credits",
+   "url": "https://github.com/vrdarhmn/reflekt-ai#credits",
+   "text": "The original Raspberry Pi version was built by Souljad. This repository continues it as a final-year project: laptop support, bug fixes, the on-screen keyboard, switch user, a more accurate skin analysis, and the automatic tests.\nBuilt with MediaPipe, OpenCV and pygame."
   },
   {
    "id": "mission:pr-triage-agent",
@@ -2328,6 +3195,381 @@ window.MISSION_KB = {
     "pandas"
    ],
    "text": "Three Agent Skills for Claude that handle messy spreadsheets: one cleans an export, one reconciles a bank statement against a ledger, and one turns a clean table into a report. A benchmark generates messy exports from clean tables, so every correct answer is known in advance.\nFinds the real header under title rows; drops total, blank and duplicate rows.\nReads dates and amounts in many formats, including Rs. amounts and Urdu digits.\nMatches a bank statement against a ledger, allowing for posting delays.\nReports totals by group and period as Markdown, JSON and Excel.\nLogs every change it makes.\n12 of 12 on a blind holdout, where a careful pandas script got 0.\nTechnologies: Python, Claude Agent Skills, openpyxl, pandas."
+  },
+  {
+   "id": "mission:shiptrack",
+   "kind": "mission",
+   "project": "shiptrack",
+   "title": "ShipTrack: A logistics backend built as Java microservices",
+   "url": "#work",
+   "keywords": [
+    "ShipTrack",
+    "BACKEND",
+    "MICROSERVICES",
+    "Java",
+    "21",
+    "Spring",
+    "Boot",
+    "Micronaut",
+    "MySQL",
+    "Docker",
+    "AWS"
+   ],
+   "text": "Customers create shipments, drivers move them through delivery and post live locations, and the system bills each delivered shipment automatically. Four services (auth, shipments, billing and tracking) sit behind one API gateway, each with its own database, built with Spring Boot and Micronaut and started with one Docker Compose command.\nJWT sign-in with three roles; every service checks the token itself.\nA shipment lifecycle that can't skip steps, with a status history.\nDelivery needs the receiver's four-digit code, stored only as a BCrypt hash.\nInvoices created on delivery; billing being down never fails a delivery.\nIdempotency keys and optimistic locking against duplicate and concurrent requests.\nTestcontainers tests, Checkstyle and a 70% coverage gate.\nTechnologies: Java 21, Spring Boot, Micronaut, MySQL, Docker, AWS."
+  },
+  {
+   "id": "shiptrack:intro:0",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "ShipTrack",
+   "url": "https://github.com/vrdarhmn/ShipTrack",
+   "text": "A logistics backend: customers create shipments, drivers move them through delivery and post live locations, and the system bills each delivered shipment automatically. It's built as Java 21 microservices (Spring Boot 4 + Micronaut 4) behind one API gateway."
+  },
+  {
+   "id": "shiptrack:setup-in-5-steps:0",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "Setup in 5 steps",
+   "url": "https://github.com/vrdarhmn/ShipTrack#setup-in-5-steps",
+   "text": "You need Docker Desktop. To run services from your IDE you also need JDK 21+ (Maven comes with ./mvnw).\nClone the repo."
+  },
+  {
+   "id": "shiptrack:setup-in-5-steps:1",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "Setup in 5 steps / Create .env",
+   "url": "https://github.com/vrdarhmn/ShipTrack#setup-in-5-steps",
+   "text": "Create .env. Copy the example, then change every password and secret:"
+  },
+  {
+   "id": "shiptrack:setup-in-5-steps:2",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "Setup in 5 steps / Start everything",
+   "url": "https://github.com/vrdarhmn/ShipTrack#setup-in-5-steps",
+   "text": "Start everything (the first build takes a few minutes)."
+  },
+  {
+   "id": "shiptrack:setup-in-5-steps:3",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "Setup in 5 steps / Open the website",
+   "url": "https://github.com/vrdarhmn/ShipTrack#setup-in-5-steps",
+   "text": "Open the website at http://localhost:4200. Track a parcel, create an account, or log in as the admin from .env. Swagger for the API is at http://localhost:8080/swagger-ui.html; use the dropdown in the top right to switch services."
+  },
+  {
+   "id": "shiptrack:setup-in-5-steps:4",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "Setup in 5 steps / Run the full flow",
+   "url": "https://github.com/vrdarhmn/ShipTrack#setup-in-5-steps",
+   "text": "Run the full flow. Import postman/ShipTrack.postman_collection.json into Postman and run it top to bottom, or use Newman:"
+  },
+  {
+   "id": "shiptrack:setup-in-5-steps:5",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "Setup in 5 steps",
+   "url": "https://github.com/vrdarhmn/ShipTrack#setup-in-5-steps",
+   "text": "To stop everything, run docker compose down. Add -v to also delete the database."
+  },
+  {
+   "id": "shiptrack:what-it-does:0",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "What it does / Driver screen (/driver)",
+   "url": "https://github.com/vrdarhmn/ShipTrack#what-it-does",
+   "text": "Driver screen (/driver): Open parcels to accept (one driver wins, enforced by @Version), next-step buttons, one-tap call and directions; customers see the driver's name, number and expected date, with live updates."
+  },
+  {
+   "id": "shiptrack:what-it-does:1",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "What it does / FR-1/2 Register, login, JWT",
+   "url": "https://github.com/vrdarhmn/ShipTrack#what-it-does",
+   "text": "FR-1/2 Register, login, JWT: BCrypt passwords; HS256 JWT, 15-minute expiry, renewed during active use for up to 8 hours; every service verifies the token itself."
+  },
+  {
+   "id": "shiptrack:what-it-does:2",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "What it does / FR-3 Roles",
+   "url": "https://github.com/vrdarhmn/ShipTrack#what-it-does",
+   "text": "FR-3 Roles: CUSTOMER, DRIVER, ADMIN. Public sign-up creates customers only; admins create drivers; the first admin comes from .env."
+  },
+  {
+   "id": "shiptrack:what-it-does:3",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "What it does / FR-4 Shipments",
+   "url": "https://github.com/vrdarhmn/ShipTrack#what-it-does",
+   "text": "FR-4 Shipments: Create, list (paginated, newest first), view; tracking codes like ST-2026-000042."
+  },
+  {
+   "id": "shiptrack:what-it-does:4",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "What it does / FR-5 Lifecycle",
+   "url": "https://github.com/vrdarhmn/ShipTrack#what-it-does",
+   "text": "FR-5 Lifecycle: CREATED → PICKED_UP → IN_TRANSIT → DELIVERED, no skipping (400 INVALID_STATUS_TRANSITION). Customers may cancel before pickup."
+  },
+  {
+   "id": "shiptrack:what-it-does:5",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "What it does / Proof of delivery",
+   "url": "https://github.com/vrdarhmn/ShipTrack#what-it-does",
+   "text": "Proof of delivery: Booking gives the owner a four-digit code to share privately with the receiver; delivery requires it, wrong codes are rate-limited, and only a BCrypt hash is stored."
+  },
+  {
+   "id": "shiptrack:what-it-does:6",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "What it does / FR-6 Privacy",
+   "url": "https://github.com/vrdarhmn/ShipTrack#what-it-does",
+   "text": "FR-6 Privacy: Owner, assigned driver or admin only; anyone else gets 403. Applies to shipments, locations and invoices."
+  },
+  {
+   "id": "shiptrack:what-it-does:7",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "What it does / FR-7 Invoices",
+   "url": "https://github.com/vrdarhmn/ShipTrack#what-it-does",
+   "text": "FR-7 Invoices: Created automatically on delivery. Billing being down never fails a delivery (circuit breaker + retry job)."
+  },
+  {
+   "id": "shiptrack:what-it-does:8",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "What it does / FR-8 Tracking",
+   "url": "https://github.com/vrdarhmn/ShipTrack#what-it-does",
+   "text": "FR-8 Tracking: Assigned driver posts locations while the parcel is moving; owner and admin read the latest location or the route."
+  },
+  {
+   "id": "shiptrack:what-it-does:9",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "What it does / FR-9 Gateway",
+   "url": "https://github.com/vrdarhmn/ShipTrack#what-it-does",
+   "text": "FR-9 Gateway: All traffic goes through :8080; /internal/** is never exposed."
+  },
+  {
+   "id": "shiptrack:what-it-does:10",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "What it does / FR-10 Idempotency",
+   "url": "https://github.com/vrdarhmn/ShipTrack#what-it-does",
+   "text": "FR-10 Idempotency: Idempotency-Key header: retrying the same request returns the first shipment; reusing a key for a different body gives 422."
+  },
+  {
+   "id": "shiptrack:what-it-does:11",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "What it does / Extras",
+   "url": "https://github.com/vrdarhmn/ShipTrack#what-it-does",
+   "text": "Extras: Status history timeline, public tracking page with no personal data, optimistic locking (409 on concurrent edits), admin user list."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:0",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / POST",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "POST: Path /api/v1/auth/register; Who Public; Purpose Create a customer account."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:1",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / POST",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "POST: Path /api/v1/auth/login; Who Public; Purpose Get a JWT."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:2",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / GET",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "GET: Path /api/v1/users/me; Who Anyone logged in; Purpose Who am I."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:3",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / GET/POST",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "GET/POST: Path /api/v1/users; Who Admin; Purpose List users (?role=DRIVER), create drivers and admins."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:4",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / POST",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "POST: Path /api/v1/shipments; Who Customer; Purpose Create (send Idempotency-Key)."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:5",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / GET",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "GET: Path /api/v1/public/pricing/quote?weightKg=; Who Public; Purpose Current fare estimate using the same configured rates as invoices."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:6",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / GET",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "GET: Path /api/v1/invoices/driver-earnings; Who Driver; Purpose Accrued share and fare totals for the signed-in driver."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:7",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / POST",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "POST: Path /api/v1/shipments/{id}/delivery-code; Who Shipment owner; Purpose Issue or replace the receiver's four-digit delivery code."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:8",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / GET",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "GET: Path /api/v1/shipments; Who Anyone logged in; Purpose Customers: own; drivers: assigned; admins: all. ?status=&page=&size=."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:9",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / GET",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "GET: Path /api/v1/shipments/{id}; Who Owner, driver, admin; Purpose Details."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:10",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / GET",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "GET: Path /api/v1/shipments/{id}/history; Who Owner, driver, admin; Purpose Status timeline."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:11",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / PATCH",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "PATCH: Path /api/v1/shipments/{id}/status; Who Driver, admin (customer: cancel); Purpose Next status; DELIVERED requires the receiver's deliveryCode."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:12",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / PATCH",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "PATCH: Path /api/v1/shipments/{id}/driver; Who Admin; Purpose Assign driver."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:13",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / GET",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "GET: Path /api/v1/public/shipments/{trackingCode}; Who Public; Purpose Status and timeline only."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:14",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / POST",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "POST: Path /api/v1/tracking/{shipmentId}/locations; Who Assigned driver; Purpose Post location."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:15",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / GET",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "GET: Path /api/v1/tracking/{shipmentId}/latest; Who Owner, driver, admin; Purpose Latest location."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:16",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / GET",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "GET: Path /api/v1/tracking/{shipmentId}/locations; Who Owner, driver, admin; Purpose Route, newest first."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:17",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / GET",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "GET: /api/v1/invoices?shipmentId= /api/v1/invoices; Owner, admin Customer (own), admin; Invoice for a shipment List invoices."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:18",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway) / POST",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "POST: /api/v1/invoices?shipmentId= /api/v1/invoices/{id}/payments; Owner, admin Admin; Invoice for a shipment Mark paid."
+  },
+  {
+   "id": "shiptrack:api-through-the-gateway:19",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "API (through the gateway)",
+   "url": "https://github.com/vrdarhmn/ShipTrack#api-through-the-gateway",
+   "text": "Driver earnings accrue at 40% of the invoice fare by default (DRIVER_PAYOUT_PERCENT is configurable from 0 to 100). The percentage and amount are snapshotted when the delivery invoice is created, so later rate changes do not rewrite prior earnings. ShipTrack currently tracks accrued earnings; it does not record transfers to drivers.\nEvery error has the same shape and carries the request's correlation ID:"
+  },
+  {
+   "id": "shiptrack:performance:0",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "Performance",
+   "url": "https://github.com/vrdarhmn/ShipTrack#performance",
+   "text": "The success metric is p95 < 300 ms with 100 concurrent users (local). Measured with k6/load-test.js: p95 = 157 ms, 0 errors in 25,132 requests, about 260 requests/s. Each of the 100 users creates, lists, reads and publicly tracks shipments through the gateway.\nRun k6 inside the Compose network (as above). Going through localhost on Windows/macOS adds Docker Desktop's port proxy, which becomes the bottleneck and gives misleading numbers."
+  },
+  {
+   "id": "shiptrack:deploying-to-aws:0",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "Deploying to AWS",
+   "url": "https://github.com/vrdarhmn/ShipTrack#deploying-to-aws",
+   "text": "One EC2 instance with the same Compose stack. Images go to ECR, secrets to Secrets Manager, logs to CloudWatch, and a $5 budget alarm is included. Every merge to main deploys automatically. One-time setup (about 15 minutes, browser only): docs/DEPLOYMENT.md."
+  },
+  {
+   "id": "shiptrack:docs:0",
+   "kind": "readme",
+   "project": "shiptrack",
+   "title": "Docs",
+   "url": "https://github.com/vrdarhmn/ShipTrack#docs",
+   "text": "Architecture decisions: docs/adr.\nSomething broke? See docs/TROUBLESHOOTING.md."
+  },
+  {
+   "id": "mission:novadesk",
+   "kind": "mission",
+   "project": "novadesk",
+   "title": "NovaDesk: AI-Powered Desktop Assistant",
+   "url": "#work",
+   "keywords": [
+    "NovaDesk",
+    "AI",
+    "AUTOMATION",
+    "Python",
+    "GPT-4",
+    "PyAutoGUI",
+    "SpeechRecognition",
+    "TTS"
+   ],
+   "text": "A desktop assistant designed to automate desktop tasks through natural-language and voice interaction.\nGPT-4 integration for natural-language interaction.\nDesktop task automation through PyAutoGUI.\nSpeechRecognition for voice input.\nText-to-speech for voice interaction.\nNatural-language control of desktop applications.\nTechnologies: Python, GPT-4, PyAutoGUI, SpeechRecognition, TTS."
   },
   {
    "id": "mission:petsearch",

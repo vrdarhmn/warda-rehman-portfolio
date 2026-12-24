@@ -24,7 +24,8 @@
     these they this those through to too under until up very was we were what when where which while who whom why
     will with would you your yours yourself tell show explain please much many get got use used using one way thing
     things kind does doesn did didn don isn aren wasn there's what's it's i'm let lets let's
-    today tonight tomorrow now currently right warda warda's syeda rehman project projects mission missions method methods approach go goes going`.split(/\s+/),
+    today tonight tomorrow now currently right warda warda's syeda rehman project projects mission missions method methods approach go goes going
+    s t d ll m re ve`.split(/\s+/),
   );
 
   // Question words that should also find the words the docs use.
@@ -133,7 +134,7 @@
     { kind: "greeting", test: /^\s*(hi|hello|hey|hiya|salam|salaam|assalam(u| o)? ?alaikum|aoa|good (morning|afternoon|evening))\b[\s!.,?]*\w{0,12}[\s!.?]*$/i },
     { kind: "thanks", test: /^\s*(thanks|thank you|thx|shukriya|jazakallah)\b/i },
     { kind: "list", test: /\b(what|which|list|show)\b.*\b(projects?|repos|repositories|missions?)\b(?!.*\b(use|uses|using|with|for)\b)|\bwhat (have|has|did) (you|she|warda) (built|made|build|make|worked on|work on)\s*\??\s*$|^\s*(projects?|missions?|portfolio)\s*\??\s*$/i },
-    { kind: "note", id: "note:contact", test: /\b(contact|(your|warda'?s|her) e-?mail|e-?mail (address|you|warda|her)|hire|hiring|reach (you|her|warda)|get in touch|linkedin|available for|open to (work|opportunities|jobs?|offers?|roles?|internships?)|job offers?|looking for (a )?(job|work|role|internship))\b/i },
+    { kind: "note", id: "note:contact", test: /\b(contact|(your|warda'?s|her) e-?mail|e-?mail (address|you|warda|her)|hire|hiring|reach (you|her|warda)|get in touch|linkedin|available for|open to (work|opportunities|jobs?|offers?|roles?|internships?)|job offers?|looking for (a )?(job|work|role|internship))\b|\bwhere\b.*\b(code|github|repos?|repositories)\b/i },
     { kind: "note", id: "note:site", test: /\b(how (does|do|did) (this|you|the) ?(bot|assistant|chat|chatbot|site|search|page|mission control)? (work|answer)|are you (an? )?(ai|bot|llm|gpt|chatgpt|claude|human|real|model)|what are you|is this (an? )?(ai|llm|chatgpt|gpt|model))\b/i },
     { kind: "note", id: "note:skills", test: /\b(what|which) (skills|technologies|tools|tech stack|stack)\b(?!.*\bsheet).*\b(you|warda|she)\b|\b(your|warda'?s|her) (skills|skill set|skillset|tech stack|stack|technologies|tools)\b/i },
     { kind: "note", id: "note:about", test: /\b(who (are|is) (you|warda|syeda|she)|about (yourself|warda|her)|tell me about (you|warda|her)|(your|her|warda'?s) (background|bio))\b|^\s*(syeda )?warda( rehman)?\s*\??\s*$/i },
@@ -259,7 +260,8 @@
       const named = detectProject(q);
       for (const intent of INTENTS) {
         if (!intent.test.test(q)) continue;
-        if (intent.kind === "list") return listProjects();
+        // "What was your final-year project?" names one project: answer about it, don't list all of them
+        if (intent.kind === "list") { if (named) continue; return listProjects(); }
         if (intent.kind !== "note") return { kind: intent.kind };
         // "Will FlyCompare email me?" is about FlyCompare, not about contacting Warda.
         if (named) continue;

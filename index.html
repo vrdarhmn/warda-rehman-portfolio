@@ -3,14 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Syeda Warda Rehman — AI Developer, Python Developer and Computer Science student building intelligent software and practical systems." />
+  <meta name="description" content="Syeda Warda Rehman, AI developer in Karachi: agents that review code in a sandbox, answers that cite their sources, and evals that fail the build when quality drops." />
+  <link rel="canonical" href="https://vrdarhmn.github.io/warda-rehman-portfolio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vrdarhmn.github.io/warda-rehman-portfolio/" />
+  <meta property="og:title" content="Syeda Warda Rehman — AI Developer" />
+  <meta property="og:description" content="16 projects in AI agents, retrieval, evals, voice and computer vision, with live build status from GitHub and a chat that answers from the project docs." />
+  <meta property="og:image" content="https://vrdarhmn.github.io/warda-rehman-portfolio/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Syeda Warda Rehman, AI Developer, next to a violet ringed planet" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Syeda Warda Rehman",
+    "jobTitle": "AI Developer",
+    "url": "https://vrdarhmn.github.io/warda-rehman-portfolio/",
+    "email": "mailto:s.wardarehman22@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Iqra University" },
+    "knowsAbout": ["AI agents", "Retrieval-augmented generation", "LLM evaluation", "Model Context Protocol", "Computer vision", "Python", "FastAPI"],
+    "sameAs": ["https://github.com/vrdarhmn", "https://linkedin.com/in/warda-rehman22"]
+  }
+  </script>
   <meta name="theme-color" content="#05060f" />
   <title>Syeda Warda Rehman — AI Developer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='%23b69cff'/%3E%3Cellipse cx='32' cy='32' rx='28' ry='8' fill='none' stroke='%2362e6ff' stroke-width='3' transform='rotate(-20 32 32)'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=10" />
 </head>
 
 <body>
@@ -76,8 +100,9 @@
           things feel simple.
         </h1>
         <p class="hero-description">
-          Computer Science student focused on Python, Generative AI,
-          intelligent systems and practical software engineering.
+          Computer Science student building AI that shows its work:
+          agents that review code in a sandbox, answers that cite their
+          sources, and evals that fail the build when quality drops.
         </p>
         <div class="hero-actions">
           <a href="#work" class="button button-primary magnetic"><span>Explore missions</span><span>↗</span></a>
@@ -85,7 +110,7 @@
         </div>
         <div class="hero-coords">
           <div><span>ORIGIN</span><strong>Karachi, PK</strong></div>
-          <div><span>STATUS</span><strong class="live">In orbit</strong></div>
+          <div><span data-last-push-label>STATUS</span><strong class="live" data-last-push>In orbit</strong></div>
           <div><span>FOCUS</span><strong>AI / RAG / Voice</strong></div>
         </div>
       </div>
@@ -98,12 +123,12 @@
             <span class="moon"><b class="moon-label"><i></i>Python</b></span>
           </div>
           <div class="orbit o2 two" style="--c: var(--cyan)">
-            <span class="moon"><b class="moon-label"><i></i>LangChain</b></span>
+            <span class="moon"><b class="moon-label"><i></i>Claude</b></span>
             <span class="moon opposite" style="--c: var(--pink)"><b class="moon-label"><i></i>RAG</b></span>
           </div>
           <div class="orbit o3 two" style="--c: var(--green)">
-            <span class="moon"><b class="moon-label"><i></i>OpenAI</b></span>
-            <span class="moon opposite" style="--c: var(--violet)"><b class="moon-label"><i></i>Flask</b></span>
+            <span class="moon"><b class="moon-label"><i></i>MCP</b></span>
+            <span class="moon opposite" style="--c: var(--violet)"><b class="moon-label"><i></i>FastAPI</b></span>
           </div>
 
           <div class="planet">
@@ -126,7 +151,7 @@
             <p class="eyebrow">01 / MISSION LOG</p>
             <h2>Projects launched<br /><span class="gradient-text">with purpose.</span></h2>
           </div>
-          <p class="section-intro">A selection of AI, software engineering and systems projects developed across my studies and technical work.</p>
+          <p class="section-intro">AI, software engineering and systems projects from my studies, my internship and my own work. Build status and activity load live from GitHub.</p>
         </div>
 
         <div class="project-filters reveal" role="tablist">
@@ -138,7 +163,9 @@
           <button class="filter" data-filter="java">Java</button>
         </div>
 
-        <!-- Showcase: deployed projects -->
+        <!-- In service: deployed projects -->
+        <div class="mission-group">
+          <div class="group-head reveal"><h3 class="group-name">In service</h3><span class="group-rule" aria-hidden="true"></span><span class="group-meta">2 deployed</span></div>
         <div class="showcase-grid">
           <article class="showcase project-card glow-card reveal" data-category="ai python backend" data-project="pearlsaqi" style="--accent: #3ee6a8">
             <div class="browser">
@@ -166,6 +193,7 @@
               <p class="project-subtitle">Pakistan AQI Forecasting Platform</p>
               <p class="project-description">Built during my internship at 10Pearls: hourly air-quality data, 3-day XGBoost AQI forecasts for 12 Pakistani cities, and SHAP explanations for every prediction.</p>
               <div class="tech-list small"><span>XGBoost</span><span>SHAP</span><span>DuckDB</span><span>Flask</span><span>React</span></div>
+              <div class="telemetry" data-telemetry="pearlsaqi"></div>
               <div class="showcase-actions">
                 <a class="button button-primary" href="https://pearlsaqi.vercel.app" target="_blank" rel="noopener noreferrer">Live demo <span>↗</span></a>
                 <a class="button button-secondary" href="https://github.com/vrdarhmn/PEARLSAQI" target="_blank" rel="noopener noreferrer">Code</a>
@@ -207,6 +235,7 @@
               <p class="project-subtitle">Flight Fare Comparison &amp; Price Alerts</p>
               <p class="project-description">Compare real flight fares, track how they change and get emailed when a trip gets cheaper, with a fare model trained on 3.3M observations.</p>
               <div class="tech-list small"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>PostgreSQL</span></div>
+              <div class="telemetry" data-telemetry="flycompare"></div>
               <div class="showcase-actions">
                 <a class="button button-primary" href="https://flycompare-ai.vercel.app" target="_blank" rel="noopener noreferrer">Live demo <span>↗</span></a>
                 <a class="button button-secondary" href="https://github.com/vrdarhmn/flycompare-ai" target="_blank" rel="noopener noreferrer">Code</a>
@@ -215,18 +244,25 @@
             </div>
           </article>
         </div>
+        </div>
 
-        <!-- Featured -->
-        <article class="glow-card featured-project project-card reveal" data-category="ai python backend" data-project="novadesk">
-          <div class="project-meta"><span>MISSION 03</span><span>AI / AUTOMATION</span></div>
+        <!-- Recent builds -->
+        <div class="mission-group">
+          <div class="group-head reveal"><h3 class="group-name">Recent builds</h3><span class="group-rule" aria-hidden="true"></span><span class="group-meta">9 projects</span></div>
+        <article class="glow-card featured-project project-card reveal" data-category="ai python" data-project="zen-ai-assistant">
+          <div class="project-meta"><span>MISSION 03</span><span>AI / VOICE ASSISTANT</span></div>
           <div class="featured-project-content">
             <div>
-              <p class="project-label">✦ AI ASSISTANT</p>
-              <h3>NovaDesk</h3>
-              <p class="project-subtitle">AI-Powered Desktop Assistant</p>
-              <p class="project-description">A desktop assistant designed to automate tasks through natural-language and voice interaction.</p>
-              <div class="tech-list"><span>Python</span><span>GPT-4</span><span>PyAutoGUI</span><span>SpeechRecognition</span><span>TTS</span></div>
-              <button class="project-open" data-open-project="novadesk">Open mission file <span>↗</span></button>
+              <p class="project-label">✦ HANDS-FREE · ENGLISH AND URDU</p>
+              <h3>Zen</h3>
+              <p class="project-subtitle">Zero-Effort Navigator for Windows</p>
+              <p class="project-description">Say “Hey Zen” and it runs your PC, reads your screen, and keeps your tasks, notes and memories. 104 skills, Gemini as the brain with an offline model as backup, and a Unity avatar made of about 14,000 particles.</p>
+              <div class="tech-list"><span>Python</span><span>Gemini</span><span>Ollama</span><span>Vosk</span><span>Unity</span></div>
+              <div class="telemetry" data-telemetry="zen-ai-assistant"></div>
+              <div class="featured-actions">
+                <button class="project-open" data-open-project="zen-ai-assistant">Open mission file <span>↗</span></button>
+                <a class="project-open" href="https://github.com/vrdarhmn/zen-ai-assistant" target="_blank" rel="noopener noreferrer">Code <span>↗</span></a>
+              </div>
             </div>
 
             <div class="project-visual">
@@ -234,131 +270,152 @@
               <div class="app-window">
                 <div class="app-header">
                   <div class="app-dots"><span></span><span></span><span></span></div>
-                  <span>NovaDesk</span>
-                  <span class="app-state">ACTIVE</span>
+                  <span>Zen</span>
+                  <span class="app-state">LISTENING</span>
                 </div>
                 <div class="app-content">
-                  <div class="assistant-avatar">N</div>
-                  <div class="assistant-message"><small>NovaDesk</small><p>Ready for your command.</p></div>
+                  <div class="assistant-avatar">Z</div>
+                  <div class="assistant-message"><small>Zen</small><p>Say “Hey Zen” and ask.</p></div>
                   <div class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                  <div class="assistant-command"><span>›</span><span id="typeTarget">Open workspace</span><span class="cursor-blink"></span></div>
+                  <div class="assistant-command"><span>›</span><span id="typeTarget">What's this error on my screen?</span><span class="cursor-blink"></span></div>
                 </div>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- Secondary -->
         <div class="project-grid">
+          <article class="glow-card project-tile project-card reveal" data-category="ai python" data-project="reflekt-ai" style="--planet: #dfe6ff; --planet-2: #4a52a0">
+            <div class="tile-planet"><span></span></div>
+            <p class="project-type">MISSION 04 · FINAL-YEAR PROJECT</p>
+            <h3>Reflekt AI</h3>
+            <p>A smart mirror you control with hand gestures: skin analysis, a workout coach that counts reps and checks form, and diet plans. Runs on a Raspberry Pi 5.</p>
+            <div class="telemetry" data-telemetry="reflekt-ai"></div>
+            <div class="tile-foot">
+              <div class="tech-list small"><span>MediaPipe</span><span>OpenCV</span><span>Raspberry Pi</span></div>
+              <button class="project-arrow" data-open-project="reflekt-ai" aria-label="Open Reflekt AI">↗</button>
+            </div>
+          </article>
           <article class="glow-card project-tile project-card reveal" data-category="ai python backend" data-project="pr-triage-agent" style="--planet: #ff8fd8; --planet-2: #b0306e">
             <div class="tile-planet ringed"><span></span></div>
-            <p class="project-type">MISSION 04 · AI AGENTS / CODE REVIEW</p>
+            <p class="project-type">MISSION 05 · AI AGENTS / CODE REVIEW</p>
             <h3>pr-triage-agent</h3>
             <p>Reviews pull requests with the Claude Agent SDK, runs their tests in a sandbox and labels the risk. The model can raise the risk but never lower it.</p>
+            <div class="telemetry" data-telemetry="pr-triage-agent"></div>
             <div class="tile-foot">
               <div class="tech-list small"><span>Claude Agent SDK</span><span>Python</span><span>Sandbox</span></div>
               <button class="project-arrow" data-open-project="pr-triage-agent" aria-label="Open pr-triage-agent">↗</button>
             </div>
           </article>
-
           <article class="glow-card project-tile project-card reveal" data-category="ai backend" data-project="ci-doctor-mcp" style="--planet: #ffc46b; --planet-2: #b4552a">
             <div class="tile-planet"><span></span></div>
-            <p class="project-type">MISSION 05 · MCP / DEVELOPER TOOLS</p>
+            <p class="project-type">MISSION 06 · MCP / DEVELOPER TOOLS</p>
             <h3>ci-doctor-mcp</h3>
             <p>An MCP server that tells Claude why a GitHub Actions build failed: the failing step, the error lines, flaky tests and a next step.</p>
+            <div class="telemetry" data-telemetry="ci-doctor-mcp"></div>
             <div class="tile-foot">
               <div class="tech-list small"><span>TypeScript</span><span>MCP</span><span>GitHub API</span></div>
               <button class="project-arrow" data-open-project="ci-doctor-mcp" aria-label="Open ci-doctor-mcp">↗</button>
             </div>
           </article>
-
           <article class="glow-card project-tile project-card reveal" data-category="ai python backend" data-project="grounded-qa" style="--planet: #62e6ff; --planet-2: #1d6f8f">
             <div class="tile-planet"><span></span></div>
-            <p class="project-type">MISSION 06 · AI / RAG</p>
+            <p class="project-type">MISSION 07 · AI / RAG</p>
             <h3>grounded-qa</h3>
             <p>Answers only from your documents, cites the sentences it used and refuses when they don't cover the question. CI fails if quality drops.</p>
+            <div class="telemetry" data-telemetry="grounded-qa"></div>
             <div class="tile-foot">
               <div class="tech-list small"><span>Claude API</span><span>pgvector</span><span>FastAPI</span></div>
               <button class="project-arrow" data-open-project="grounded-qa" aria-label="Open grounded-qa">↗</button>
             </div>
           </article>
-
           <article class="glow-card project-tile project-card reveal" data-category="ai python backend" data-project="bilingual-support-bot" style="--planet: #8dffc1; --planet-2: #1f7a55">
             <div class="tile-planet ringed"><span></span></div>
-            <p class="project-type">MISSION 07 · AI / CONVERSATIONAL · LIVE</p>
+            <p class="project-type">MISSION 08 · AI / CONVERSATIONAL · LIVE</p>
             <h3>Bilingual Support Bot</h3>
             <p>A shopping stylist and support chatbot that chats in English, Urdu and Roman Urdu, fills a bag and checks orders safely.</p>
+            <div class="telemetry" data-telemetry="bilingual-support-bot"></div>
             <div class="tile-foot">
               <div class="tech-list small"><span>Claude API</span><span>FastAPI</span><span>Pyodide</span></div>
               <button class="project-arrow" data-open-project="bilingual-support-bot" aria-label="Open Bilingual Support Bot">↗</button>
             </div>
           </article>
-
           <article class="glow-card project-tile project-card reveal" data-category="ai python" data-project="eval-toolkit" style="--planet: #b69cff; --planet-2: #4a2fa0">
             <div class="tile-planet"><span></span></div>
-            <p class="project-type">MISSION 08 · LLM EVALUATION · PRIVATE</p>
+            <p class="project-type">MISSION 09 · LLM EVALUATION</p>
             <h3>eval-toolkit</h3>
             <p>Golden-dataset evals for LLM apps that comment on each pull request and fail the check when quality drops.</p>
+            <div class="telemetry" data-state="private"><span class="tm-dot" aria-hidden="true"></span>Private repository</div>
             <div class="tile-foot">
               <div class="tech-list small"><span>Python</span><span>LLM judge</span><span>GitHub Actions</span></div>
               <button class="project-arrow" data-open-project="eval-toolkit" aria-label="Open eval-toolkit">↗</button>
             </div>
           </article>
-
           <article class="glow-card project-tile project-card reveal" data-category="ai python" data-project="sheet-skills" style="--planet: #ffe27a; --planet-2: #9a7a1c">
             <div class="tile-planet ringed"><span></span></div>
-            <p class="project-type">MISSION 09 · AI AGENTS / DATA · PRIVATE</p>
+            <p class="project-type">MISSION 10 · AI AGENTS / DATA</p>
             <h3>sheet-skills</h3>
             <p>Agent Skills for Claude that clean messy spreadsheets, reconcile bank statements and build reports, with every change logged.</p>
+            <div class="telemetry" data-state="private"><span class="tm-dot" aria-hidden="true"></span>Private repository</div>
             <div class="tile-foot">
               <div class="tech-list small"><span>Agent Skills</span><span>Python</span><span>Excel</span></div>
               <button class="project-arrow" data-open-project="sheet-skills" aria-label="Open sheet-skills">↗</button>
             </div>
           </article>
-
-          <article class="glow-card project-tile project-card reveal" data-category="ai python backend" data-project="petsearch" style="--planet: #62e6ff; --planet-2: #2a5bd7">
+          <article class="glow-card project-tile project-card reveal" data-category="backend java" data-project="shiptrack" style="--planet: #ff8a7a; --planet-2: #8f2a3a">
             <div class="tile-planet"><span></span></div>
-            <p class="project-type">MISSION 10 · AI / SEMANTIC SEARCH</p>
-            <h3>PetSearchRAG</h3>
-            <p>Semantic search system using LangChain, Gemini embeddings and Pinecone.</p>
+            <p class="project-type">MISSION 11 · BACKEND / MICROSERVICES</p>
+            <h3>ShipTrack</h3>
+            <p>A logistics backend: four Java microservices behind one gateway that move shipments through delivery, track drivers live and bill each delivery.</p>
+            <div class="telemetry" data-telemetry="shiptrack"></div>
             <div class="tile-foot">
+              <div class="tech-list small"><span>Java 21</span><span>Spring Boot</span><span>Docker</span></div>
+              <button class="project-arrow" data-open-project="shiptrack" aria-label="Open ShipTrack">↗</button>
+            </div>
+          </article>
+        </div>
+        </div>
+
+        <!-- Earlier missions -->
+        <div class="mission-group">
+          <div class="group-head reveal"><h3 class="group-name">Earlier missions</h3><span class="group-rule" aria-hidden="true"></span><span class="group-meta">5 projects</span></div>
+          <div class="archive">
+            <article class="archive-row project-card reveal" data-category="ai python backend" data-project="novadesk" style="--planet: #b69cff">
+              <span class="archive-num">12</span>
+              <h3>NovaDesk</h3>
+              <p>Desktop assistant that automates tasks by voice, with GPT-4.</p>
+              <div class="tech-list small"><span>Python</span><span>GPT-4</span><span>PyAutoGUI</span></div>
+              <button class="project-arrow" data-open-project="novadesk" aria-label="Open NovaDesk">↗</button>
+            </article>
+            <article class="archive-row project-card reveal" data-category="ai python backend" data-project="petsearch" style="--planet: #62e6ff">
+              <span class="archive-num">13</span>
+              <h3>PetSearchRAG</h3>
+              <p>Semantic search with LangChain, Gemini embeddings and Pinecone.</p>
               <div class="tech-list small"><span>LangChain</span><span>Gemini</span><span>Pinecone</span></div>
               <button class="project-arrow" data-open-project="petsearch" aria-label="Open PetSearchRAG">↗</button>
-            </div>
-          </article>
-
-          <article class="glow-card project-tile project-card reveal" data-category="ai python" data-project="vocamate" style="--planet: #ff8fd8; --planet-2: #7a3bd1">
-            <div class="tile-planet ringed"><span></span></div>
-            <p class="project-type">MISSION 11 · AI / VOICE</p>
-            <h3>VocaMate</h3>
-            <p>Voice assistant built around GPT-3.5, speech-to-text and text-to-speech.</p>
-            <div class="tile-foot">
+            </article>
+            <article class="archive-row project-card reveal" data-category="ai python" data-project="vocamate" style="--planet: #ff8fd8">
+              <span class="archive-num">14</span>
+              <h3>VocaMate</h3>
+              <p>Voice assistant built around GPT-3.5, speech-to-text and text-to-speech.</p>
               <div class="tech-list small"><span>Python</span><span>GPT-3.5</span><span>TTS / STT</span></div>
               <button class="project-arrow" data-open-project="vocamate" aria-label="Open VocaMate">↗</button>
-            </div>
-          </article>
-
-          <article class="glow-card project-tile project-card reveal" data-category="cpp" data-project="vending" style="--planet: #ffc46b; --planet-2: #c24a2b">
-            <div class="tile-planet"><span></span></div>
-            <p class="project-type">MISSION 12 · DSA / C++</p>
-            <h3>Vending Machine</h3>
-            <p>Interactive DSA system covering inventory and transaction functionality.</p>
-            <div class="tile-foot">
+            </article>
+            <article class="archive-row project-card reveal" data-category="cpp" data-project="vending" style="--planet: #ffc46b">
+              <span class="archive-num">15</span>
+              <h3>Vending Machine</h3>
+              <p>Interactive DSA system covering inventory and transactions.</p>
               <div class="tech-list small"><span>C++</span><span>Arrays</span><span>DFS / BFS</span></div>
-              <button class="project-arrow" data-open-project="vending" aria-label="Open Vending Machine project">↗</button>
-            </div>
-          </article>
-
-          <article class="glow-card project-tile project-card reveal" data-category="java" data-project="bank" style="--planet: #8dffc1; --planet-2: #1b7a6a">
-            <div class="tile-planet ringed"><span></span></div>
-            <p class="project-type">MISSION 13 · OOP / JAVA</p>
-            <h3>Bank Management System</h3>
-            <p>Modular account-management system applying core object-oriented programming principles.</p>
-            <div class="tile-foot">
-              <div class="tech-list small"><span>Java</span><span>OOP</span><span>Transactions</span></div>
+              <button class="project-arrow" data-open-project="vending" aria-label="Open Vending Machine">↗</button>
+            </article>
+            <article class="archive-row project-card reveal" data-category="java" data-project="bank" style="--planet: #8dffc1">
+              <span class="archive-num">16</span>
+              <h3>Bank Management System</h3>
+              <p>Account management built on core object-oriented principles.</p>
+              <div class="tech-list small"><span>Java</span><span>OOP</span></div>
               <button class="project-arrow" data-open-project="bank" aria-label="Open Bank Management System">↗</button>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
         <p class="empty-state" id="emptyState" hidden>No missions in this sector yet.</p>
       </div>
@@ -370,17 +427,17 @@
         <div class="engineering-grid">
           <div class="reveal">
             <p class="eyebrow">ENGINEERING MINDSET</p>
-            <h2>From idea<br /><span class="gradient-text">to launch.</span></h2>
-            <p class="large-copy">I approach software as a connected system — understanding the problem first, then designing the logic, interface and implementation around it.</p>
+            <h2>Checked before<br /><span class="gradient-text">every launch.</span></h2>
+            <p class="large-copy">Four checks I hold my AI projects to. Each one is enforced in code, not just promised: open a mission to see where.</p>
           </div>
           <div class="trajectory reveal delay-1">
             <svg class="trajectory-path" viewBox="0 0 400 420" preserveAspectRatio="none" aria-hidden="true">
               <path d="M30 400 C 60 260, 340 300, 300 190 S 120 80, 370 20" />
             </svg>
-            <div class="stage glow-card"><span>T-03</span><strong>UNDERSTAND</strong><small>Problem / Requirements</small></div>
-            <div class="stage glow-card"><span>T-02</span><strong>DESIGN</strong><small>UX / Architecture</small></div>
-            <div class="stage glow-card"><span>T-01</span><strong>BUILD</strong><small>Code / APIs / Models</small></div>
-            <div class="stage glow-card"><span>T-00</span><strong>REFINE</strong><small>Test / Simplify / Improve</small></div>
+            <div class="stage glow-card"><span>T-03</span><strong>MEASURE IT</strong><small>A golden question set runs in CI, and the build fails when quality drops.</small><div class="stage-links"><em>Enforced in</em><button type="button" data-open-project="grounded-qa">grounded-qa</button><button type="button" data-open-project="eval-toolkit">eval-toolkit</button><button type="button" data-open-project="ci-doctor-mcp">ci-doctor-mcp</button></div></div>
+            <div class="stage glow-card"><span>T-02</span><strong>CITE OR DECLINE</strong><small>Answers quote their sources, and say so when the sources don't cover the question.</small><div class="stage-links"><em>Enforced in</em><button type="button" data-open-project="grounded-qa">grounded-qa</button><button type="button" data-ask>Mission control</button></div></div>
+            <div class="stage glow-card"><span>T-01</span><strong>KEEP THE MODEL IN BOUNDS</strong><small>Rules set the risk, untrusted code runs in a sandbox, and anything that can't be undone asks first.</small><div class="stage-links"><em>Enforced in</em><button type="button" data-open-project="pr-triage-agent">pr-triage-agent</button><button type="button" data-open-project="bilingual-support-bot">Support Bot</button><button type="button" data-open-project="zen-ai-assistant">Zen</button></div></div>
+            <div class="stage glow-card"><span>T-00</span><strong>TEST ON UNSEEN DATA</strong><small>Reported scores come from blind holdout sets written before any tuning.</small><div class="stage-links"><em>Enforced in</em><button type="button" data-open-project="ci-doctor-mcp">ci-doctor-mcp</button><button type="button" data-open-project="sheet-skills">sheet-skills</button><button type="button" data-ask>Mission control</button></div></div>
           </div>
         </div>
       </div>
@@ -428,7 +485,6 @@
             </div>
           </div>
         </div>
-        </div>
       </div>
     </section>
 
@@ -449,7 +505,7 @@
             <div class="skill-index">01</div>
             <h3>AI / GENERATIVE AI</h3>
             <p>Building applications around modern language models, retrieval and intelligent interaction.</p>
-            <div class="skill-tags"><span>OpenAI API</span><span>LangChain</span><span>Gemini</span><span>Transformers</span><span>NLP</span><span>RAG</span><span>Prompt Engineering</span></div>
+            <div class="skill-tags"><span>Claude API</span><span>Claude Agent SDK</span><span>MCP</span><span>RAG</span><span>LLM evals</span><span>OpenAI API</span><span>Gemini</span><span>LangChain</span><span>Ollama</span><span>Prompt Engineering</span></div>
           </article>
 
           <article class="glow-card skill-panel reveal">
@@ -457,7 +513,7 @@
             <div class="skill-index">02</div>
             <h3>PROGRAMMING</h3>
             <p>Strong programming foundations across multiple languages and software paradigms.</p>
-            <div class="skill-tags"><span>Python</span><span>Java</span><span>C++</span><span>OOP</span><span>DSA</span></div>
+            <div class="skill-tags"><span>Python</span><span>TypeScript</span><span>Java</span><span>C++</span><span>OOP</span><span>DSA</span></div>
           </article>
 
           <article class="glow-card skill-panel reveal">
@@ -465,23 +521,23 @@
             <div class="skill-index">03</div>
             <h3>BACKEND / APIs</h3>
             <p>Connecting applications to external services, APIs and intelligent backend workflows.</p>
-            <div class="skill-tags"><span>Flask</span><span>REST APIs</span><span>Pinecone</span><span>API Integration</span></div>
+            <div class="skill-tags"><span>FastAPI</span><span>Flask</span><span>Spring Boot</span><span>PostgreSQL</span><span>pgvector</span><span>REST APIs</span><span>Microservices</span></div>
           </article>
 
           <article class="glow-card skill-panel reveal">
             <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polygon points="30,12 90,12 104,46 16,46" /><circle cx="30" cy="12" r="2.4"/><circle cx="90" cy="12" r="2.4"/><circle cx="104" cy="46" r="2.4"/><circle cx="16" cy="46" r="2.4"/></svg>
             <div class="skill-index">04</div>
             <h3>COMPUTER VISION</h3>
-            <p>Exploring visual intelligence and interaction through computer vision tooling.</p>
-            <div class="skill-tags"><span>OpenCV</span><span>MediaPipe</span></div>
+            <p>Hand, face and pose tracking on small devices, as in a gesture-controlled smart mirror.</p>
+            <div class="skill-tags"><span>MediaPipe</span><span>OpenCV</span><span>Raspberry Pi</span></div>
           </article>
 
           <article class="glow-card skill-panel reveal">
             <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="12,30 46,30 66,10 66,50 100,30" /><circle cx="12" cy="30" r="2.4"/><circle cx="46" cy="30" r="2.4"/><circle cx="66" cy="10" r="2.4"/><circle cx="66" cy="50" r="2.4"/><circle cx="100" cy="30" r="2.4"/></svg>
             <div class="skill-index">05</div>
             <h3>DEVELOPMENT TOOLS</h3>
-            <p>Practical development environments and workflows for experimentation and delivery.</p>
-            <div class="skill-tags"><span>Git</span><span>Jupyter</span><span>Google Colab</span></div>
+            <p>Tests and checks that run on every push, and containers that start with one command.</p>
+            <div class="skill-tags"><span>Git</span><span>GitHub Actions</span><span>Docker</span><span>pytest</span><span>Vitest</span><span>Jupyter</span></div>
           </article>
 
           <article class="glow-card skill-panel skill-panel-featured reveal">
@@ -521,6 +577,11 @@
           </article>
           <article class="timeline-item reveal">
             <div class="timeline-date">2026</div>
+            <div class="timeline-marker"></div>
+            <div class="timeline-content glow-card"><p>PAYLOAD · FINAL-YEAR PROJECT</p><h3>Reflekt AI smart mirror</h3><span>Raspberry Pi 5 · MediaPipe · on-device</span></div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date">Now</div>
             <div class="timeline-marker current"></div>
             <div class="timeline-content glow-card"><p>IN ORBIT · CURRENT</p><h3>Building intelligent software</h3><span>AI · Python · Software Engineering</span></div>
           </article>
@@ -624,7 +685,7 @@
 
     <div class="chat-log" id="chatLog" aria-live="polite">
       <div class="chat-msg bot">
-        <p>Ask about any of my 13 missions. Answers are quoted from my project docs, with a link to the source.</p>
+        <p>Ask about any of my 16 missions. Answers are quoted from my project docs, with a link to the source.</p>
       </div>
     </div>
 
@@ -645,7 +706,8 @@
     <p class="chat-foot">Runs in your browser. Nothing you type is sent anywhere.</p>
   </section>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
+  <script src="assets/telemetry.js?v=1"></script>
   <script src="assets/chat/bot.js?v=1"></script>
   <script src="assets/chat/chat.js?v=1"></script>
 </body>
