@@ -1,0 +1,12 @@
+{
+  "name": "warda-rehman-portfolio",
+  "private": true,
+  "description": "Syeda Warda Rehman's portfolio. Plain HTML, CSS and JavaScript; Node is only needed to rebuild the chatbot's knowledge base and run its tests.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "kb": "node scripts/build-kb.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  }
+}

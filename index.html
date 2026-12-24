@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 
 <body>
@@ -250,9 +250,75 @@
 
         <!-- Secondary -->
         <div class="project-grid">
+          <article class="glow-card project-tile project-card reveal" data-category="ai python backend" data-project="pr-triage-agent" style="--planet: #ff8fd8; --planet-2: #b0306e">
+            <div class="tile-planet ringed"><span></span></div>
+            <p class="project-type">MISSION 04 · AI AGENTS / CODE REVIEW</p>
+            <h3>pr-triage-agent</h3>
+            <p>Reviews pull requests with the Claude Agent SDK, runs their tests in a sandbox and labels the risk. The model can raise the risk but never lower it.</p>
+            <div class="tile-foot">
+              <div class="tech-list small"><span>Claude Agent SDK</span><span>Python</span><span>Sandbox</span></div>
+              <button class="project-arrow" data-open-project="pr-triage-agent" aria-label="Open pr-triage-agent">↗</button>
+            </div>
+          </article>
+
+          <article class="glow-card project-tile project-card reveal" data-category="ai backend" data-project="ci-doctor-mcp" style="--planet: #ffc46b; --planet-2: #b4552a">
+            <div class="tile-planet"><span></span></div>
+            <p class="project-type">MISSION 05 · MCP / DEVELOPER TOOLS</p>
+            <h3>ci-doctor-mcp</h3>
+            <p>An MCP server that tells Claude why a GitHub Actions build failed: the failing step, the error lines, flaky tests and a next step.</p>
+            <div class="tile-foot">
+              <div class="tech-list small"><span>TypeScript</span><span>MCP</span><span>GitHub API</span></div>
+              <button class="project-arrow" data-open-project="ci-doctor-mcp" aria-label="Open ci-doctor-mcp">↗</button>
+            </div>
+          </article>
+
+          <article class="glow-card project-tile project-card reveal" data-category="ai python backend" data-project="grounded-qa" style="--planet: #62e6ff; --planet-2: #1d6f8f">
+            <div class="tile-planet"><span></span></div>
+            <p class="project-type">MISSION 06 · AI / RAG</p>
+            <h3>grounded-qa</h3>
+            <p>Answers only from your documents, cites the sentences it used and refuses when they don't cover the question. CI fails if quality drops.</p>
+            <div class="tile-foot">
+              <div class="tech-list small"><span>Claude API</span><span>pgvector</span><span>FastAPI</span></div>
+              <button class="project-arrow" data-open-project="grounded-qa" aria-label="Open grounded-qa">↗</button>
+            </div>
+          </article>
+
+          <article class="glow-card project-tile project-card reveal" data-category="ai python backend" data-project="bilingual-support-bot" style="--planet: #8dffc1; --planet-2: #1f7a55">
+            <div class="tile-planet ringed"><span></span></div>
+            <p class="project-type">MISSION 07 · AI / CONVERSATIONAL · LIVE</p>
+            <h3>Bilingual Support Bot</h3>
+            <p>A shopping stylist and support chatbot that chats in English, Urdu and Roman Urdu, fills a bag and checks orders safely.</p>
+            <div class="tile-foot">
+              <div class="tech-list small"><span>Claude API</span><span>FastAPI</span><span>Pyodide</span></div>
+              <button class="project-arrow" data-open-project="bilingual-support-bot" aria-label="Open Bilingual Support Bot">↗</button>
+            </div>
+          </article>
+
+          <article class="glow-card project-tile project-card reveal" data-category="ai python" data-project="eval-toolkit" style="--planet: #b69cff; --planet-2: #4a2fa0">
+            <div class="tile-planet"><span></span></div>
+            <p class="project-type">MISSION 08 · LLM EVALUATION · PRIVATE</p>
+            <h3>eval-toolkit</h3>
+            <p>Golden-dataset evals for LLM apps that comment on each pull request and fail the check when quality drops.</p>
+            <div class="tile-foot">
+              <div class="tech-list small"><span>Python</span><span>LLM judge</span><span>GitHub Actions</span></div>
+              <button class="project-arrow" data-open-project="eval-toolkit" aria-label="Open eval-toolkit">↗</button>
+            </div>
+          </article>
+
+          <article class="glow-card project-tile project-card reveal" data-category="ai python" data-project="sheet-skills" style="--planet: #ffe27a; --planet-2: #9a7a1c">
+            <div class="tile-planet ringed"><span></span></div>
+            <p class="project-type">MISSION 09 · AI AGENTS / DATA · PRIVATE</p>
+            <h3>sheet-skills</h3>
+            <p>Agent Skills for Claude that clean messy spreadsheets, reconcile bank statements and build reports, with every change logged.</p>
+            <div class="tile-foot">
+              <div class="tech-list small"><span>Agent Skills</span><span>Python</span><span>Excel</span></div>
+              <button class="project-arrow" data-open-project="sheet-skills" aria-label="Open sheet-skills">↗</button>
+            </div>
+          </article>
+
           <article class="glow-card project-tile project-card reveal" data-category="ai python backend" data-project="petsearch" style="--planet: #62e6ff; --planet-2: #2a5bd7">
             <div class="tile-planet"><span></span></div>
-            <p class="project-type">MISSION 04 · AI / SEMANTIC SEARCH</p>
+            <p class="project-type">MISSION 10 · AI / SEMANTIC SEARCH</p>
             <h3>PetSearchRAG</h3>
             <p>Semantic search system using LangChain, Gemini embeddings and Pinecone.</p>
             <div class="tile-foot">
@@ -263,7 +329,7 @@
 
           <article class="glow-card project-tile project-card reveal" data-category="ai python" data-project="vocamate" style="--planet: #ff8fd8; --planet-2: #7a3bd1">
             <div class="tile-planet ringed"><span></span></div>
-            <p class="project-type">MISSION 05 · AI / VOICE</p>
+            <p class="project-type">MISSION 11 · AI / VOICE</p>
             <h3>VocaMate</h3>
             <p>Voice assistant built around GPT-3.5, speech-to-text and text-to-speech.</p>
             <div class="tile-foot">
@@ -274,7 +340,7 @@
 
           <article class="glow-card project-tile project-card reveal" data-category="cpp" data-project="vending" style="--planet: #ffc46b; --planet-2: #c24a2b">
             <div class="tile-planet"><span></span></div>
-            <p class="project-type">MISSION 06 · DSA / C++</p>
+            <p class="project-type">MISSION 12 · DSA / C++</p>
             <h3>Vending Machine</h3>
             <p>Interactive DSA system covering inventory and transaction functionality.</p>
             <div class="tile-foot">
@@ -285,7 +351,7 @@
 
           <article class="glow-card project-tile project-card reveal" data-category="java" data-project="bank" style="--planet: #8dffc1; --planet-2: #1b7a6a">
             <div class="tile-planet ringed"><span></span></div>
-            <p class="project-type">MISSION 07 · OOP / JAVA</p>
+            <p class="project-type">MISSION 13 · OOP / JAVA</p>
             <h3>Bank Management System</h3>
             <p>Modular account-management system applying core object-oriented programming principles.</p>
             <div class="tile-foot">
@@ -534,12 +600,53 @@
         <button data-command="#skills"><span>03</span>Skills<kbd>↵</kbd></button>
         <button data-command="#journey"><span>04</span>Journey<kbd>↵</kbd></button>
         <button data-command="#contact"><span>05</span>Contact<kbd>↵</kbd></button>
+        <button data-command="ask"><span>✦</span>Ask mission control<kbd>↵</kbd></button>
         <button data-command="github"><span>GH</span>Open GitHub<kbd>↵</kbd></button>
         <button data-command="email"><span>@</span>Send email<kbd>↵</kbd></button>
       </div>
     </div>
   </div>
 
-  <script src="script.js?v=8"></script>
+  <!-- ============ MISSION CONTROL (chat) ============ -->
+  <button class="chat-launcher" id="chatLauncher" aria-controls="chatPanel" aria-expanded="false" data-kb="assets/chat/kb.js?v=1" hidden>
+    <span class="chat-launcher-orb" aria-hidden="true"><i></i></span>
+    <span class="chat-launcher-text">Ask mission control</span>
+  </button>
+
+  <section class="chat-panel" id="chatPanel" role="dialog" aria-labelledby="chatTitle" hidden>
+    <header class="chat-head">
+      <div>
+        <p class="chat-kicker"><span class="status-dot"></span>MISSION CONTROL</p>
+        <h2 id="chatTitle">Ask about my work</h2>
+      </div>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Close mission control">×</button>
+    </header>
+
+    <div class="chat-log" id="chatLog" aria-live="polite">
+      <div class="chat-msg bot">
+        <p>Ask about any of my 13 missions. Answers are quoted from my project docs, with a link to the source.</p>
+      </div>
+    </div>
+
+    <div class="chat-suggest" id="chatSuggest">
+      <div class="chat-chips">
+        <button type="button" class="chat-chip" data-q="How does the code reviewer handle prompt injection?">How does the code reviewer handle prompt injection?</button>
+        <button type="button" class="chat-chip" data-q="How accurate is the AQI forecast?">How accurate is the AQI forecast?</button>
+        <button type="button" class="chat-chip" data-q="How do price alerts work in FlyCompare?">How do price alerts work in FlyCompare?</button>
+        <button type="button" class="chat-chip" data-q="Where did Warda study?">Where did Warda study?</button>
+      </div>
+    </div>
+
+    <form class="chat-form" id="chatForm">
+      <label class="sr-only" for="chatInput">Your question</label>
+      <input id="chatInput" type="text" maxlength="300" autocomplete="off" placeholder="Ask about a project…" />
+      <button type="submit" aria-label="Ask">↗</button>
+    </form>
+    <p class="chat-foot">Runs in your browser. Nothing you type is sent anywhere.</p>
+  </section>
+
+  <script src="script.js?v=9"></script>
+  <script src="assets/chat/bot.js?v=1"></script>
+  <script src="assets/chat/chat.js?v=1"></script>
 </body>
 </html>

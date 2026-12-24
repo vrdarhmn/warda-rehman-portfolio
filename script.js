@@ -78,8 +78,127 @@ const projects = {
     stack: ["Python", "GPT-4", "PyAutoGUI", "SpeechRecognition", "TTS"]
   },
 
-  petsearch: {
+  "pr-triage-agent": {
     number: "MISSION 04",
+    category: "AI AGENTS / CODE REVIEW",
+    eyebrow: "OPEN SOURCE · CLAUDE AGENT SDK",
+    title: "pr-triage-agent",
+    subtitle: "A pull request reviewer that treats every pull request as hostile",
+    overview:
+      "A pull request reviewer built on the Claude Agent SDK. When a pull request opens, it checks out the code, runs the tests in a sandbox, labels the risk as low, medium or high, and posts a review with inline comments. Code, tests and descriptions in a pull request can all try to steer the agent, so every tool call passes a policy hook and the tests run with no network.",
+    features: [
+      "Every tool call checked by a policy hook",
+      "Tests run in an OS sandbox with no network",
+      "Rules score the diff first: the model can raise the risk but never lower it",
+      "A hard cost cap on every run, logged with its cost, turns and tool calls",
+      "Traces with OpenTelemetry",
+      "Measured on 16 pull requests with planted bugs"
+    ],
+    stack: ["Python", "Claude Agent SDK", "FastAPI", "OpenTelemetry", "GitHub Actions"],
+    repo: "https://github.com/vrdarhmn/pr-triage-agent"
+  },
+
+  "ci-doctor-mcp": {
+    number: "MISSION 05",
+    category: "MCP / DEVELOPER TOOLS",
+    eyebrow: "OPEN SOURCE · MODEL CONTEXT PROTOCOL",
+    title: "ci-doctor-mcp",
+    subtitle: "Answers “why did this build fail?” for GitHub Actions",
+    overview:
+      "An MCP server that answers “why did this build fail?” for GitHub Actions. Point Claude or any MCP client at a repository and it reads the job logs, finds the failing step, the error lines and the failing tests, says whether the failure looks flaky and suggests a next step. Every tool is read-only, and secrets are redacted from logs before a model sees them.",
+    features: [
+      "Four read-only tools: failed runs, run diagnosis, flaky tests and job logs",
+      "Groups matrix jobs that failed the same way",
+      "Finds flaky tests from re-runs and from commits that passed elsewhere",
+      "Redacts tokens and secrets from every log",
+      "209 tests and an eval gate in CI",
+      "Scored on blind holdout sets written before tuning"
+    ],
+    stack: ["TypeScript", "Node.js", "MCP SDK", "Zod", "Vitest", "GitHub API"],
+    repo: "https://github.com/vrdarhmn/ci-doctor-mcp"
+  },
+
+  "grounded-qa": {
+    number: "MISSION 06",
+    category: "AI / RAG",
+    eyebrow: "OPEN SOURCE · RETRIEVAL",
+    title: "grounded-qa",
+    subtitle: "Question answering that cites its sources or says it can't answer",
+    overview:
+      "A question-answering service that answers only from your documents, cites the exact sentences it used, and says it can't answer when the documents don't cover the question. A golden question set runs in CI, and the build fails if retrieval or answer quality drops below set thresholds.",
+    features: [
+      "Hybrid retrieval: BM25 or Postgres full-text search plus embeddings, merged with Reciprocal Rank Fusion",
+      "Cited answers from Claude, every claim tied to a source and a quote",
+      "One fixed refusal sentence when the sources don't hold the answer",
+      "Eval gate: 48 answerable and 10 unanswerable golden questions",
+      "In-memory index or Postgres with pgvector, both passing the same gate",
+      "FastAPI service with API-key protection"
+    ],
+    stack: ["Python", "Claude API", "FastAPI", "PostgreSQL", "pgvector", "NumPy"],
+    repo: "https://github.com/vrdarhmn/grounded-qa"
+  },
+
+  "bilingual-support-bot": {
+    number: "MISSION 07",
+    category: "AI / CONVERSATIONAL",
+    eyebrow: "LIVE DEMO · ENGLISH · URDU · ROMAN URDU",
+    title: "Bilingual Support Bot",
+    subtitle: "Shopping stylist and support chatbot in English, Urdu and Roman Urdu",
+    overview:
+      "A shopping stylist and support chatbot for a fictional clothing shop in Pakistan. It chats in English, Urdu and Roman Urdu, suggests outfits for an occasion and a budget, fills a bag, checks orders only after the customer proves the order is theirs, and hands the chat to a person when it should. The model understands people; every decision that matters is plain code.",
+    features: [
+      "Product cards, comparisons and a bag with size and stock checks",
+      "Order lookups only after the customer proves the order is theirs",
+      "Policy answers from the shop's own policy pages",
+      "Returns that the customer must confirm",
+      "Web chat widget with voice input, plus an inbox for human agents",
+      "Language detection right on 90 of 90 test messages"
+    ],
+    stack: ["Python", "Claude API", "FastAPI", "Pyodide", "Hugging Face Spaces"],
+    live: "https://vrda01-bilingual-support-bot.static.hf.space",
+    repo: "https://github.com/vrdarhmn/bilingual-support-bot"
+  },
+
+  "eval-toolkit": {
+    number: "MISSION 08",
+    category: "LLM EVALUATION",
+    eyebrow: "PRIVATE REPOSITORY",
+    title: "eval-toolkit",
+    subtitle: "Golden-dataset evals that gate pull requests",
+    overview:
+      "Runs golden-dataset evaluations for LLM apps in code review. It scores each pull request's outputs with deterministic scorers where it can and an LLM judge where it can't, compares the run with the baseline on the same items, comments on the pull request and fails the check when quality drops.",
+    features: [
+      "Deterministic scorers for exact answers, phrases, numbers, JSON fields, citations and refusals",
+      "An LLM judge that must agree with reviewer labels before it can gate anything",
+      "Paired confidence interval and significance test against the baseline",
+      "Protected tags: one safety regression fails the gate even if averages rise",
+      "Saved judgments replayed in CI, so a pull request never spends money by surprise",
+      "A GitHub Action that comments on the pull request"
+    ],
+    stack: ["Python", "Claude API", "GitHub Actions", "pytest"]
+  },
+
+  "sheet-skills": {
+    number: "MISSION 09",
+    category: "AI AGENTS / DATA",
+    eyebrow: "PRIVATE REPOSITORY",
+    title: "sheet-skills",
+    subtitle: "Agent Skills for Claude that clean messy spreadsheets",
+    overview:
+      "Three Agent Skills for Claude that handle messy spreadsheets: one cleans an export, one reconciles a bank statement against a ledger, and one turns a clean table into a report. A benchmark generates messy exports from clean tables, so every correct answer is known in advance.",
+    features: [
+      "Finds the real header under title rows; drops total, blank and duplicate rows",
+      "Reads dates and amounts in many formats, including Rs. amounts and Urdu digits",
+      "Matches a bank statement against a ledger, allowing for posting delays",
+      "Reports totals by group and period as Markdown, JSON and Excel",
+      "Logs every change it makes",
+      "12 of 12 on a blind holdout, where a careful pandas script got 0"
+    ],
+    stack: ["Python", "Claude Agent Skills", "openpyxl", "pandas"]
+  },
+
+  petsearch: {
+    number: "MISSION 10",
     category: "AI / SEMANTIC SEARCH",
     eyebrow: "AI PROJECT",
     title: "PetSearchRAG",
@@ -97,7 +216,7 @@ const projects = {
   },
 
   vocamate: {
-    number: "MISSION 05",
+    number: "MISSION 11",
     category: "AI / VOICE",
     eyebrow: "AI PROJECT",
     title: "VocaMate",
@@ -116,7 +235,7 @@ const projects = {
   },
 
   vending: {
-    number: "MISSION 06",
+    number: "MISSION 12",
     category: "DSA / C++",
     eyebrow: "SOFTWARE ENGINEERING",
     title: "Vending Machine",
@@ -135,7 +254,7 @@ const projects = {
   },
 
   bank: {
-    number: "MISSION 07",
+    number: "MISSION 13",
     category: "OOP / JAVA",
     eyebrow: "SOFTWARE ENGINEERING",
     title: "Bank Management System",
@@ -585,6 +704,7 @@ function runCommand(btn) {
   closeCommand();
   if (cmd === "email") window.location.href = `mailto:${EMAIL}`;
   else if (cmd === "github") window.open("https://github.com/vrdarhmn", "_blank", "noopener");
+  else if (cmd === "ask") window.openMissionChat?.();
   else $(cmd)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
 }
 
@@ -606,6 +726,12 @@ commandInput.addEventListener("keydown", (e) => {
   if (e.key === "ArrowDown") { e.preventDefault(); selected = (selected + 1) % Math.max(list.length, 1); highlight(); }
   if (e.key === "ArrowUp") { e.preventDefault(); selected = (selected - 1 + list.length) % Math.max(list.length, 1); highlight(); }
   if (e.key === "Enter" && list[selected]) runCommand(list[selected]);
+  // Typed something that isn't a command: ask mission control instead.
+  else if (e.key === "Enter" && commandInput.value.trim() && window.openMissionChat) {
+    const question = commandInput.value.trim();
+    closeCommand();
+    window.openMissionChat(question);
+  }
 });
 
 document.addEventListener("keydown", (e) => {

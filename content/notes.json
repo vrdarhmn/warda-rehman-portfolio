@@ -1,0 +1,193 @@
+{
+  "notes": [
+    {
+      "id": "about",
+      "project": "about",
+      "title": "About Syeda Warda Rehman",
+      "url": "#about",
+      "keywords": [
+        "who",
+        "warda",
+        "rehman",
+        "syeda",
+        "about",
+        "background",
+        "yourself",
+        "bio",
+        "developer",
+        "you"
+      ],
+      "text": "Syeda Warda Rehman is an AI developer and Python developer based in Karachi, Pakistan, and a Computer Science student at Iqra University. Warda builds software around intelligent systems, automation and natural-language interaction, from APIs and RAG pipelines to voice interaction and computer vision. During an internship at 10Pearls, Warda built PEARLSAQI, an AQI forecasting platform for 12 Pakistani cities. The newer projects are LLM applications that ship with their own evaluations: a code-review agent, an MCP server that explains failed CI builds, question answering that cites its sources, a bilingual support chatbot, an eval toolkit and spreadsheet skills for Claude."
+    },
+    {
+      "id": "education",
+      "project": "about",
+      "title": "Education and certification",
+      "url": "#journey",
+      "keywords": [
+        "education",
+        "study",
+        "studying",
+        "student",
+        "university",
+        "degree",
+        "iqra",
+        "bsc",
+        "piaic",
+        "certification",
+        "certificate",
+        "course",
+        "graduate"
+      ],
+      "text": "Warda is studying for a B.Sc. in Computer Science at Iqra University, from 2022 to 2026. In 2025 Warda completed the Cloud Applied Generative AI certification from PIAIC."
+    },
+    {
+      "id": "skills",
+      "project": "about",
+      "title": "Skills and tools",
+      "url": "#skills",
+      "keywords": [
+        "skills",
+        "stack",
+        "language",
+        "languages",
+        "tools",
+        "technologies",
+        "tech",
+        "framework",
+        "know",
+        "python",
+        "java"
+      ],
+      "text": "AI and generative AI: the OpenAI API, LangChain, Gemini, Transformers, NLP, RAG and prompt engineering.\nProgramming: Python, Java and C++, with object-oriented programming and data structures and algorithms.\nBackend and APIs: Flask, FastAPI, REST APIs, PostgreSQL and Pinecone.\nComputer vision: OpenCV and MediaPipe.\nTools: Git, Jupyter and Google Colab.\nThe newer projects also use TypeScript, the Anthropic API, the Claude Agent SDK, the Model Context Protocol, pytest and GitHub Actions."
+    },
+    {
+      "id": "contact",
+      "project": "about",
+      "title": "Getting in touch",
+      "url": "#contact",
+      "keywords": [
+        "contact",
+        "email",
+        "hire",
+        "reach",
+        "touch",
+        "message",
+        "available",
+        "opportunities",
+        "collaborate",
+        "linkedin"
+      ],
+      "text": "The quickest way to reach Warda is by email at s.wardarehman22@gmail.com. Warda is open to opportunities working on intelligent systems, software, AI and meaningful technical problems. The code is on GitHub at github.com/vrdarhmn, and Warda is on LinkedIn at linkedin.com/in/warda-rehman22."
+    },
+    {
+      "id": "site",
+      "project": "site",
+      "title": "How mission control works",
+      "url": "https://github.com/vrdarhmn/warda-rehman-portfolio",
+      "keywords": [
+        "how",
+        "assistant",
+        "chatbot",
+        "bot",
+        "mission",
+        "control",
+        "work",
+        "ai",
+        "model",
+        "search",
+        "site",
+        "privacy",
+        "llm"
+      ],
+      "text": "Mission control is a search engine, not an AI model. It searches the README files of the public projects and the mission files on this page, and quotes the closest passage with a link to its source. It runs entirely in your browser, so nothing you type is sent anywhere. When nothing in the docs matches a question, it says so instead of guessing."
+    },
+    {
+      "id": "eval-toolkit-overview",
+      "project": "eval-toolkit",
+      "title": "eval-toolkit overview",
+      "url": "#work",
+      "keywords": [
+        "eval",
+        "evals",
+        "evaluation",
+        "golden",
+        "dataset",
+        "regression",
+        "gate",
+        "judge",
+        "baseline",
+        "merge"
+      ],
+      "text": "eval-toolkit (evaltk) runs golden-dataset evaluations for LLM apps in code review. It scores each pull request's outputs with deterministic scorers where it can and an LLM judge where it can't, and checks the judge against reviewer labels before letting it gate anything. It compares each run with the baseline on the same items, with a confidence interval and a p-value, then comments on the pull request and fails the check when quality drops. The gate can fail even when every average goes up, if a single question tagged safety regresses. The repository is private."
+    },
+    {
+      "id": "eval-toolkit-judge",
+      "project": "eval-toolkit",
+      "title": "Checking the LLM judge",
+      "url": "#work",
+      "keywords": [
+        "judge",
+        "llm",
+        "labels",
+        "reviewer",
+        "agreement",
+        "trust",
+        "scorer",
+        "scorers"
+      ],
+      "text": "eval-toolkit treats an unchecked LLM judge as a second untested model. The judge is first scored against answers that people have labelled: it reports agreement, Cohen's kappa and the false-pass rate, and calls the metric trusted only with enough labels, a kappa of at least 0.6 and a false-pass rate of 10% or less. CI replays saved judgments, so a pull request never spends money by surprise. Exact answers, phrases, numbers, JSON fields, citations and refusals are checked by deterministic scorers instead of a model."
+    },
+    {
+      "id": "sheet-skills-overview",
+      "project": "sheet-skills",
+      "title": "sheet-skills overview",
+      "url": "#work",
+      "keywords": [
+        "spreadsheet",
+        "spreadsheets",
+        "excel",
+        "csv",
+        "clean",
+        "cleaning",
+        "skills",
+        "agent",
+        "messy"
+      ],
+      "text": "sheet-skills is three Agent Skills for Claude that handle messy spreadsheets. sheet-clean finds the real header under title rows, drops total rows, blank rows and duplicates, reads dates and amounts in many formats including Rs. amounts and Urdu digits, merges spellings such as KHI and karachi, and logs every change. sheet-reconcile matches a bank statement against a ledger. sheet-report turns a clean table into totals by group and period as Markdown, JSON and an Excel file. The repository is private."
+    },
+    {
+      "id": "sheet-skills-bank",
+      "project": "sheet-skills",
+      "title": "Reconciling a bank statement",
+      "url": "#work",
+      "keywords": [
+        "bank",
+        "statement",
+        "ledger",
+        "reconcile",
+        "reconciliation",
+        "transactions",
+        "matching",
+        "match"
+      ],
+      "text": "The sheet-reconcile skill matches a bank statement against a ledger, or any two lists of transactions. It allows a few days of posting delay, uses shared reference numbers to break ties, and lists what is missing on each side."
+    },
+    {
+      "id": "sheet-skills-benchmark",
+      "project": "sheet-skills",
+      "title": "The sheet-skills benchmark",
+      "url": "#work",
+      "keywords": [
+        "benchmark",
+        "holdout",
+        "pandas",
+        "baseline",
+        "results",
+        "accuracy",
+        "score"
+      ],
+      "text": "sheet-skills comes with a benchmark that generates messy exports from clean tables, so every correct answer is computed from the clean data. On a blind holdout of 12 tasks the skill scripts answered 12 correctly and a careful pandas script answered none. The holdout's task file hash was recorded before it was run."
+    }
+  ]
+}
