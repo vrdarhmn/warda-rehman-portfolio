@@ -34,12 +34,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=13" />
+  <script>
+    // Hide what will animate in before the first paint. If script.js never
+    // starts the animations, show everything after three seconds.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("motion");
+      setTimeout(function () { if (!window.__motion) document.documentElement.classList.remove("motion"); }, 3000);
+    }
+  </script>
 </head>
 
 <body>
   <!-- Deep space background -->
   <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="siteHeader">
@@ -79,26 +88,41 @@
     <!-- ============ HERO ============ -->
     <section class="hero section-shell">
       <div class="hero-content">
-        <p class="hero-kicker">Syeda Warda Rehman, AI developer</p>
-        <h1>I build software that makes complex things feel simple.</h1>
-        <p class="hero-description">
-          Computer Science student building AI that shows its work:
-          agents that review code in a sandbox, answers that cite their
-          sources, and evals that fail the build when quality drops.
+        <p class="hero-chip" data-enter><span class="status-dot ping"></span>Open to work<span class="chip-sep"></span>Karachi, PK</p>
+        <p class="hero-kicker" data-enter>Syeda Warda Rehman, AI developer</p>
+        <h1 class="split" data-enter>I build software that makes complex things feel simple.</h1>
+        <p class="hero-typed" data-enter>
+          <span class="typed-label">Building</span>
+          <span class="typed" id="heroTyped" data-phrases='["agents that review code in a sandbox", "answers that cite their sources", "evals that fail the build when quality drops", "voice assistants in English and Urdu", "planets you can spin with a drag"]'>agents that review code in a sandbox</span><span class="caret" aria-hidden="true"></span>
         </p>
-        <div class="hero-actions">
+        <p class="hero-description" data-enter>
+          Computer Science student building AI that shows its work, from the model
+          call to the test that catches it when quality drops.
+        </p>
+        <div class="hero-actions" data-enter>
           <a href="#work" class="button button-primary">See the missions</a>
           <a href="Warda Rehman.pdf" class="button button-secondary" download>Download CV</a>
         </div>
-        <div class="hero-coords">
-          <div><span>Based in</span><strong>Karachi, PK</strong></div>
-          <div><span data-last-push-label>Status</span><strong data-last-push>In orbit</strong></div>
-          <div><span>Focus</span><strong>AI, RAG, voice</strong></div>
-          <div><span>Availability</span><strong><span class="status-dot"></span>Open to work</strong></div>
+        <div class="hero-stats" data-enter>
+          <div><strong data-count="16">16</strong><span>Missions</span></div>
+          <div><strong data-count="3">3</strong><span>Live demos</span></div>
+          <div><strong data-count="9">9</strong><span>Open source</span></div>
+          <div><strong data-last-push>In orbit</strong><span data-last-push-label>Status</span></div>
         </div>
       </div>
 
-      <!-- Orbital system -->
+      <!-- Orbital system, framed like a tracking display -->
+      <div class="hero-stage" data-enter>
+        <div class="hud" aria-hidden="true">
+          <span class="hud-glow"></span>
+          <span class="hud-ring"></span>
+          <span class="hud-ring inner"></span>
+          <i class="hud-corner tl"></i><i class="hud-corner tr"></i><i class="hud-corner bl"></i><i class="hud-corner br"></i>
+          <span class="hud-label tl"><b>Tracking</b> WR-01</span>
+          <span class="hud-label tr"><b>PKT</b> <span id="hudClock">00:00:00</span></span>
+          <span class="hud-label bl"><b>Orbit tilt</b> 68°</span>
+          <span class="hud-label br">Drag the planet to spin it</span>
+        </div>
       <div class="hero-orbit" aria-hidden="true">
         <div class="orbit-system">
           <div class="orbit o1">
@@ -124,13 +148,22 @@
           </div>
         </div>
       </div>
+      </div>
     </section>
+
+    <!-- Stack ticker: the list is copied once by script.js so the loop is seamless -->
+    <div class="ticker" aria-label="Tools I work with">
+      <ul class="ticker-track">
+        <li>Python</li><li>Claude API</li><li>Claude Agent SDK</li><li>MCP</li><li>RAG</li><li>FastAPI</li><li>pgvector</li><li>LangChain</li><li>Gemini</li><li>OpenCV</li><li>MediaPipe</li><li>Spring Boot</li><li>PostgreSQL</li><li>Docker</li><li>GitHub Actions</li><li>TypeScript</li><li>WebGL2</li>
+      </ul>
+    </div>
 
     <!-- ============ WORK ============ -->
     <section class="section section-work" id="work">
       <div class="section-shell">
+        <p class="section-tag"><span>01</span>Mission log<i></i></p>
         <div class="section-heading">
-          <h2>Projects launched with purpose.</h2>
+          <h2 class="split">Projects launched with purpose.</h2>
           <p class="section-intro">AI, software engineering and systems projects from my studies, my internship and my own work. Build status and activity load live from GitHub.</p>
         </div>
 
@@ -404,7 +437,8 @@
       <div class="section-shell">
         <div class="engineering-grid">
           <div>
-            <h2>Checked before every launch.</h2>
+            <p class="section-tag"><span>02</span>Engineering mindset<i></i></p>
+            <h2 class="split">Checked before every launch.</h2>
             <p class="large-copy">Four checks I hold my AI projects to. Each one is enforced in code, not just promised: open a mission to see where.</p>
           </div>
           <div class="trajectory">
@@ -420,8 +454,9 @@
     <!-- ============ ABOUT ============ -->
     <section class="section about-section" id="about">
       <div class="section-shell">
+        <p class="section-tag"><span>03</span>About the pilot<i></i></p>
         <div class="section-heading">
-          <h2>Curious by nature. Technical by practice.</h2>
+          <h2 class="split">Curious by nature. Technical by practice.</h2>
         </div>
         <div class="about-grid">
           <div class="about-statement">
@@ -454,8 +489,9 @@
     <!-- ============ SKILLS ============ -->
     <section class="section skills-section" id="skills">
       <div class="section-shell">
+        <p class="section-tag"><span>04</span>Constellations<i></i></p>
         <div class="section-heading">
-          <h2>A broad toolkit. One engineering mindset.</h2>
+          <h2 class="split">A broad toolkit. One engineering mindset.</h2>
           <p class="section-intro">Technologies and disciplines I use across AI, software development and intelligent systems.</p>
         </div>
 
@@ -512,8 +548,9 @@
     <!-- ============ JOURNEY ============ -->
     <section class="section journey-section" id="journey">
       <div class="section-shell">
+        <p class="section-tag"><span>05</span>Flight path<i></i></p>
         <div class="section-heading">
-          <h2>Learning by building.</h2>
+          <h2 class="split">Learning by building.</h2>
         </div>
         <div class="timeline">
           <article class="timeline-item">
@@ -546,7 +583,8 @@
         <div class="contact-card">
           <div class="contact-planet" aria-hidden="true"><canvas class="planet-gl" data-planet="contact"></canvas></div>
           <div class="contact-main">
-            <h2>Let's make something useful.</h2>
+            <p class="section-tag"><span>06</span>Transmission<i></i></p>
+            <h2 class="split">Let's make something useful.</h2>
             <p>I'm interested in opportunities where I can work with intelligent systems, software, AI and meaningful technical problems.</p>
             <div class="contact-actions">
               <a href="mailto:s.wardarehman22@gmail.com" class="button button-primary">Email me</a>
@@ -654,7 +692,7 @@
     <p class="chat-foot">Runs in your browser. Nothing you type is sent anywhere.</p>
   </section>
 
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
   <script src="assets/planets.js?v=2"></script>
   <script src="assets/telemetry.js?v=2"></script>
   <script src="assets/chat/bot.js?v=1"></script>

@@ -1,6 +1,6 @@
 # Syeda Warda Rehman — Portfolio
 
-A space-themed personal portfolio with a flat, quiet design: a still starfield, an orbiting planet hero, projects presented as missions, skills as constellations and a flight-path timeline. Each project card shows its **live build status** from GitHub, and **mission control**, a chat in the corner, answers questions about the projects by quoting their docs.
+A space-themed personal portfolio with a clean, lively design: a twinkling starfield, a planet hero in a tracking frame, projects presented as missions, skills as constellations and a flight-path timeline. Each project card shows its **live build status** from GitHub, and **mission control**, a chat in the corner, answers questions about the projects by quoting their docs.
 
 Live: https://vrdarhmn.github.io/warda-rehman-portfolio/
 
@@ -30,7 +30,8 @@ Project screenshots in `assets/projects/` come from each project's repository.
 - Mission control: ask about any project and get a quote from its docs, with a link to the source
 - An engineering section that names where each practice is enforced, linking to those projects
 - Command palette (`Ctrl/⌘ + K`); type a question in the palette to ask mission control
-- One typeface (Archivo, wide cut for headings) and one accent colour on flat panels; motion is kept to the planets and to what a visitor does
+- One typeface (Archivo, wide cut for headings) and one gold accent on flat panels
+- Motion: headings rise word by word, sections slide in as you scroll, the timeline fills as you pass it, constellations draw themselves, and a stack ticker runs under the hero. All of it is off for visitors who ask for reduced motion
 - Link previews (Open Graph image and tags) and structured data for search engines
 - Fully responsive, keyboard accessible, respects `prefers-reduced-motion`
 

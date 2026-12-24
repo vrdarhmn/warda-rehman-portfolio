@@ -353,9 +353,9 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 /* =========================================================
    STARFIELD (canvas)
-   A still field of white stars. It moves only when the page
-   scrolls, nearer stars a little faster, and stays still for
-   anyone who asks for reduced motion.
+   White stars that twinkle and drift with the scroll, nearer
+   stars faster, and now and then a shooting star. One still
+   frame for anyone who asks for reduced motion.
 ========================================================= */
 
 (function starfield() {
@@ -363,28 +363,45 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let w = 0, h = 0, stars = [], queued = false;
+  let w = 0, h = 0, stars = [], shooters = [], nextShooter = 0;
 
-  function draw() {
-    queued = false;
+  function draw(now) {
     ctx.clearRect(0, 0, w, h);
     const scroll = reduceMotion ? 0 : window.scrollY;
+    const t = reduceMotion ? 0 : now / 1000;
     ctx.fillStyle = "#e9edf3";
     for (const s of stars) {
       let y = (s.y - scroll * s.z * 0.06) % h;
       if (y < 0) y += h;
-      ctx.globalAlpha = s.a;
+      ctx.globalAlpha = s.a * (0.7 + 0.3 * Math.sin(t * s.speed + s.phase));
       ctx.beginPath();
       ctx.arc(s.x, y, s.r, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.globalAlpha = 1;
-  }
 
-  function schedule() {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(draw);
+    if (!reduceMotion) {
+      if (now > nextShooter) {
+        shooters.push({ x: w * (0.35 + Math.random() * 0.65), y: Math.random() * h * 0.35, vx: -(7 + Math.random() * 4), vy: 2.6 + Math.random() * 1.6, life: 0, max: 55 });
+        nextShooter = now + 5000 + Math.random() * 7000;
+      }
+      shooters = shooters.filter((m) => m.life < m.max);
+      ctx.lineWidth = 1.2;
+      for (const m of shooters) {
+        m.life++; m.x += m.vx; m.y += m.vy;
+        const fade = Math.max(0, 1 - m.life / m.max);
+        const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 14, m.y - m.vy * 14);
+        grad.addColorStop(0, `rgba(233, 237, 243, ${fade * 0.9})`);
+        grad.addColorStop(1, "rgba(233, 237, 243, 0)");
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(m.x - m.vx * 14, m.y - m.vy * 14);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (!reduceMotion) requestAnimationFrame(draw);
   }
 
   function resize() {
@@ -393,17 +410,20 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(160, Math.floor((w * h) / 9000));
+    const count = Math.min(190, Math.floor((w * h) / 8000));
     stars = Array.from({ length: count }, () => {
       const z = Math.random();
-      return { x: Math.random() * w, y: Math.random() * h, z, r: 0.35 + z * 0.7, a: 0.14 + z * 0.42 };
+      return { x: Math.random() * w, y: Math.random() * h, z, r: 0.35 + z * 0.75, a: 0.16 + z * 0.5, speed: 0.6 + Math.random() * 1.6, phase: Math.random() * 6.3 };
     });
-    schedule();
+    if (reduceMotion) draw(0);
   }
 
   resize();
   window.addEventListener("resize", resize);
-  window.addEventListener("scroll", schedule, { passive: true });
+  if (!reduceMotion) {
+    nextShooter = performance.now() + 2500;
+    requestAnimationFrame(draw);
+  }
 })();
 
 /* =========================================================
@@ -713,3 +733,149 @@ $$(".showcase").forEach((card) => {
   card.addEventListener("mouseleave", () => { hovering = false; start(); });
   new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; start(); }, { threshold: 0.35 }).observe(card);
 });
+
+
+/* =========================================================
+   MOTION
+   Hero entrance, scroll reveals, counters, the typing line,
+   the tracking clock, the ticker and the timeline. The <head>
+   sets html.motion, which hides what will animate in; for
+   reduced motion it is never set and everything shows at once.
+========================================================= */
+
+window.__motion = true;
+
+// Headings rise word by word: each word sits in a clipping span
+$$(".split").forEach((el) => {
+  const words = el.textContent.trim().split(/\s+/);
+  el.textContent = "";
+  words.forEach((word, i) => {
+    const outer = document.createElement("span");
+    outer.className = "w";
+    outer.style.setProperty("--wi", i);
+    const inner = document.createElement("span");
+    inner.textContent = word;
+    outer.appendChild(inner);
+    el.appendChild(outer);
+    if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
+  });
+});
+
+function countUp(els, delay = 0) {
+  els.forEach((el) => {
+    const end = Number(el.dataset.count);
+    if (reduceMotion || !end) { el.textContent = String(end); return; }
+    el.textContent = "0";
+    setTimeout(() => {
+      const t0 = performance.now(), duration = 1400;
+      (function step(now) {
+        const k = Math.min(1, (now - t0) / duration);
+        el.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    }, delay);
+  });
+}
+
+// Hero: each part enters in turn once the fonts are ready (or after 600 ms)
+function enterHero() {
+  $$("[data-enter]").forEach((el, i) => {
+    el.style.setProperty("--d", `${100 + i * 110}ms`);
+    el.classList.add("in");
+  });
+  countUp($$(".hero-stats [data-count]"), 800);
+}
+Promise.race([document.fonts ? document.fonts.ready : null, new Promise((r) => setTimeout(r, 600))]).then(enterHero);
+
+// Everything below the hero enters as it scrolls into view. Parts that
+// arrive together are staggered.
+const revealSelectors = [
+  ".section-tag", ".section-heading h2", ".section-intro", ".project-filters", ".group-head",
+  ".showcase", ".featured-project", ".project-tile", ".archive-row",
+  ".engineering-section h2", ".large-copy", ".stage",
+  ".about-statement p", ".id-card", ".skill-panel", ".timeline-item", ".contact-card", ".contact-main h2",
+];
+const revealed = [...new Set($$(revealSelectors.join(",")))];
+revealed.forEach((el) => { if (!el.classList.contains("split")) el.classList.add("rv"); });
+
+if (reduceMotion || !("IntersectionObserver" in window)) {
+  revealed.forEach((el) => el.classList.add("in"));
+} else {
+  const revealer = new IntersectionObserver((entries) => {
+    let n = 0;
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      el.style.setProperty("--d", `${n++ * 90}ms`);
+      el.classList.add("in");
+      revealer.unobserve(el);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  revealed.forEach((el) => revealer.observe(el));
+}
+
+// The typing line cycles through what the projects do
+const typed = $("#heroTyped");
+if (typed && !reduceMotion) {
+  const phrases = JSON.parse(typed.dataset.phrases);
+  let p = 0, i = phrases[0].length, deleting = true;
+  setTimeout(function tick() {
+    if (deleting) {
+      i--;
+      typed.textContent = phrases[p].slice(0, i);
+      if (i <= 0) { deleting = false; p = (p + 1) % phrases.length; }
+      setTimeout(tick, 26);
+    } else {
+      i++;
+      typed.textContent = phrases[p].slice(0, i);
+      if (i >= phrases[p].length) { deleting = true; setTimeout(tick, 2400); return; }
+      setTimeout(tick, 52);
+    }
+  }, 3600);
+}
+
+// Tracking display clock, in Karachi time
+const hudClock = $("#hudClock");
+if (hudClock) {
+  const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+  const tickClock = () => { hudClock.textContent = fmt.format(new Date()); };
+  tickClock();
+  setInterval(tickClock, 1000);
+}
+
+// Ticker: a second copy of the list makes the loop seamless
+const tickerTrack = $(".ticker-track");
+if (tickerTrack) {
+  [...tickerTrack.children].forEach((li) => {
+    const copy = li.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    tickerTrack.appendChild(copy);
+  });
+}
+
+// Scroll progress bar, and the timeline line filling as you pass it
+const progressBar = $("#scrollProgress");
+const timeline = $(".timeline");
+const markers = $$(".timeline-marker");
+let scrollQueued = false;
+function updateScrollParts() {
+  scrollQueued = false;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  if (progressBar) progressBar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+  if (!timeline) return;
+  const line = window.innerHeight * 0.65;
+  if (reduceMotion) {
+    markers.forEach((m) => m.classList.add("lit"));
+    return;
+  }
+  const r = timeline.getBoundingClientRect();
+  timeline.style.setProperty("--p", Math.min(1, Math.max(0, (line - r.top) / r.height)).toFixed(3));
+  markers.forEach((m) => m.classList.toggle("lit", m.getBoundingClientRect().top < line));
+}
+window.addEventListener("scroll", () => {
+  if (scrollQueued) return;
+  scrollQueued = true;
+  requestAnimationFrame(updateScrollParts);
+}, { passive: true });
+window.addEventListener("resize", updateScrollParts);
+updateScrollParts();
