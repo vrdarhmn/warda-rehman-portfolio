@@ -74,6 +74,7 @@
     study: ["education", "university", "degree"],
     university: ["education", "university"],
     degree: ["education", "university", "degree"],
+    gpa: ["cgpa"],
     certificate: ["certification", "piaic"],
     skill: ["skill", "toolkit"],
     internship: ["internship", "10pearls"],
@@ -134,11 +135,25 @@
     { kind: "greeting", test: /^\s*(hi|hello|hey|hiya|salam|salaam|assalam(u| o)? ?alaikum|aoa|good (morning|afternoon|evening))\b[\s!.,?]*\w{0,12}[\s!.?]*$/i },
     { kind: "thanks", test: /^\s*(thanks|thank you|thx|shukriya|jazakallah)\b/i },
     { kind: "list", test: /\b(what|which|list|show)\b.*\b(projects?|repos|repositories|missions?)\b(?!.*\b(use|uses|using|with|for)\b)|\bwhat (have|has|did) (you|she|warda) (built|made|build|make|worked on|work on)\s*\??\s*$|^\s*(projects?|missions?|portfolio)\s*\??\s*$/i },
+    { kind: "note", id: "note:experience", test: /\b((your|warda'?s|her) (work |job |professional )?(experience|jobs?|career|work history)|(what|how much) (work |professional )?experience|where (does|did|has) (warda|she|you) work(ed)?|current(ly)? (job|role|work)|doublespeed|10 ?pearls)\b(?!.*\b(with|in) \w)/i },
+    { kind: "note", id: "note:education", test: /\bc?gpa\b/i },
+    { kind: "note", id: "note:about", test: /\bwhere (is|are|does|do) (warda|she|you) (live|located|based|from)\b|\bwhere (is|are) (warda|she|you)\s*\??\s*$/i },
+    { kind: "note", id: "note:contact", test: /\b(r[eé]sum[eé]|cv)\b/i },
     { kind: "note", id: "note:contact", test: /\b(contact|(your|warda'?s|her) e-?mail|e-?mail (address|you|warda|her)|hire|hiring|reach (you|her|warda)|get in touch|linkedin|available for|open to (work|opportunities|jobs?|offers?|roles?|internships?)|job offers?|looking for (a )?(job|work|role|internship))\b|\bwhere\b.*\b(code|github|repos?|repositories)\b/i },
     { kind: "note", id: "note:site", test: /\b(how (does|do|did) (this|you|the) ?(bot|assistant|chat|chatbot|site|search|page|mission control)? (work|answer)|are you (an? )?(ai|bot|llm|gpt|chatgpt|claude|human|real|model)|what are you|is this (an? )?(ai|llm|chatgpt|gpt|model))\b/i },
     { kind: "note", id: "note:skills", test: /\b(what|which) (skills|technologies|tools|tech stack|stack)\b(?!.*\bsheet).*\b(you|warda|she)\b|\b(your|warda'?s|her) (skills|skill set|skillset|tech stack|stack|technologies|tools)\b/i },
     { kind: "note", id: "note:about", test: /\b(who (are|is) (you|warda|syeda|she)|about (yourself|warda|her)|tell me about (you|warda|her)|(your|her|warda'?s) (background|bio))\b|^\s*(syeda )?warda( rehman)?\s*\??\s*$/i },
   ];
+
+  // Personal things the notes deliberately don't answer: better a plain no than a quote about something else.
+  const PRIVATE = /\b(salary|pay|ctc|compensation|how old|age|birthday|phone|whats ?app|mobile number|notice period|start date|when can (you|she|warda) (start|join)|married|religion|visa|relocat\w*|years of experience|(languages?|urdu|english) (does|do|can) (warda|she|you) speak|(does|do|can) (warda|she|you) speak)\b/i;
+  // "Does Warda know Kubernetes?", "Did you work at Google?": only the notes about Warda can say.
+  const SUBJECT = "(?:warda|she|you)";
+  const KNOWS = new RegExp(`\\b(?:does|do|can|has|have|is|are) ${SUBJECT} (?:know|use|code in|program in|write|familiar with|good at|experienced? (?:with|in)|worked with|used|any experience (?:with|in)|have (?:any )?experience (?:with|in))\\s+(.+)`, "i");
+  const WORKED = new RegExp(`\\b(?:did|does|has|have|do) ${SUBJECT} (?:ever )?(?:work|worked|intern|interned) (?:at|for|with)\\s+(.+)`, "i");
+  const USING = /\b(?:which|what) (?:projects?|missions?|repos?) (?:use|uses|using|are built with|is built with|run on)\s+(.+)/i;
+  // Urdu script, or Roman Urdu words that aren't English ones
+  const URDU = /[\u0600-\u06ff]|\b(kya|kaise|kaisay|kaun|kahan|kyun|hai|hain|mujhe|batao|bataen|karun|karna|karti|karta|raabta|rabta|aap|apka|apki)\b/i;
 
   function createBot(kb, { minScore = 2.2, minCoverage = 0.4 } = {}) {
     if (EXPANSIONS.size === 0) for (const [word, extras] of Object.entries(EXPAND)) EXPANSIONS.set(stem(word), extras);
@@ -258,6 +273,24 @@
       if (!q) return { kind: "empty" };
 
       const named = detectProject(q);
+      if (URDU.test(q)) return { kind: "urdu" };
+      const worked = q.match(WORKED);
+      if (!named || worked) {
+        if (PRIVATE.test(q)) return { kind: "personal" };
+        const about = (id, what) => {
+          const doc = byId.get(id), want = tokens(what);
+          return doc && want.length && want.every((t) => doc.counts.has(t)) ? answer(doc, queryTerms(what)) : { kind: "personal" };
+        };
+        const knows = q.match(KNOWS), using = q.match(USING);
+        if (knows) return about("note:skills", knows[1]);
+        if (worked) return about("note:experience", worked[1]);
+        if (using) {
+          const want = tokens(using[1]);
+          const hits = want.length ? docs.filter((d) => d.kind === "mission" && want.every((t) => d.counts.has(t))).map((d) => d.project) : [];
+          if (hits.length === 1) return answer(docs.find((d) => d.kind === "mission" && d.project === hits[0]), queryTerms(using[1]));
+          if (hits.length > 1) return { ...listProjects(), projects: listProjects().projects.filter((p) => hits.includes(p.name)), about: using[1].replace(/[?.!\s]+$/, "") };
+        }
+      }
       for (const intent of INTENTS) {
         if (!intent.test.test(q)) continue;
         // "What was your final-year project?" names one project: answer about it, don't list all of them

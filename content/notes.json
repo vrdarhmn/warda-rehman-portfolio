@@ -42,6 +42,24 @@
       "text": "Warda studied for a B.Sc. in Computer Science at Iqra University from 2022 to 2026 and finished with a CGPA of 3.58 out of 4.0. Convocation is in January 2027. Coursework included artificial intelligence, machine learning, computer vision, data structures and algorithms, and embedded systems. In 2025 Warda completed the Cloud Applied Generative AI certification from PIAIC."
     },
     {
+      "id": "experience",
+      "project": "about",
+      "title": "Work experience",
+      "url": "#experience",
+      "keywords": [
+        "experience",
+        "work",
+        "job",
+        "career",
+        "internship",
+        "intern",
+        "10pearls",
+        "doublespeed",
+        "role"
+      ],
+      "text": "At 10Pearls, Warda was an AI and Data Science intern in the SHINE programme (cohort 9) and built PEARLSAQI, an air-quality forecasting pipeline for 12 Pakistani cities with a Flask API and a React dashboard. Since 2025 Warda has been Operations Manager at DoubleSpeed, running social media operations, account management and performance tracking. The final-year project at Iqra University was Reflekt AI, a smart mirror on a Raspberry Pi 5, built with a teammate."
+    },
+    {
       "id": "skills",
       "project": "about",
       "title": "Skills and tools",
@@ -188,6 +206,25 @@
         "score"
       ],
       "text": "sheet-skills comes with a benchmark that generates messy exports from clean tables, so every correct answer is computed from the clean data. On a blind holdout of 12 tasks the skill scripts answered 12 correctly and a careful pandas script answered none. The holdout's task file hash was recorded before it was run."
+    },
+    {
+      "id": "pearlsaqi-accuracy",
+      "project": "pearlsaqi",
+      "title": "How accurate the AQI forecast is",
+      "url": "https://github.com/vrdarhmn/pearlsaqi",
+      "keywords": [
+        "accurate",
+        "accuracy",
+        "aqi",
+        "forecast",
+        "error",
+        "rmse",
+        "mae",
+        "score",
+        "reliable",
+        "good"
+      ],
+      "text": "For the next day, the served XGBoost model is off by 8.8 AQI points on average on held-out data (MAE 8.80, RMSE 13.37, R² 0.913). Days two and three are predicted from the day before, so their error is larger."
     }
   ]
 }

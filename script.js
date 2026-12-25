@@ -499,7 +499,8 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 const header = $("#siteHeader");
 const navLinks = $$(".desktop-nav a");
-const sections = navLinks.map((a) => $(a.getAttribute("href"))).filter(Boolean);
+// every section, not only the linked ones, so a section without a link highlights nothing
+const sections = $$("main section[id]");
 
 function onScroll() {
   header.classList.toggle("scrolled", window.scrollY > 20);
@@ -513,6 +514,21 @@ window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
 /* =========================================================
+   LAYERS: the menu, a project and the palette sit on top of
+   the page. Whatever is behind the top one can't be focused.
+========================================================= */
+
+function syncLayers() {
+  const top = [$("#commandOverlay"), $("#projectModal"), $("#mobileNav")].find((el) => el.classList.contains("open"));
+  for (const el of document.body.children) {
+    if (el.tagName === "SCRIPT") continue;
+    // the menu's own button lives in the header
+    el.inert = !!top && el !== top && !el.contains(top) && !(top.id === "mobileNav" && el === header);
+  }
+  document.body.classList.toggle("locked", !!top);
+}
+
+/* =========================================================
    MOBILE NAV
 ========================================================= */
 
@@ -522,8 +538,10 @@ const mobileNav = $("#mobileNav");
 function setMobileNav(open) {
   mobileNav.classList.toggle("open", open);
   mobileBtn.setAttribute("aria-expanded", String(open));
-  document.body.classList.toggle("locked", open);
+  syncLayers();
 }
+matchMedia("(min-width: 1081px)").addEventListener("change", (e) => { if (e.matches && mobileNav.classList.contains("open")) setMobileNav(false); });
+$$(".brand").forEach((a) => a.addEventListener("click", () => { if (mobileNav.classList.contains("open")) setMobileNav(false); }));
 mobileBtn.addEventListener("click", () => setMobileNav(!mobileNav.classList.contains("open")));
 $$("a", mobileNav).forEach((a) => a.addEventListener("click", () => setMobileNav(false)));
 
@@ -639,17 +657,18 @@ function openProject(id) {
   repo.href = data.repo || "https://github.com/vrdarhmn";
   repo.textContent = data.repo ? "Source code ↗" : "GitHub profile ↗";
 
-  lastFocus = document.activeElement;
+  if (!modal.classList.contains("open")) lastFocus = document.activeElement;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
-  document.body.classList.add("locked");
+  $(".modal-panel", modal).scrollTop = 0;
+  syncLayers();
   $("#modalClose").focus();
 }
 
 function closeProject() {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("locked");
+  syncLayers();
   if (lastFocus) lastFocus.focus();
 }
 
@@ -684,33 +703,42 @@ function visibleCommands() {
 function highlight() {
   const list = visibleCommands();
   commandButtons.forEach((b) => b.classList.remove("selected"));
-  if (list[selected]) list[selected].classList.add("selected");
+  if (list[selected]) { list[selected].classList.add("selected"); if (overlay.classList.contains("open")) list[selected].scrollIntoView({ block: "nearest" }); }
 }
 
+let commandFrom = null;
 function openCommand() {
+  commandFrom = document.activeElement;
   overlay.classList.add("open");
   overlay.setAttribute("aria-hidden", "false");
   commandInput.value = "";
   commandButtons.forEach((b) => (b.style.display = ""));
   selected = 0;
   highlight();
-  setTimeout(() => commandInput.focus(), 50);
+  syncLayers();
+  commandInput.focus();
 }
 
 function closeCommand() {
+  if (!overlay.classList.contains("open")) return;
   overlay.classList.remove("open");
   overlay.setAttribute("aria-hidden", "true");
+  syncLayers();
+  if (commandFrom && document.contains(commandFrom)) commandFrom.focus({ preventScroll: true });
 }
 
 function runCommand(btn) {
   const cmd = btn.dataset.command;
   closeCommand();
+  if (modal.classList.contains("open")) closeProject();
+  if (mobileNav.classList.contains("open")) setMobileNav(false);
   if (cmd === "email") window.location.href = `mailto:${EMAIL}`;
   else if (cmd === "github") window.open("https://github.com/vrdarhmn", "_blank", "noopener");
   else if (cmd === "ask") window.openMissionChat?.();
   else $(cmd)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
 }
 
+if (/Mac|iPhone|iPad/.test(navigator.platform)) $("#commandButton").textContent = "⌘K";
 $("#commandButton").addEventListener("click", openCommand);
 $$("[data-close-command]").forEach((el) => el.addEventListener("click", closeCommand));
 commandButtons.forEach((btn) => btn.addEventListener("click", () => runCommand(btn)));
@@ -728,24 +756,28 @@ commandInput.addEventListener("keydown", (e) => {
   const list = visibleCommands();
   if (e.key === "ArrowDown") { e.preventDefault(); selected = (selected + 1) % Math.max(list.length, 1); highlight(); }
   if (e.key === "ArrowUp") { e.preventDefault(); selected = (selected - 1 + list.length) % Math.max(list.length, 1); highlight(); }
+  // without this, the same key press also clicks whatever gets the focus back
+  if (e.key === "Enter") e.preventDefault();
   if (e.key === "Enter" && list[selected]) runCommand(list[selected]);
   // Typed something that isn't a command: ask mission control instead.
   else if (e.key === "Enter" && commandInput.value.trim() && window.openMissionChat) {
     const question = commandInput.value.trim();
     closeCommand();
+    if (modal.classList.contains("open")) closeProject();
     window.openMissionChat(question);
   }
 });
 
 document.addEventListener("keydown", (e) => {
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+  if ((e.metaKey || e.ctrlKey) && (e.key.toLowerCase() === "k" || (e.code === "KeyK" && !/^[a-z]$/i.test(e.key)))) {
     e.preventDefault();
     overlay.classList.contains("open") ? closeCommand() : openCommand();
   }
   if (e.key === "Escape") {
-    closeCommand();
-    if (modal.classList.contains("open")) closeProject();
-    if (mobileNav.classList.contains("open")) setMobileNav(false);
+    // one press closes one layer, the top one
+    if (overlay.classList.contains("open")) closeCommand();
+    else if (modal.classList.contains("open")) closeProject();
+    else if (mobileNav.classList.contains("open")) { setMobileNav(false); mobileBtn.focus(); }
   }
 });
 

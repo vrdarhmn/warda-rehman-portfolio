@@ -180,3 +180,21 @@ test("README parsing skips code blocks and tables of contents, and turns tables 
   ]);
   assert.equal(anchor("Why it's built this way"), "why-its-built-this-way");
 });
+
+test("answers a recruiter's questions about Warda from the notes, and declines the rest", () => {
+  const cases = {
+    "What experience does she have?": "note:experience", "What is Warda's work experience?": "note:experience", "Did Warda work at 10Pearls?": "note:experience",
+    "Tell me about DoubleSpeed": "note:experience", "What is Warda's GPA?": "note:education", "Where is Warda located?": "note:about", "Can I see the resume?": "note:contact",
+    "Does Warda know Python?": "note:skills", "How accurate is the AQI forecast?": "note:pearlsaqi-accuracy",
+  };
+  for (const [q, id] of Object.entries(cases)) assert.equal(bot.ask(q).source?.id, id, q);
+  for (const q of ["Did Warda work at Google?", "Does Warda know Kubernetes?", "Does Warda know Rust?", "What is Warda's phone number?", "Salary expectation?", "How old is Warda?", "What is your notice period?", "Does Warda speak Urdu?"]) assert.equal(bot.ask(q).kind, "personal", q);
+  for (const q of ["warda se rabta kaise karun?", "\u0648\u0631\u062f\u06c1 \u06a9\u0648\u0646 \u06c1\u06d2"]) assert.equal(bot.ask(q).kind, "urdu", q);
+  assert.equal(bot.ask("Which projects use MCP?").source.id, "mission:ci-doctor-mcp");
+  const python = bot.ask("Which projects use Python?");
+  assert.equal(python.kind, "list"); assert.ok(python.projects.length > 1 && python.projects.length < 16);
+});
+
+test("the notes in the knowledge base match content/notes.json", () => {
+  for (const n of json("../content/notes.json").notes) assert.ok(kb.docs.some((d) => d.id === `note:${n.id}` && d.text === n.text), `${n.id}: run npm run kb`);
+});

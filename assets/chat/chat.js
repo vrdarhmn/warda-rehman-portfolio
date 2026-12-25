@@ -126,7 +126,7 @@
       }
       case "list":
         return [
-          el("p", {}, `There are ${answer.projects.length} missions on this page. Open one:`),
+          el("p", {}, answer.about ? `${answer.projects.length} missions mention ${answer.about}. Open one:` : `There are ${answer.projects.length} missions on this page. Open one:`),
           el(
             "ul",
             { class: "chat-list" },
@@ -140,6 +140,10 @@
           el("p", {}, "Hello. Ask about any of my projects, for example:"),
           suggestions(["How accurate is the AQI forecast?", "Does the support bot understand Roman Urdu?"]),
         ];
+      case "urdu":
+        return [el("p", { lang: "ur-Latn" }, "Jawab sirf English mein milega."), el("p", {}, "I can only answer in English for now. Ask again in English, or ", inPage("#contact", "write to Warda"), ".")];
+      case "personal":
+        return [el("p", {}, "That isn't in my notes, and I don't guess about people. ", inPage("#contact", "Ask Warda directly"), ".")];
       case "thanks":
         return [el("p", {}, "You're welcome. Ask another question any time.")];
       default: {
@@ -165,7 +169,7 @@
     }
     input.value = "";
     suggest.hidden = true;
-    addMessage("you", el("p", {}, q));
+    addMessage("you", el("p", { dir: "auto" }, q));
     const pending = addMessage("bot pending", el("p", { class: "chat-typing" }, el("i"), el("i"), el("i"), el("span", { class: "sr-only" }, "Searching")));
     try {
       const bot = await loadBot();

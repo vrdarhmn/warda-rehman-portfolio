@@ -80,7 +80,7 @@
   }
 
   async function getJSON(url) {
-    const res = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+    const res = await fetch(url, { headers: { Accept: "application/vnd.github+json" }, signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined });
     if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
     return res.json();
   }
@@ -92,7 +92,8 @@
       const list = await getJSON(`${API}/users/${OWNER}/repos?per_page=100&sort=pushed`);
       const repos = {};
       for (const r of list) repos[r.name.toLowerCase()] = { pushed: r.pushed_at, name: r.name, url: r.html_url, fork: r.fork };
-      const runs = {};
+      // start from the last known runs, so one refused call doesn't wipe a good status
+      const runs = { ...(cached && cached.data && cached.data.runs) };
       const withWorkflow = Object.values(projects).filter((p) => p.gh && p.gh.workflow);
       await Promise.all(withWorkflow.map(async ({ gh }) => {
         try {

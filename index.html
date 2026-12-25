@@ -33,7 +33,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='13' fill='%23e9edf3'/%3E%3Cellipse cx='32' cy='32' rx='28' ry='8' fill='none' stroke='%23e2b45c' stroke-width='3.5' transform='rotate(-20 32 32)'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="style.css?v=25" />
   <script>
     // Hide what will animate in before the first paint. If script.js never
@@ -103,7 +104,7 @@
 
     <div class="header-actions">
       <button class="sfx-toggle" id="sfxToggle" type="button" aria-pressed="false"><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="sfx-label">Sound off</span></button>
-      <button class="command-button" id="commandButton" aria-label="Open command menu">⌘K</button>
+      <button class="command-button" id="commandButton" aria-label="Open command menu">Ctrl K</button>
       <a class="header-cv" href="Syeda-Warda-Rehman-CV.pdf" download aria-label="Download my CV as a PDF">CV <span aria-hidden="true">↓</span></a>
       <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     </div>
@@ -905,7 +906,7 @@
             <h2 class="split">Play</h2>
             <p class="section-tag"><span>07</span>Dark Relay<i></i></p>
           </div>
-          <p class="section-intro">A solar storm took eight stations off the network. Each one runs a project I built. Fly out and bring them back.</p>
+          <p class="section-intro">A solar storm took eight stations off the network. Each one runs a project I built. Fly out and bring them back. Short on time? Try ci-doctor: you read the log and shoot the step that broke.</p>
         </div>
         <div class="relay" id="game" data-mode="title">
           <canvas id="gameCanvas" tabindex="0" role="application" aria-roledescription="game" aria-label="Dark Relay, a space flight game. Steer with the arrow keys, hold Space to shoot, hold Shift to boost, P to pause." aria-describedby="gameSay"></canvas>
@@ -913,6 +914,7 @@
           <div class="relay-hud" id="gameHud" hidden>
             <div class="relay-score"><b id="gameScore">0</b><span id="gameMult">×1</span></div>
             <div class="relay-progress" id="gameProgress"><span id="gameGoal">PEARLSAQI</span><i></i></div>
+            <p class="relay-log-line" id="gameLog"></p>
             <div class="relay-gauges">
               <div class="relay-shield" id="gameShield" role="img" aria-label="Shield 4 of 4"></div>
               <div class="relay-energy" id="gameEnergy"><span>Boost</span><i></i></div>
@@ -1085,7 +1087,7 @@
     <div class="command-backdrop" data-close-command></div>
     <div class="command-panel" role="dialog" aria-modal="true" aria-label="Command menu">
       <div class="command-search">
-        <span>⌘</span>
+        <span aria-hidden="true">›</span>
         <input id="commandInput" type="text" placeholder="Navigate the system..." autocomplete="off" />
         <kbd>ESC</kbd>
       </div>
@@ -1107,7 +1109,7 @@
   </div>
 
   <!-- ============ MISSION CONTROL (chat) ============ -->
-  <button class="chat-launcher" id="chatLauncher" aria-label="Ask mission control" aria-controls="chatPanel" aria-expanded="false" data-kb="assets/chat/kb.js?v=3" hidden>
+  <button class="chat-launcher" id="chatLauncher" aria-label="Ask mission control" aria-controls="chatPanel" aria-expanded="false" data-kb="assets/chat/kb.js?v=4" hidden>
     <span class="chat-launcher-orb" aria-hidden="true"><i></i></span>
     <span class="chat-launcher-text">Ask mission control</span>
   </button>
@@ -1153,10 +1155,10 @@
 
   <script src="script.js?v=23"></script>
   <script src="assets/planets.js?v=2"></script>
-  <script src="assets/telemetry.js?v=3"></script>
-  <script src="assets/chat/bot.js?v=1"></script>
-  <script src="assets/chat/chat.js?v=1"></script>
-  <script src="assets/game.js?v=8"></script>
-  <script src="assets/game-view.js?v=1"></script>
+  <script src="assets/telemetry.js?v=4"></script>
+  <script src="assets/chat/bot.js?v=2"></script>
+  <script src="assets/chat/chat.js?v=2"></script>
+  <script src="assets/game.js?v=9"></script>
+  <script src="assets/game-view.js?v=2"></script>
 </body>
 </html>

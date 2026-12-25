@@ -5,7 +5,7 @@
    station by hand. What stands in the way comes from what
    the project does: smog for the air-quality forecaster,
    gates with and without a source for the one that cites,
-   a wall with one failing panel for the build doctor.
+   a build log to read for the build doctor.
 
    This file is only rules and numbers: no drawing, no clock,
    no randomness that isn't seeded. assets/game-view.js draws
@@ -41,7 +41,7 @@
       project: "flycompare", station: "FlyCompare", name: "Fare gates", length: 1750,
       goal: "Chain the gates. Each one charges your booster.",
       why: "This station watches flight prices and tells people when to go.",
-      say: [[0.02, "Fare gates ahead. Hit them in a row and your booster fills up."], [0.22, "Booster's charged. Boosting smashes straight through small rocks."], [0.7, "Keep the chain going, WREN."]],
+      say: [[0.02, "Fare gates ahead. Hit them in a row and your booster fills up."], [0.22, "Booster's charged. Hold Shift to smash straight through small rocks."], [0.7, "Keep the chain going, WREN."]],
       log: ["Compares real flight fares and emails you when a trip gets cheaper.", "Every price on screen is labelled with its source. Nothing is invented.", "A fare model trained on 3.3 million fare observations, and about 200 backend tests on every push."],
     },
     {
@@ -52,10 +52,10 @@
       log: ["Answers questions only from your documents and cites the exact sentences it used.", "When the documents don't cover a question, it says it can't answer instead of guessing.", "58 golden questions run in CI, and the build fails if retrieval or answers get worse."],
     },
     {
-      project: "ci-doctor-mcp", station: "ci-doctor", name: "Broken build", length: 1800,
-      goal: "Find the one failing panel, shoot it out, fly through.",
+      project: "ci-doctor-mcp", station: "ci-doctor", name: "Broken build", length: 2000,
+      goal: "Read the log. Shoot out the step that broke, then fly through it.",
       why: "This station reads a failed build and finds the step that broke it.",
-      say: [[0.02, "A wall of checks, and one of them is failing. Shoot that one."], [0.45, "Careful, some of these failures are flaky. They move."], [0.8, "One more build and you're through."]],
+      say: [[0.02, "Each wall is a build that failed. The log tells you which step broke. Hold your guns on that one."], [0.56, "Some failures aren't real. If it passes when it runs again, it's flaky."], [0.75, "One more build and you're through."]],
       log: ["An MCP server that answers \u201cwhy did this build fail?\u201d for GitHub Actions.", "It reads the job logs, finds the failing step and tests, and says whether a failure looks flaky.", "Every tool is read-only, and secrets are redacted from logs before a model sees them."],
     },
     {
@@ -81,13 +81,25 @@
     },
     {
       project: "reflekt-ai", station: "Reflekt", name: "The mirror", length: 99999, boss: true,
-      goal: "It mirrors every move you make. Cross the middle to hit it.",
+      goal: "It mirrors every move you make. Follow the mirror line to hit it.",
       why: "This station is a smart mirror, and the storm got into the reflection.",
       say: [[0, "Something's out there, and it's flying exactly like you."]],
       log: ["A smart mirror you control with hand gestures. My final-year project.", "It counts your reps and checks your form from 33 pose points.", "Everything runs on a Raspberry Pi 5, and no photos or personal data leave the mirror."],
     },
   ];
   const TRUE_LABELS = ["page 4", "section 2.1", "page 12", "table 3", "line 88", "appendix B"];
+  // Failed builds for the ci-doctor sector: a log line, the step that broke, and two that didn't.
+  const BUILDS = [
+    { log: "3 of 42 tests failed", bad: "tests", ok: ["install", "deploy"] },
+    { log: "No package named \u201creact\u201d", bad: "install", ok: ["tests", "deploy"] },
+    { log: "Server refused the new version", bad: "deploy", ok: ["install", "lint"] },
+    { log: "Unused variable on line 12", bad: "lint", ok: ["deploy", "install"] },
+    { log: "Expected 4, got 5", bad: "tests", ok: ["lint", "install"] },
+    { log: "Timed out, then passed on a re-run", bad: "flaky", ok: ["tests", "deploy"] },
+    { log: "Could not download pandas", bad: "install", ok: ["flaky", "tests"] },
+    { log: "Failed once in 20 identical runs", bad: "flaky", ok: ["lint", "tests"] },
+  ];
+  const PANEL_HP = 7;             // about a second of steady fire, so trying every panel takes too long
   const FALSE_LABELS = ["trust me", "probably", "I think so", "no source", "everyone knows", "just a guess", "sounds right"];
 
   function rng(seed) {
@@ -100,6 +112,8 @@
   function path(i, z) {
     return { x: 5 * Math.sin(z / 165 + i * 1.3) + 1.6 * Math.sin(z / 61 + i), y: 2.6 * Math.sin(z / 118 + i * 0.7) };
   }
+
+  function shuffle(list, R) { const a = list.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(R() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
 
   /** Everything in a sector, in order of distance. The same every time. */
   function build(i) {
@@ -127,21 +141,22 @@
     }
     if (i === 2) {
       let n = 0;
-      for (let z = 200; z < end; z += 168, n++) {
+      for (let z = 340; z < end; z += 168, n++) {
         const pick = Math.floor(R() * 3), labels = [];
-        const lies = FALSE_LABELS.slice().sort(() => R() - 0.5);
+        const lies = shuffle(FALSE_LABELS, R);
         for (let h = 0; h < 3; h++) labels.push(h === pick ? TRUE_LABELS[n % TRUE_LABELS.length] : lies[h]);
         out.push({ k: "source", x: 0, y: 0, z, pick, labels });
         for (let q = 0; q < 4; q++) rock(z + 45 + q * 22, 0.9 + R() * 1.1);
       }
     }
     if (i === 3) {
-      let n = 0;
-      for (let z = 190; z < end; z += 158, n++) {
-        const cells = [6, 7, 8, 1, 2, 3, 11, 12, 13];
-        out.push({ k: "wall", x: 0, y: 0, z, bad: cells[Math.floor(R() * cells.length)], alt: cells[Math.floor(R() * cells.length)], flaky: n >= 4, hp: 2, open: false });
-        for (let q = 0; q < 3; q++) rock(z + 45 + q * 24, 0.9 + R() * 0.9);
-      }
+      BUILDS.forEach((B, n) => {
+        const z = 330 + n * 190, order = shuffle([B.bad, ...B.ok], R);
+        // the panels spread off the middle row once the idea has landed
+        const steps = order.map((name, k) => ({ name, cell: 5 + k * 2 + (n < 3 ? 0 : (Math.floor(R() * 3) - 1) * 5), hp: PANEL_HP }));
+        out.push({ k: "wall", x: 0, y: 0, z, log: B.log, steps, bad: steps.find((q) => q.name === B.bad).cell, open: false });
+        for (let q = 0; q < 2; q++) rock(z + 42 + q * 22, 0.9 + R() * 0.8);
+      });
     }
     if (i === 4) {
       field(120, end, 34, 0.15);
@@ -158,8 +173,15 @@
       for (let z = 260; z < end; z += 60) out.push({ k: "rock", x: 0, y: 0, cx: 0, cy: 0, orb: 5 + R() * 3, w: 0.8 + R() * 0.5, rot: R() * TAU, z, r: 1.2, hp: 1, spin: 0.5, v: 1, swirl: true });
       for (let z = 100; z < end; z += 140) lights(z, 8);
     }
-    core(0, L * 0.38); core(1, L * 0.74);
-    out.push({ k: "cell", ...path(i, L * 0.52), z: L * 0.52 });
+    // iron rocks: too hard to shoot, and always in the middle, so holding fire and hoping doesn't work
+    if (i === 0 || i === 1 || i === 5 || i === 6) {
+      // at the black hole a ship left alone drifts to the edges, so they wait there too
+      for (const x of i === 6 ? [0, -7.5, 7.5] : [0]) for (let z = 200 + Math.abs(x) * 4, last = 0; z < end; z += 5) { const p = path(i, z); if (z - last >= 90 && Math.hypot(p.x - x, p.y) > 5) { last = z; out.push({ k: "rock", iron: true, x, y: 0, z, r: 2.4, hp: 99, rot: R() * TAU, spin: 0.3, v: 2 }); } }
+    }
+    // cores and the shield cell sit between walls, never in front of one
+    const [c0, c1, sc] = i === 2 ? [760, 1432, 930] : i === 3 ? [805, 1565, 995] : [L * 0.38, L * 0.74, L * 0.52];
+    core(0, c0); core(1, c1);
+    out.push({ k: "cell", ...path(i, sc), z: sc });
     // nothing solid right on top of a data core
     const cores = out.filter((o) => o.k === "core");
     return out
@@ -186,7 +208,6 @@
     if (s.shield <= 0) { s.status = "lost"; emit(s, "lost", s); }
     return true;
   }
-  const badCell = (o, t) => (o.flaky && !o.open && o.hp > 1 ? (Math.floor(t / 1.3) % 2 ? o.alt : o.bad) : o.bad);
   const cellAt = (x, y) => { const c = Math.floor((x + PW * 2.5) / PW), r = Math.floor((y + PH * 1.5) / PH); return c < 0 || c > 4 || r < 0 || r > 2 ? -1 : r * 5 + c; };
   const cellPos = (n) => ({ x: ((n % 5) - 2) * PW, y: (Math.floor(n / 5) - 1) * PH });
 
@@ -207,7 +228,8 @@
     let dx, dy;
     if (input.tx !== undefined) { dx = clamp((input.tx - s.x) * 8, -24, 24); dy = clamp((input.ty - s.y) * 8, -20, 20); }
     else { dx = (input.ax || 0) * 19; dy = (input.ay || 0) * 15; }
-    s.pull = s.i === 6 ? 8 * Math.sin(s.t * 0.62) * Math.min(1, s.t / 3) : 0;
+    // a mouse or a finger holds its own position, so the pull has to be stronger to be felt
+    s.pull = s.i === 6 ? (input.tx !== undefined ? 24 : 8) * Math.sin(s.t * 0.62) * Math.min(1, s.t / 3) : 0;
     s.vx += (dx + s.pull - s.vx) * Math.min(1, dt * 9);
     s.vy += (dy - s.vy) * Math.min(1, dt * 9);
     s.x = clamp(s.x + s.vx * dt, -BX, BX);
@@ -221,7 +243,7 @@
       let aim = null, near = 1e9;
       if (!S.boss) for (const o of s.objs) {
         const d = o.z - s.z;
-        if (o.dead || d < 6 || d > 85 || !(o.k === "drone" || (o.k === "rock" && o.hp < 9))) continue;
+        if (o.dead || d < 6 || d > 85 || !((o.k === "drone" && o.born) || (o.k === "rock" && o.hp < 9))) continue;
         const off = Math.hypot(o.x - s.x, o.y - s.y);
         if (off < 2.4 + (o.k === "drone" ? 1.6 : 0) && d < near) { near = d; aim = o; }
       }
@@ -246,7 +268,7 @@
 
       if (o.k === "rock") {
         for (const q of s.shots) if (q.life > 0 && q.z > o.z - o.r && q.pz < o.z + o.r && Math.hypot(q.x - o.x, q.y - o.y) < o.r + 0.4) {
-          q.life = 0; o.hp -= 1; emit(s, "chip", { x: q.x, y: q.y, z: o.z - o.r });
+          q.life = 0; o.hp -= 1; emit(s, o.iron ? "tink" : "chip", { x: q.x, y: q.y, z: o.z - o.r });
           if (o.hp <= 0) { o.dead = true; points(s, 25); s.chain += 1; emit(s, "boom", o, { r: o.r }); }
         }
         if (!o.dead && Math.hypot(off, d) < o.r + SHIP_R) {
@@ -260,7 +282,7 @@
       } else if (o.k === "core") {
         if (Math.abs(d) < 1.8 && off < 2.2) { o.dead = true; s.got |= 1 << o.n; points(s, 250); emit(s, "core", o, { n: o.n }); }
       } else if (o.k === "cell") {
-        if (Math.abs(d) < 1.8 && off < 2.2) { o.dead = true; s.shield = Math.min(s.max, s.shield + 1); emit(s, "cell", o); }
+        if (Math.abs(d) < 1.8 && off < 2.2) { const full = s.shield >= s.max; o.dead = true; if (full) points(s, 100); else s.shield += 1; emit(s, "cell", o, { full }); }
       } else if (o.k === "gate") {
         if (crossed) {
           if (off < o.r) { o.hit = true; s.run = (s.run || 0) + 1; s.chain += 2; s.energy = Math.min(100, s.energy + 14); points(s, 50 + 10 * Math.min(10, s.run)); emit(s, "gate", o, { run: s.run }); }
@@ -275,20 +297,22 @@
           else { emit(s, "wrong", { x: s.x, y: s.y, z: o.z }, { label: h < 0 ? "" : o.labels[h] }); damage(s, "source"); }
         }
       } else if (o.k === "wall") {
-        const bad = badCell(o, s.t);
         for (const q of s.shots) if (q.life > 0 && q.pz < o.z && q.z >= o.z) {
           const c = cellAt(q.x, q.y);
-          if (c < 0 || (o.open && c === bad)) continue;
+          if (c < 0 || (o.open && c === o.bad)) continue;
           q.life = 0;
-          if (c === bad) {
-            if (o.hp === 2) o.bad = bad;     // once hit, a flaky failure stays put
-            o.hp -= 1;
-            if (o.hp <= 0) { o.open = true; s.chain += 4; points(s, 150); const p = cellPos(bad); emit(s, "fixed", { x: p.x, y: p.y, z: o.z }); }
-          } else emit(s, "tink", { x: q.x, y: q.y, z: o.z });
+          const step = o.steps.find((p) => p.cell === c), at = { x: q.x, y: q.y, z: o.z };
+          if (!step || step.hp <= 0) { emit(s, "tink", at); continue; }
+          // every step looks the same until it has been checked; only reading the log tells them apart
+          step.hp -= 1; emit(s, "chip", at);
+          if (step.hp > 0) continue;
+          const p = cellPos(c);
+          if (c === o.bad) { o.open = true; s.chain += 4; points(s, 150); emit(s, "fixed", { x: p.x, y: p.y, z: o.z }); }
+          else emit(s, "passed", { x: p.x, y: p.y, z: o.z }, { step: step.name });
         }
         if (crossed) {
           if (o.open && cellAt(s.x, s.y) === o.bad) { s.energy = Math.min(100, s.energy + 18); }
-          else { o.broken = cellAt(s.x, s.y); emit(s, "boom", { x: s.x, y: s.y, z: o.z }, { r: 2 }); damage(s, "wall"); }
+          else { o.broken = cellAt(s.x, s.y); emit(s, "boom", { x: s.x, y: s.y, z: o.z }, { r: 2 }); if (damage(s, "wall")) emit(s, "misread", s, { log: o.log, step: o.steps.find((p) => p.cell === o.bad).name, open: o.open }); }
         }
       } else if (o.k === "drone") {
         if (d > 52 && !o.born) continue;
@@ -323,28 +347,29 @@
     return s.status;
   }
 
-  /** The Echo: it sits where a mirror would put you, so you only line up with it near the middle. */
+  /** The Echo: it sits where a mirror would put you, and the mirror itself swings from side to side. */
+  const mirror = (s) => 3 * Math.sin(s.t * 0.7);
   const ECHO_HP = 30;
   function boss(s, dt) {
     if (!s.boss) {
       if (s.t < 2.2) return;
-      s.boss = { x: -s.x, y: s.y, z: s.z + 90, hp: ECHO_HP, cool: 2.4, burst: 0, stage: 0, rockIn: 3, mercy: 14, drop: 0, hot: false };
+      s.boss = { x: 2 * mirror(s) - s.x, y: s.y, z: s.z + 90, hp: ECHO_HP, cool: 2.4, burst: 0, stage: 0, rockIn: 3, mercy: 14, hot: false };
       emit(s, "echo", s.boss);
     }
     const b = s.boss;
     if (b.hp <= 0) return;
-    b.x += (-s.x - b.x) * Math.min(1, dt * 11);
+    b.x += (2 * mirror(s) - s.x - b.x) * Math.min(1, dt * 11);
     b.y += (s.y - b.y) * Math.min(1, dt * 11);
     b.z += (s.z + 34 - b.z) * Math.min(1, dt * 3) + s.speed * dt;
     b.flash = Math.max(0, (b.flash || 0) - dt);
     for (const q of s.shots) if (q.life > 0 && q.z > b.z - 2 && q.pz < b.z + 2 && Math.hypot(q.x - b.x, q.y - b.y) < 1.7) {
       q.life = 0; b.hp -= 1; b.flash = 0.12; points(s, 20); s.chain += 1; emit(s, "chip", b);
       const stage = b.hp <= 10 ? 2 : b.hp <= 20 ? 1 : 0;
-      if (stage > b.stage) { b.stage = stage; b.drop = stage; emit(s, "stage", b, { stage }); }
-      if (b.hp <= 0) { emit(s, "boom", b, { r: 4, foe: true }); emit(s, "echodown", b); points(s, 1000); s.foes = []; s.objs = s.objs.filter((o) => o.k === "core"); s.length = s.z + 210; return; }
+      if (stage > b.stage) { b.stage = stage; emit(s, "stage", b, { stage }); }
+      if (b.hp <= 0) { emit(s, "boom", b, { r: 4, foe: true }); emit(s, "echodown", b); points(s, 1000); s.foes = []; s.objs = s.objs.filter((o) => o.k === "core"); s.length = s.z + 210; dropCores(s, b, 120); return; }
     }
     // each stage it loses, it drops one of the station's cores; a missed one comes round again
-    if (b.drop) { s.objs.push({ k: "core", n: b.drop - 1, x: b.drop === 1 ? 4.5 : -4.5, y: 0, z: s.z + 120 }); b.drop = 0; }
+    dropCores(s, b, 120);
     b.cool -= dt;
     b.hot = b.cool < 0.4;
     if (b.cool <= 0) {
@@ -365,6 +390,10 @@
     if (b.mercy <= 0) { b.mercy = 18; s.objs.push({ k: "cell", x: 0, y: 0, z: s.z + 150 }); }
   }
 
+  function dropCores(s, b, ahead) {
+    for (let n = 0; n < b.stage; n++) if (!(s.got & (1 << n)) && !s.objs.some((o) => o.k === "core" && !o.dead && o.n === n && o.z > s.z - 2)) s.objs.push({ k: "core", n, x: n ? -4.5 : 4.5, y: 0, z: s.z + ahead + n * 20 });
+  }
+
   /** Flies a sector on its own: behind the title screen, and in the tests. */
   function pilot(s) {
     let tx, ty;
@@ -376,12 +405,12 @@
       const d = o.z - s.z;
       if (d < 0 || d > 95) continue;
       if (o.k === "source") { want = { x: HOLES[o.pick], y: 0 }; break; }
-      if (o.k === "wall") { want = cellPos(badCell(o, s.t)); break; }
+      if (o.k === "wall") { want = cellPos(o.bad); break; }
       if ((o.k === "core" || o.k === "cell") && d < 60) { want = o; break; }
       if (o.k === "gate" && d < 50) { want = o; break; }
     }
     if (want) { tx = want.x; ty = want.y; }
-    if (s.boss && s.boss.hp > 0 && !want) { tx = Math.sin(s.t * 2.1) * 3.2; ty = Math.sin(s.t * 1.3) * 3; }
+    if (s.boss && s.boss.hp > 0 && !want) { tx = mirror(s) + Math.sin(s.t * 2.7) * 0.6; ty = Math.sin(s.t * 1.7) * 3; }
     if (s.i === 4 && !want) { tx = Math.sin(s.t * 1.9) * 6; ty = Math.cos(s.t * 1.4) * 3; }
     // steer around whatever is about to hit
     for (const o of s.objs) {
@@ -395,7 +424,7 @@
   }
 
   const stars = (got) => 1 + (got & 1) + ((got >> 1) & 1);
-  const api = { BX, BY, SPEED, BOOST, SHIP_R, SHIELD, DT, HOLES, HOLE_R, PW, PH, ECHO_HP, SECTORS, path, build, newState, step, pilot, mult, badCell, cellAt, cellPos, stars };
+  const api = { BX, BY, SPEED, BOOST, SHIP_R, SHIELD, DT, HOLES, HOLE_R, PW, PH, ECHO_HP, SECTORS, path, build, newState, step, pilot, mult, mirror, BUILDS, PANEL_HP, cellAt, cellPos, stars };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.DarkRelay = api;
 })(typeof window !== "undefined" ? window : globalThis);

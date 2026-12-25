@@ -3688,6 +3688,25 @@ window.MISSION_KB = {
    ]
   },
   {
+   "id": "note:experience",
+   "kind": "note",
+   "project": "about",
+   "title": "Work experience",
+   "url": "#experience",
+   "text": "At 10Pearls, Warda was an AI and Data Science intern in the SHINE programme (cohort 9) and built PEARLSAQI, an air-quality forecasting pipeline for 12 Pakistani cities with a Flask API and a React dashboard. Since 2025 Warda has been Operations Manager at DoubleSpeed, running social media operations, account management and performance tracking. The final-year project at Iqra University was Reflekt AI, a smart mirror on a Raspberry Pi 5, built with a teammate.",
+   "keywords": [
+    "experience",
+    "work",
+    "job",
+    "career",
+    "internship",
+    "intern",
+    "10pearls",
+    "doublespeed",
+    "role"
+   ]
+  },
+  {
    "id": "note:skills",
    "kind": "note",
    "project": "about",
@@ -3841,6 +3860,26 @@ window.MISSION_KB = {
     "results",
     "accuracy",
     "score"
+   ]
+  },
+  {
+   "id": "note:pearlsaqi-accuracy",
+   "kind": "note",
+   "project": "pearlsaqi",
+   "title": "How accurate the AQI forecast is",
+   "url": "https://github.com/vrdarhmn/pearlsaqi",
+   "text": "For the next day, the served XGBoost model is off by 8.8 AQI points on average on held-out data (MAE 8.80, RMSE 13.37, R² 0.913). Days two and three are predicted from the day before, so their error is larger.",
+   "keywords": [
+    "accurate",
+    "accuracy",
+    "aqi",
+    "forecast",
+    "error",
+    "rmse",
+    "mae",
+    "score",
+    "reliable",
+    "good"
    ]
   }
  ]
