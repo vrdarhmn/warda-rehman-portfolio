@@ -188,6 +188,11 @@ test("answers a recruiter's questions about Warda from the notes, and declines t
     "Does Warda know Python?": "note:skills", "How accurate is the AQI forecast?": "note:pearlsaqi-accuracy",
   };
   for (const [q, id] of Object.entries(cases)) assert.equal(bot.ask(q).source?.id, id, q);
+  for (const q of ["When was the 10Pearls internship?", "How long was your internship?", "When did you start at DoubleSpeed?"]) {
+    const reply = bot.ask(q);
+    assert.equal(reply.source?.id, "note:experience", q);
+    assert.match(reply.quote.map((s) => s.text).join(" "), /July to October 2026|September 2025/, q);
+  }
   for (const q of ["Did Warda work at Google?", "Does Warda know Kubernetes?", "Does Warda know Rust?", "What is Warda's phone number?", "Salary expectation?", "How old is Warda?", "What is your notice period?", "Does Warda speak Urdu?"]) assert.equal(bot.ask(q).kind, "personal", q);
   for (const q of ["warda se rabta kaise karun?", "\u0648\u0631\u062f\u06c1 \u06a9\u0648\u0646 \u06c1\u06d2"]) assert.equal(bot.ask(q).kind, "urdu", q);
   assert.equal(bot.ask("Which projects use MCP?").source.id, "mission:ci-doctor-mcp");

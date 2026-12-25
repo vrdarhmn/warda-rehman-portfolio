@@ -1731,7 +1731,7 @@ window.MISSION_KB = {
     "Pi",
     "5"
    ],
-   "text": "My final-year project, built with my teammate Sajjad. A camera behind a two-way mirror watches your hand, face and body, and the screen behind the glass gives you a skin analysis, a workout coach that counts your reps and checks your form, a personal diet plan and a progress dashboard for each person who uses it. Everything runs on a Raspberry Pi 5, and no photos or personal data leave the mirror.\nHand-gesture cursor with MediaPipe Hands: point to move, a V-sign to click, a fist to go back.\nSkin analysis on the skin only, with eyes, brows, lips and hair masked out using Face Mesh.\nRep counting and form warnings for squats, push-ups, curls and shoulder press from 33 pose points.\nDiet plans from the Mifflin-St Jeor formula, adjusted for each person's goal.\nProfiles made with an on-screen keyboard, and a guest mode that saves nothing.\n107 automatic tests, including a click-through of every screen with no camera.\nTechnologies: Python, MediaPipe, OpenCV, pygame, Raspberry Pi 5."
+   "text": "My final-year project, built in a team. A camera behind a two-way mirror watches your hand, face and body, and the screen behind the glass gives you a skin analysis, a workout coach that counts your reps and checks your form, a personal diet plan and a progress dashboard for each person who uses it. Everything runs on a Raspberry Pi 5, and no photos or personal data leave the mirror.\nHand-gesture cursor with MediaPipe Hands: point to move, a V-sign to click, a fist to go back.\nSkin analysis on the skin only, with eyes, brows, lips and hair masked out using Face Mesh.\nRep counting and form warnings for squats, push-ups, curls and shoulder press from 33 pose points.\nDiet plans from the Mifflin-St Jeor formula, adjusted for each person's goal.\nProfiles made with an on-screen keyboard, and a guest mode that saves nothing.\n107 automatic tests, including a click-through of every screen with no camera.\nTechnologies: Python, MediaPipe, OpenCV, pygame, Raspberry Pi 5."
   },
   {
    "id": "reflekt-ai:intro:0",
@@ -1924,14 +1924,6 @@ window.MISSION_KB = {
    "title": "Limitations",
    "url": "https://github.com/vrdarhmn/reflekt-ai#limitations",
    "text": "The skin analysis uses colour and shape rules, not a trained model, so it is a rough guide. Smile lines can still count as blemishes. It is a wellness tool, not a medical diagnosis.\nRep counting watches the left side of the body, so face the mirror or turn your left side towards it."
-  },
-  {
-   "id": "reflekt-ai:credits:0",
-   "kind": "readme",
-   "project": "reflekt-ai",
-   "title": "Credits",
-   "url": "https://github.com/vrdarhmn/reflekt-ai#credits",
-   "text": "The original Raspberry Pi version was built by Souljad. This repository continues it as a final-year project: laptop support, bug fixes, the on-screen keyboard, switch user, a more accurate skin analysis, and the automatic tests.\nBuilt with MediaPipe, OpenCV and pygame."
   },
   {
    "id": "mission:pr-triage-agent",
@@ -3693,7 +3685,7 @@ window.MISSION_KB = {
    "project": "about",
    "title": "Work experience",
    "url": "#experience",
-   "text": "At 10Pearls, Warda was an AI and Data Science intern in the SHINE programme (cohort 9) and built PEARLSAQI, an air-quality forecasting pipeline for 12 Pakistani cities with a Flask API and a React dashboard. Since 2025 Warda has been Operations Manager at DoubleSpeed, running social media operations, account management and performance tracking. The final-year project at Iqra University was Reflekt AI, a smart mirror on a Raspberry Pi 5, built with a teammate.",
+   "text": "At 10Pearls, Warda was an AI and Data Science intern from July to October 2026, in the SHINE programme (cohort 9), and built PEARLSAQI, an air-quality forecasting pipeline for 12 Pakistani cities with a Flask API and a React dashboard. Since September 2025 Warda has been Operations Manager at DoubleSpeed, running social media operations, account management and performance tracking. The final-year project at Iqra University was Reflekt AI, a smart mirror on a Raspberry Pi 5, built in a team.",
    "keywords": [
     "experience",
     "work",

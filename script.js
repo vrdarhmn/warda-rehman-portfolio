@@ -95,7 +95,7 @@ const projects = {
     title: "Reflekt AI",
     subtitle: "A smart mirror you control with hand gestures",
     overview:
-      "My final-year project, built with my teammate Sajjad. A camera behind a two-way mirror watches your hand, face and body, and the screen behind the glass gives you a skin analysis, a workout coach that counts your reps and checks your form, a personal diet plan and a progress dashboard for each person who uses it. Everything runs on a Raspberry Pi 5, and no photos or personal data leave the mirror.",
+      "My final-year project, built in a team. A camera behind a two-way mirror watches your hand, face and body, and the screen behind the glass gives you a skin analysis, a workout coach that counts your reps and checks your form, a personal diet plan and a progress dashboard for each person who uses it. Everything runs on a Raspberry Pi 5, and no photos or personal data leave the mirror.",
     features: [
       "Hand-gesture cursor with MediaPipe Hands: point to move, a V-sign to click, a fist to go back",
       "Skin analysis on the skin only, with eyes, brows, lips and hair masked out using Face Mesh",

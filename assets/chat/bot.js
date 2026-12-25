@@ -147,6 +147,8 @@
 
   // Personal things the notes deliberately don't answer: better a plain no than a quote about something else.
   const PRIVATE = /\b(salary|pay|ctc|compensation|how old|age|birthday|phone|whats ?app|mobile number|notice period|start date|when can (you|she|warda) (start|join)|married|religion|visa|relocat\w*|years of experience|(languages?|urdu|english) (does|do|can) (warda|she|you) speak|(does|do|can) (warda|she|you) speak)\b/i;
+  // "When was the 10Pearls internship?" asks for dates, even though 10Pearls also names a project.
+  const JOB_DATES = /\b(when|how long|what (dates?|year|month)|which (year|month))\b.*\b(intern(ship|ed)?|10 ?pearls|double ?speed)\b/i;
   // "Does Warda know Kubernetes?", "Did you work at Google?": only the notes about Warda can say.
   const SUBJECT = "(?:warda|she|you)";
   const KNOWS = new RegExp(`\\b(?:does|do|can|has|have|is|are) ${SUBJECT} (?:know|use|code in|program in|write|familiar with|good at|experienced? (?:with|in)|worked with|used|any experience (?:with|in)|have (?:any )?experience (?:with|in))\\s+(.+)`, "i");
@@ -291,6 +293,7 @@
           if (hits.length > 1) return { ...listProjects(), projects: listProjects().projects.filter((p) => hits.includes(p.name)), about: using[1].replace(/[?.!\s]+$/, "") };
         }
       }
+      if (JOB_DATES.test(q) && byId.has("note:experience")) return answer(byId.get("note:experience"), queryTerms(q));
       for (const intent of INTENTS) {
         if (!intent.test.test(q)) continue;
         // "What was your final-year project?" names one project: answer about it, don't list all of them

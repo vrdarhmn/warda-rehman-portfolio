@@ -17,7 +17,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-const SKIP_SECTIONS = /^(license.*|project layout|layout|files|development|project structure|repository structure|repo layout|contributing|acknowledgements?|table of contents|contents|configuration)$/i;
+const SKIP_SECTIONS = /^(license.*|project layout|layout|files|development|project structure|repository structure|repo layout|contributing|acknowledgements?|credits|table of contents|contents|configuration)$/i;
 const MAX_CHUNK = 700;
 
 /** GitHub's heading anchor: lower case, punctuation dropped, spaces to hyphens. */
