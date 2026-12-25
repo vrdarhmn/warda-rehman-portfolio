@@ -1356,16 +1356,18 @@ window.addEventListener("keydown", (event) => {
       const time = karachiTime.format(new Date());
       const latest = repoList()[0];
       const builds = buildCount();
+      const offline = ghFailed && !gh;
       return [
         el("div", { class: "dk-clock" }, [
           el("strong", { "data-deck-clock": true, text: time.slice(0, 5) }),
           el("span", { text: `in Karachi. I'm ${guessActivity(Number(time.slice(0, 2))).split(",")[0]}.` }),
         ]),
         el("dl", { class: "id-rows" }, [
-          row("Last push", latest
+          // without GitHub, show what is known instead of two empty rows
+          offline ? row("Running live", [outLink("https://pearlsaqi.vercel.app", "PEARLSAQI", "dk-link"), ", ", outLink("https://flycompare-ai.vercel.app", "FlyCompare", "dk-link")]) : row("Last push", latest
             ? [outLink(latest.url, latest.name, "dk-link"), " ", el("span", { class: "dk-dim", text: ago(latest.pushed) })]
             : waiting()),
-          row("Builds", builds
+          offline ? row("Projects", el("button", { class: "dk-link", type: "button", text: `${ids.length} on this page`, onclick: () => show("missions") })) : row("Builds", builds
             ? el("button", { class: "dk-link", type: "button", text: builds, onclick: () => show("builds") })
             : gh ? el("span", { class: "dk-dim", text: "No recent runs" }) : waiting()),
           row("Status", el("span", { class: "go", text: "Open to graduate and junior roles" })),
@@ -1380,14 +1382,14 @@ window.addEventListener("keydown", (event) => {
     builds() {
       const checked = Object.entries(data).filter(([, p]) => p.gh && p.gh.workflow);
       return [
-        el("p", { class: "dk-lead", text: "The latest run of every automated check, read from GitHub Actions." }),
+        el("p", { class: "dk-lead", text: ghFailed && !gh ? "GitHub isn't answering right now, so here is where each project's checks run." : "The latest run of every automated check, read from GitHub Actions." }),
         el("ul", { class: "dk-list" }, checked.map(([id, p]) => {
           const key = p.gh.repo.toLowerCase();
           const info = gh ? telemetry().describe(p.gh, gh.repos[key], gh.runs[key]) : null;
           return el("li", { class: "dk-build", "data-state": info ? info.state : "waiting" }, [
             el("span", { class: "tm-dot", "aria-hidden": "true" }),
             el("button", { class: "dk-name", type: "button", text: p.title, onclick: () => window.openProject && window.openProject(id) }),
-            info && info.href ? outLink(info.href, info.lead) : info ? el("span", { text: info.lead }) : waiting(),
+            info && info.href ? outLink(info.href, info.lead) : info ? el("span", { text: info.lead }) : ghFailed ? outLink(`${p.repo}/actions`, "See runs ↗") : waiting(),
           ]);
         })),
       ];

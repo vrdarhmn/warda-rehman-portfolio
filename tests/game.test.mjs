@@ -1,4 +1,4 @@
-// Slingshot, the gravity game (assets/game.js).
+// Dark Relay, the flight game: the rules are in assets/game.js, the drawing in assets/game-view.js.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -7,148 +7,109 @@ import { missionFiles } from "../scripts/build-kb.mjs";
 
 const require = createRequire(import.meta.url);
 const G = require("../assets/game.js");
-const missions = missionFiles(readFileSync(new URL("../script.js", import.meta.url), "utf8"));
-const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const rad = (deg) => (deg * Math.PI) / 180;
+const read = (name) => readFileSync(new URL(`../${name}`, import.meta.url), "utf8");
+const missions = missionFiles(read("script.js"));
+const html = read("index.html");
+const view = read("assets/game-view.js");
+const all = G.SECTORS.map((_, i) => i);
 
-// One known three-star shot per mission (angle in degrees, power), found by a
-// search over angles and powers. Moving a planet or a shard can break one.
-const THREE_STAR = [[-44.68, 0.35], [-55.02, 0.425], [-59.53, 1], [87.84, 0.475], [38.09, 0.975], [53.71, 0.475], [18.55, 1], [59.54, 0.625]];
-
-/** Every winning launch on a 1° by 0.05-power grid, at powers a player would use. */
-function wins(level, lo = 0.35, hi = 1.0001) {
-  const found = [];
-  for (let deg = -180; deg < 180; deg += 1) {
-    for (let p = lo; p <= hi; p += 0.05) {
-      if (G.simulate(level, rad(deg), p).state === "win") found.push([deg, +p.toFixed(2)]);
-    }
-  }
-  return found;
+/** Fly a sector with a given pilot until it ends, collecting every event. */
+function fly(i, pilot, extra = 0, limit = 150) {
+  const s = G.newState(i, extra), events = [];
+  while (s.status === "fly" && s.t < limit) { G.step(s, pilot(s)); events.push(...s.events); s.events = []; }
+  return { s, events };
 }
+const idle = () => ({ ax: 0, ay: 0 });
 
-test("eight missions, each landing on a real project, none twice", () => {
-  const ids = new Set(Object.keys(missions));
-  assert.equal(G.LEVELS.length, 8);
-  assert.equal(new Set(G.LEVELS.map((L) => L.project)).size, 8);
-  assert.equal(new Set(G.LEVELS.map((L) => L.title)).size, 8);
-  for (const L of G.LEVELS) assert.ok(ids.has(L.project), `${L.project} is not a mission in script.js`);
+test("eight sectors, each at the station of a different real project", () => {
+  assert.equal(G.SECTORS.length, 8);
+  assert.equal(new Set(G.SECTORS.map((S) => S.project)).size, 8);
+  for (const S of G.SECTORS) assert.ok(Object.keys(missions).includes(S.project), `${S.project} is not in script.js`);
 });
 
-test("the probe, the beacon and the shards start clear of everything, on the board", () => {
-  for (const L of G.LEVELS) {
-    const bodies = [...L.planets, ...L.rocks];
-    const onBoard = (pt, pad) => pt.x > pad && pt.x < G.W - pad && pt.y > pad && pt.y < G.H - pad;
-    for (const body of bodies) {
-      assert.ok(Math.hypot(body.x - L.start.x, body.y - L.start.y) > body.r + G.PROBE_R + 10, `${L.project}: the probe starts inside something`);
-      assert.ok(Math.hypot(body.x - L.target.x, body.y - L.target.y) > body.r + L.target.r, `${L.project}: the beacon overlaps something`);
-      for (const d of L.shards) assert.ok(Math.hypot(body.x - d.x, body.y - d.y) > body.r + G.SHARD_R, `${L.project}: a shard sits inside something`);
+test("every station has a goal, a reason, radio lines and a three-line log", () => {
+  for (const S of G.SECTORS) {
+    assert.ok(S.goal && S.why && S.name && S.station);
+    assert.ok(S.say.length >= 1);
+    assert.equal(S.log.length, 3);
+  }
+});
+
+test("the autopilot brings back every station with both data cores, so each sector can be finished in full", () => {
+  for (const i of all) {
+    const { s } = fly(i, G.pilot);
+    assert.equal(s.status, "docked", `sector ${i + 1} ended ${s.status} at ${Math.round(s.z)}`);
+    assert.equal(G.stars(s.got), 3, `sector ${i + 1} missed a core`);
+    assert.ok(s.t < 60, `sector ${i + 1} took ${Math.round(s.t)}s`);
+  }
+});
+
+test("doing nothing never recovers a full log, and usually loses", () => {
+  const runs = all.map((i) => fly(i, idle).s);
+  for (const s of runs) assert.ok(s.status === "lost" || G.stars(s.got) < 3);
+  assert.ok(runs.filter((s) => s.status === "lost").length >= 5);
+});
+
+test("the same flight always goes the same way", () => {
+  for (const i of [0, 4, 7]) {
+    const a = fly(i, G.pilot).s, b = fly(i, G.pilot).s;
+    assert.deepEqual([a.t, a.x, a.y, a.score, a.shield], [b.t, b.x, b.y, b.score, b.shield]);
+  }
+});
+
+test("rocks leave the safe line and the data cores clear", () => {
+  for (const i of all) {
+    const objs = G.build(i), cores = objs.filter((o) => o.k === "core");
+    for (const o of objs) {
+      if (o.k !== "rock" || o.swirl || o.moon) continue;
+      const p = G.path(i, o.z);
+      assert.ok(Math.hypot(o.x - p.x, o.y - p.y) > o.r + G.SHIP_R, `sector ${i + 1}: a rock blocks the line at ${Math.round(o.z)}`);
     }
-    for (const m of L.moons || []) {
-      const at = G.moonAt(m, 0);
-      assert.ok(Math.hypot(at.x - L.start.x, at.y - L.start.y) > m.r + 40, `${L.project}: the moon starts on the probe`);
-    }
-    assert.ok(onBoard(L.start, 0) && onBoard(L.target, 0), `${L.project}: off the board`);
-    assert.equal(L.shards.length, 2, `${L.project}: needs two shards`);
-    for (const d of L.shards) assert.ok(onBoard(d, 30), `${L.project}: a shard is too close to the edge to see`);
+    if (!G.SECTORS[i].boss) assert.equal(cores.length, 2);
+    for (const c of cores) assert.ok(Math.abs(c.x) <= G.BX && Math.abs(c.y) <= G.BY);
   }
 });
 
-test("every mission can be won at powers a player would use", () => {
-  for (const L of G.LEVELS) {
-    const found = wins(L);
-    assert.ok(found.length >= 5, `${L.project}: only ${found.length} winning launches`);
-    const [deg, p] = found[0];
-    const flight = G.simulate(L, rad(deg), p);
-    assert.equal(flight.state, "win");
-    assert.ok(flight.steps <= G.MAX_STEPS);
+test("a source wall has one opening that names a source, and only that one is safe", () => {
+  const walls = G.build(2).filter((o) => o.k === "source");
+  assert.ok(walls.length >= 6);
+  for (const w of walls) {
+    assert.equal(w.labels.length, 3);
+    w.labels.forEach((label, h) => assert.equal(/page|section|table|line|appendix/.test(label), h === w.pick, label));
   }
+  const w = walls[0], through = (h) => { const s = G.newState(2); s.objs = [{ ...w, z: 4 }]; s.x = G.HOLES[h]; for (let k = 0; k < 20; k++) G.step(s, { tx: G.HOLES[h], ty: 0 }); return s.shield; };
+  for (const h of [0, 1, 2]) assert.equal(through(h), h === w.pick ? G.SHIELD : G.SHIELD - 1);
 });
 
-test("every mission has a three-star shot with some room for error", () => {
-  G.LEVELS.forEach((L, i) => {
-    const [deg, p] = THREE_STAR[i];
-    for (const d of [deg - 0.5, deg, deg + 0.5]) {
-      const r = G.simulate(L, rad(d), p);
-      assert.equal(r.state, "win", `${L.project}: the three-star shot at ${d}° no longer lands`);
-      assert.equal(G.starsFor(L, r.got), 3, `${L.project}: the shot at ${d}° misses a shard`);
-    }
-  });
+test("a build wall only opens at its failing panel", () => {
+  const wall = G.build(3).find((o) => o.k === "wall");
+  const shoot = (cell) => { const s = G.newState(3), p = G.cellPos(cell), o = { ...wall, z: 30 }; s.objs = [o]; s.x = p.x; s.y = p.y; for (let k = 0; k < 24; k++) G.step(s, { tx: p.x, ty: p.y, fire: true }); return o.open; };
+  assert.equal(shoot(wall.bad), true);
+  assert.equal(shoot(wall.bad === 7 ? 6 : 7), false);
 });
 
-test("after the first mission, aiming straight at the beacon never works", () => {
-  for (const L of G.LEVELS.slice(1)) {
-    const dir = Math.atan2(L.target.y - L.start.y, L.target.x - L.start.x);
-    for (const p of [0.4, 0.6, 0.8, 1]) {
-      assert.notEqual(G.simulate(L, dir, p).state, "win", `${L.project}: a straight shot at power ${p} wins`);
-    }
-  }
+test("the Echo mirrors the ship, so it can only be hit from near the middle", () => {
+  const hold = (x) => { const s = G.newState(7); while (s.t < 8 && s.status === "fly") { s.shield = 9; s.foes = []; s.objs = []; G.step(s, { tx: x, ty: 0, fire: true }); } return s.boss.hp; };
+  assert.ok(hold(0) < G.ECHO_HP);
+  assert.equal(hold(6), G.ECHO_HP);
 });
 
-test("stars: one for landing and one per shard on the same flight", () => {
-  const L = G.LEVELS[0];
-  assert.equal(G.starsFor(L, 0), 1);
-  assert.equal(G.starsFor(L, 0b01), 2);
-  assert.equal(G.starsFor(L, 0b10), 2);
-  assert.equal(G.starsFor(L, 0b11), 3);
+test("boosting uses charge, goes faster and smashes small rocks", () => {
+  const s = G.newState(0); s.objs = [{ k: "rock", x: 0, y: 0, z: 40, r: 1, hp: 1, rot: 0, spin: 0, v: 0 }]; s.energy = 100;
+  for (let k = 0; k < 50; k++) G.step(s, { ax: 0, ay: 0, boost: true });
+  assert.ok(s.speed > G.SPEED * 1.4 && s.energy < 100);
+  assert.equal(s.shield, G.SHIELD);
+  assert.equal(s.objs.length, 0);
 });
 
-test("a wormhole sends the probe out of the other end, heading the same way", () => {
-  const level = {
-    start: { x: 100, y: 100 }, target: { x: 900, y: 500, r: 20 }, planets: [], rocks: [], shards: [],
-    holes: [{ a: { x: 110, y: 100 }, b: { x: 600, y: 300 }, r: 20 }],
-  };
-  const s = { x: 100, y: 100, vx: 4, vy: 0, t: 0, got: 0, cool: 0, warps: 0 };
-  assert.equal(G.step(level, s), "warp");
-  assert.ok(Math.abs(s.y - 300) < 1e-9 && s.x > 600, "it comes out past the far end");
-  assert.deepEqual([s.vx, s.vy], [4, 0]);
-  // and it does not bounce straight back
-  assert.equal(G.step(level, s), "fly");
+test("the ship stays inside the lane however hard it is pushed", () => {
+  const s = G.newState(6); s.objs = [];
+  for (let k = 0; k < 600; k++) { G.step(s, { ax: 1, ay: 1 }); assert.ok(Math.abs(s.x) <= G.BX && Math.abs(s.y) <= G.BY); }
 });
 
-test("moons move only with flight time, so every launch meets them in the same place", () => {
-  const m = G.LEVELS[5].moons[0];
-  assert.deepEqual(G.moonAt(m, 0), G.moonAt(m, 0));
-  const a = G.moonAt(m, 0), b = G.moonAt(m, 100);
-  assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > 10);
-  assert.ok(Math.abs(Math.hypot(b.x - m.cx, b.y - m.cy) - m.R) < 1e-9, "it stays on its orbit");
-});
-
-test("the thruster adds speed along the heading, once", () => {
-  const s = { x: 0, y: 0, vx: 3, vy: 4, t: 0, got: 0, cool: 0, warps: 0 };
-  G.thrust(s);
-  assert.ok(Math.abs(Math.hypot(s.vx, s.vy) - (5 + G.BOOST)) < 1e-9, "it adds BOOST to the speed");
-  assert.ok(Math.abs(Math.atan2(s.vy, s.vx) - Math.atan2(4, 3)) < 1e-9, "it keeps the heading");
-});
-
-test("the black hole pulls hard enough that a straight shot falls in", () => {
-  const L = G.LEVELS.find((l) => l.planets.some((p) => p.look === "hole"));
-  assert.ok(L, "one mission has a black hole");
-  const dir = Math.atan2(L.target.y - L.start.y, L.target.x - L.start.x);
-  assert.equal(G.simulate(L, dir, 1).state, "crash");
-});
-
-test("every station has a name on the map, a briefing and a three-line log", () => {
-  const names = new Set();
-  for (const L of G.LEVELS) {
-    assert.ok(L.station && !names.has(L.station), `${L.project}: needs its own station name`);
-    names.add(L.station);
-    assert.ok(typeof L.brief === "string" && L.brief.length > 60 && L.brief.length < 260, `${L.project}: the briefing should be a few sentences`);
-    assert.equal(L.log.length, 3, `${L.project}: one log line for the landing and one per data core`);
-    for (const line of L.log) assert.ok(line.length > 20 && line.length < 130, `${L.project}: a log line is too short or too long`);
-  }
-});
-
-test("the same launch always flies the same path", () => {
-  for (const L of [G.LEVELS[3], G.LEVELS[5]]) {
-    const a = G.simulate(L, -0.4, 0.7, true);
-    const b = G.simulate(L, -0.4, 0.7, true);
-    assert.deepEqual(a, b);
-  }
-});
-
-test("the page has the game's canvas and controls", () => {
-  for (const id of ["gameCanvas", "gameStatus", "gameCard", "gameRestart", "gameSkip", "gameStrip", "gameStars", "gameLaunches", "gamePower", "gameIntro", "gameStart", "gameSpeed", "gameFull", "gameT1", "gameT2", "gameT3", "gameBrief", "gameBriefText", "gameBriefGo", "gameBriefBtn", "gameNet"]) {
-    assert.match(html, new RegExp(`id="${id}"`), `index.html is missing #${id}`);
-  }
-  assert.match(html, /<script src="assets\/game\.js/);
+test("the page has every element the view asks for", () => {
+  const ids = new Set([...view.matchAll(/\$\("(\w+)"\)/g)].map((m) => m[1]).concat("game", "gameCanvas"));
+  assert.ok(ids.size > 20);
+  for (const id of ids) assert.ok(html.includes(`id="${id}"`), `#${id} is missing`);
+  assert.ok(html.indexOf("assets/game.js") < html.indexOf("assets/game-view.js"));
 });
