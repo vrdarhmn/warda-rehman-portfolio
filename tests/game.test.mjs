@@ -127,6 +127,17 @@ test("the black hole pulls hard enough that a straight shot falls in", () => {
   assert.equal(G.simulate(L, dir, 1).state, "crash");
 });
 
+test("every station has a name on the map, a briefing and a three-line log", () => {
+  const names = new Set();
+  for (const L of G.LEVELS) {
+    assert.ok(L.station && !names.has(L.station), `${L.project}: needs its own station name`);
+    names.add(L.station);
+    assert.ok(typeof L.brief === "string" && L.brief.length > 60 && L.brief.length < 260, `${L.project}: the briefing should be a few sentences`);
+    assert.equal(L.log.length, 3, `${L.project}: one log line for the landing and one per data core`);
+    for (const line of L.log) assert.ok(line.length > 20 && line.length < 130, `${L.project}: a log line is too short or too long`);
+  }
+});
+
 test("the same launch always flies the same path", () => {
   for (const L of [G.LEVELS[3], G.LEVELS[5]]) {
     const a = G.simulate(L, -0.4, 0.7, true);
@@ -136,7 +147,7 @@ test("the same launch always flies the same path", () => {
 });
 
 test("the page has the game's canvas and controls", () => {
-  for (const id of ["gameCanvas", "gameStatus", "gameCard", "gameRestart", "gameSkip", "gameStrip", "gameStars", "gameLaunches", "gamePower", "gameIntro", "gameStart", "gameSpeed", "gameFull", "gameT1", "gameT2", "gameT3"]) {
+  for (const id of ["gameCanvas", "gameStatus", "gameCard", "gameRestart", "gameSkip", "gameStrip", "gameStars", "gameLaunches", "gamePower", "gameIntro", "gameStart", "gameSpeed", "gameFull", "gameT1", "gameT2", "gameT3", "gameBrief", "gameBriefText", "gameBriefGo", "gameBriefBtn", "gameNet"]) {
     assert.match(html, new RegExp(`id="${id}"`), `index.html is missing #${id}`);
   }
   assert.match(html, /<script src="assets\/game\.js/);

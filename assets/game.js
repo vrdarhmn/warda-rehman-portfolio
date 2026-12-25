@@ -1,10 +1,12 @@
 /* =========================================================
    SLINGSHOT
-   A gravity game: pull the probe back in its slingshot and
-   let go, and every planet bends its path. Each mission lands
-   on one of the projects. Two data shards per mission earn the
-   extra stars; one thruster burst per launch lets you correct
-   a flight; wormholes, moons and a black hole turn up later.
+   A solar storm knocked eight stations off the network, and
+   each one runs one of my projects. You fly WREN-1, a probe
+   with one burst of fuel, so it rides gravity: pull it back in
+   its launch cradle, let go, and every planet bends its path.
+   Docking brings a station back online; each of its two data
+   cores collected on the same flight recovers one more line of
+   its log (the stars). Control briefs every mission.
    The physics are pure functions, exported for the Node
    tests, so every mission and every three-star shot is
    proven possible without the thruster.
@@ -69,7 +71,7 @@
     {
       project: "ci-doctor-mcp",
       title: "Through the wormhole",
-      hint: "Debris seals the beacon in. Fly into the blue wormhole and you come out of the gold one, still heading the same way.",
+      hint: "Fly into the blue wormhole and you come out of the gold one, still heading the same way.",
       start: { x: 90, y: 160 },
       target: { x: 860, y: 300, r: 28 },
       planets: [{ x: 330, y: 330, r: 52, gm: 2400, look: "ice" }],
@@ -115,7 +117,7 @@
     {
       project: "reflekt-ai",
       title: "Come about",
-      hint: "The beacon is behind you, and a moon guards the big planet. Swing around it to come back.",
+      hint: "Swing around the big planet to come back to the station, and mind the moon.",
       start: { x: 140, y: 430 },
       target: { x: 210, y: 130, r: 30 },
       planets: [{ x: 640, y: 300, r: 80, gm: 25200, look: "gold", ring: true }],
@@ -125,6 +127,86 @@
       preview: 45,
     },
   ];
+
+  // The story: what each station is called on the network map, Control's
+  // briefing before the mission, and the station's log. The first line comes
+  // back with the landing and one more with each data core on that flight.
+  // Every log line is a fact from the project's own page.
+  const STORY = {
+    pearlsaqi: {
+      station: "PEARLSAQI",
+      brief: "WREN-1, this is Control. First stop: the air station. It forecasts air quality for 12 cities in Pakistan, and while it's dark nobody can see tomorrow's smog. The planet will pull you down, so aim high.",
+      log: [
+        "Forecasts the next three days of air quality for 12 cities in Pakistan. Built during my internship at 10Pearls.",
+        "Hourly air-quality and weather data feed 108 features and an XGBoost model.",
+        "A React dashboard explains every prediction with SHAP and gives WHO health guidance.",
+      ],
+    },
+    flycompare: {
+      station: "FlyCompare",
+      brief: "Next, the fare station. It watches real flight prices and emails people when a trip gets cheaper. A ringed giant sits right on the straight line, so curve around it, over the top or underneath.",
+      log: [
+        "Compares real flight fares and emails you when a trip gets cheaper.",
+        "Every price on screen is labelled with its source. Nothing is invented.",
+        "A fare model trained on 3.3 million fare observations, and about 200 backend tests on every push.",
+      ],
+    },
+    "grounded-qa": {
+      station: "grounded-qa",
+      brief: "The answer station only answers from its documents, and says so when they don't hold the answer. Two planets guard it. Thread the gap between them, or go around both.",
+      log: [
+        "Answers questions only from your documents and cites the exact sentences it used.",
+        "When the documents don't cover a question, it says it can't answer instead of guessing.",
+        "58 golden questions run in CI, and the build fails if retrieval or answers get worse.",
+      ],
+    },
+    "ci-doctor-mcp": {
+      station: "ci-doctor",
+      brief: "The build doctor's station is sealed in by debris from the storm. There's a wormhole nearby: fly into the blue end and you come out of the gold one, still heading the same way.",
+      log: [
+        "An MCP server that answers “why did this build fail?” for GitHub Actions.",
+        "It reads the job logs, finds the failing step and tests, and says whether a failure looks flaky.",
+        "Every tool is read-only, and secrets are redacted from logs before a model sees them.",
+      ],
+    },
+    "pr-triage-agent": {
+      station: "pr-triage",
+      brief: "The review station sits behind a wall of debris, and it treats everything that comes near as hostile. Don't take it personally. Slip under the wall and let the dense ice world pull you up.",
+      log: [
+        "Reviews every pull request: runs the tests, labels the risk and posts inline comments.",
+        "Code in a pull request can try to steer the agent, so every tool call passes a policy hook.",
+        "Tests run in a sandbox with no network, and every run has a hard cost cap.",
+      ],
+    },
+    "zen-ai-assistant": {
+      station: "Zen",
+      brief: "Zen's station listens for one phrase: “Hey Zen”. A moon circles its planet, but it only moves while you fly, so the same launch always meets it in the same place. Watch where it was last time.",
+      log: [
+        "A hands-free AI assistant for Windows that wakes when you say “Hey Zen”.",
+        "104 skills, in English with any accent, Urdu and Roman Urdu.",
+        "Its offline wake word woke for every test phrase and ignored 78 of 80 soundalikes.",
+      ],
+    },
+    "bilingual-support-bot": {
+      station: "Support Bot",
+      brief: "This is where the storm came from: a black hole, flaring. The shop station orbits beside it. Nothing that crosses its edge comes back, but skim past and it will fling you hard.",
+      log: [
+        "A shopping stylist and support chat in English, Urdu and Roman Urdu.",
+        "It checks an order only after the customer proves the order is theirs.",
+        "The model understands people, and every decision that matters is plain code.",
+      ],
+    },
+    "reflekt-ai": {
+      station: "Reflekt",
+      brief: "Last one, WREN: the mirror station. It's behind you, the way a mirror would be. Swing around the big planet to come back to it, and mind the moon.",
+      log: [
+        "A smart mirror you control with hand gestures. My final-year project.",
+        "It counts your reps and checks your form from 33 pose points.",
+        "Everything runs on a Raspberry Pi 5, and no photos or personal data leave the mirror.",
+      ],
+    },
+  };
+  for (const L of LEVELS) Object.assign(L, STORY[L.project]);
 
   /** A loose vertical line of rocks, the same every time. */
   function rockWall(x, y0, y1, n) {
@@ -267,7 +349,8 @@
       game: $id("game"), num: $id("gameNum"), name: $id("gameName"), strip: $id("gameStrip"),
       stars: $id("gameStars"), launches: $id("gameLaunches"), status: $id("gameStatus"), card: $id("gameCard"),
       restart: $id("gameRestart"), skip: $id("gameSkip"), speed: $id("gameSpeed"), full: $id("gameFull"),
-      intro: $id("gameIntro"), start: $id("gameStart"), power: $id("gamePower"),
+      intro: $id("gameIntro"), start: $id("gameStart"), power: $id("gamePower"), net: $id("gameNet"), netCap: $id("gameNetCap"),
+      brief: $id("gameBrief"), briefText: $id("gameBriefText"), briefSr: $id("gameBriefSr"), briefGo: $id("gameBriefGo"), briefMission: $id("gameBriefMission"), briefBtn: $id("gameBriefBtn"),
       t1k: $id("gameT1k"), t1: $id("gameT1"), t2k: $id("gameT2k"), t2: $id("gameT2"), t3k: $id("gameT3k"), t3: $id("gameT3"),
     };
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -332,13 +415,21 @@
 
     /* ---------------- helpers ---------------- */
     const lv = () => G.LEVELS[level];
-    const setStatus = (text, tone = "go") => { els.status.textContent = text; els.status.dataset.tone = tone; };
+    const setStatus = (text, tone = "go", who = "Control") => {
+      const b = document.createElement("b");
+      b.className = "game-who";
+      b.textContent = who;
+      els.status.replaceChildren(b, document.createTextNode(` ${text}`));
+      els.status.dataset.tone = tone;
+    };
     const rand = (a, b) => a + Math.random() * (b - a);
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const seconds = () => (performance.now() - t0) / 1000;
     const projectTitle = (L) => { const p = projects()[L.project]; return p ? p.title : L.project; };
     const bitCount = (n) => { let c = 0; while (n) { c += n & 1; n >>= 1; } return c; };
     const introOpen = () => els.intro && !els.intro.hidden;
+    const briefOpen = () => els.brief && !els.brief.hidden;
+    const blocked = () => introOpen() || briefOpen();
 
     function rgba(hex, a) {
       const n = parseInt(hex.slice(1), 16);
@@ -510,7 +601,7 @@
     /* ---------------- HUD ---------------- */
     function renderHud() {
       const L = lv();
-      els.num.textContent = `Mission ${level + 1} of ${N}, unlocks ${projectTitle(L)}`;
+      els.num.textContent = `Mission ${level + 1} of ${N}, restore ${projectTitle(L)}`;
       els.name.textContent = L.title;
       els.launches.textContent = String(levelLaunches);
       els.stars.textContent = `${totalStars()} of ${MAX_STARS}`;
@@ -535,13 +626,34 @@
         b.addEventListener("click", () => {
           sfx("click");
           if (introOpen()) closeIntro();
-          loadLevel(i);
-          canvas.focus({ preventScroll: true });
+          enterLevel(i);
         });
         li.appendChild(b);
         els.strip.appendChild(li);
       });
+      renderNet();
       telemetry();
+    }
+
+    /** The network map: one dot per station, dark until restored, gold with its full log. */
+    function netItems(list) {
+      list.replaceChildren(...G.LEVELS.map((L, i) => {
+        const li = document.createElement("li");
+        const got = save.stars[i];
+        li.className = got === 3 ? "full" : got ? "online" : "dark";
+        if (i > 0 && got && save.stars[i - 1]) li.classList.add("linked");
+        li.textContent = L.station;
+        li.title = `${projectTitle(L)}: ${got === 3 ? "online, full log" : got ? `online, ${got} of 3 log lines` : "offline"}`;
+        return li;
+      }));
+      const online = save.stars.filter(Boolean).length;
+      list.setAttribute("aria-label", `Station network: ${online} of ${N} stations online`);
+      return online;
+    }
+    function renderNet() {
+      if (!els.net) return;
+      const online = netItems(els.net);
+      if (els.netCap) els.netCap.textContent = online ? `${online} of ${N} stations back online, ${totalStars()} of ${MAX_STARS} log lines recovered` : `All ${N} stations offline`;
     }
 
     /** The three readouts under the board: aim and power while aiming, time and speed in flight. */
@@ -553,7 +665,7 @@
         els.t1k.textContent = "Flight time"; els.t1.textContent = `${(s.t / G.STEPS_PER_SECOND).toFixed(1)} s`;
         els.t2k.textContent = "Speed"; els.t2.textContent = `${(sp * 10).toFixed(0)} km/s`;
         els.power.style.setProperty("--p", Math.min(1, sp / (G.VMAX * 1.5)).toFixed(3));
-        els.t3k.textContent = "Shards"; els.t3.textContent = `${bitCount(s.got)} of ${L.shards.length}`;
+        els.t3k.textContent = "Cores"; els.t3.textContent = `${bitCount(s.got)} of ${L.shards.length}`;
       } else {
         let deg = Math.round((-aim.angle * 180) / Math.PI) % 360;
         if (deg > 180) deg -= 360;
@@ -561,7 +673,7 @@
         els.t1k.textContent = "Aim"; els.t1.textContent = `${deg}°`;
         els.t2k.textContent = "Power"; els.t2.textContent = `${Math.round(aim.power * 100)}%`;
         els.power.style.setProperty("--p", aim.power.toFixed(3));
-        els.t3k.textContent = "Shards"; els.t3.textContent = `${L.shards.length} to find`;
+        els.t3k.textContent = "Cores"; els.t3.textContent = `${L.shards.length} to find`;
       }
     }
 
@@ -579,6 +691,7 @@
       const dir = Math.atan2(L.target.y - L.start.y, L.target.x - L.start.x);
       aim = { angle: dir - 0.25, power: 0.6 };
       els.card.hidden = true;
+      if (els.brief) { finishTyping(); els.brief.hidden = true; }
       setStatus(L.hint);
       buildLevelLayers();
       renderHud();
@@ -586,9 +699,15 @@
       kick();
     }
 
+    /** Go to a mission from a button: load it, then play its briefing the first time this visit. */
+    function enterLevel(i) {
+      loadLevel(i);
+      if (!maybeBrief()) canvas.focus({ preventScroll: true });
+    }
+
     /* ---------------- flying ---------------- */
     function launch() {
-      if (flight || !els.card.hidden || introOpen() || aim.power < 0.06) return;
+      if (flight || !els.card.hidden || blocked() || aim.power < 0.06) return;
       const L = lv();
       const s = G.newState(L, aim.angle, aim.power);
       flight = { s, trail: [[L.start.x, L.start.y, Math.hypot(s.vx, s.vy)]], fuel: 1, closest: Infinity, assisted: new Set(), prev: [] };
@@ -596,7 +715,7 @@
       levelLaunches += 1;
       snap = 8;
       renderHud();
-      setStatus("Probe away. Tap the board or press Space once to fire the thruster, and again to call the probe back.", "fly");
+      setStatus("WREN-1 away. Tap the board or press Space once for the thruster, and again to call it back.", "fly");
       sfx("launch");
       burst(L.start.x, L.start.y, 16, [C.goldHi, C.text], 2.4, aim.angle + Math.PI, 0.9);
       rings.push({ x: L.start.x, y: L.start.y, r: 6, vr: 2.2, life: 22, max: 22, color: C.goldHi, w: 1.6 });
@@ -617,7 +736,7 @@
         floats.push({ x: s.x, y: s.y - 16, text: "Thruster", life: 50, max: 50, color: C.ember });
         shake = Math.max(shake, 4);
         flight.trail.push([s.x, s.y, sp]);
-        setStatus("Thruster fired. Tap again to call the probe back.", "fly");
+        setStatus("Thruster fired. That was your one burst. Tap again to call WREN-1 back.", "fly");
       } else land("recalled");
     }
 
@@ -628,8 +747,8 @@
       sfx("shard");
       burst(d.x, d.y, 24, [C.ice, "#ffffff", C.goldHi], 2.8);
       rings.push({ x: d.x, y: d.y, r: 8, vr: 2.6, life: 24, max: 24, color: C.ice, w: 2 });
-      floats.push({ x: d.x, y: d.y - 18, text: `Shard ${got} of ${L.shards.length}`, life: 70, max: 70, color: C.ice });
-      setStatus(`Data shard collected, ${got} of ${L.shards.length}.`, "fly");
+      floats.push({ x: d.x, y: d.y - 18, text: `Core ${got} of ${L.shards.length}`, life: 70, max: 70, color: C.ice });
+      setStatus(`Data core ${got} of ${L.shards.length} recovered. That is one more line of the log.`, "fly");
     }
 
     function onWarp(fromX, fromY) {
@@ -679,14 +798,14 @@
         burst(g.x, g.y, 50, [C.goldHi, C.gold, "#ffffff"], 3.8);
         flash = { a: 0.22, color: C.goldHi };
         dock = reduce ? null : { x: s.x, y: s.y, a: Math.atan2(s.vy, s.vx), life: 46, max: 46 };
-        setStatus(`${projectTitle(L)} unlocked, ${earned} of 3 stars.`, "win");
+        setStatus(`Back online. Log recovered: ${earned} of 3 lines.`, "win", projectTitle(L));
         renderHud();
-        const stats = { launches: levelLaunches, shards: bitCount(s.got), time: s.t / G.STEPS_PER_SECOND, closest: f.closest, assists: f.assisted.size };
+        const stats = { got: s.got, launches: levelLaunches, shards: bitCount(s.got), time: s.t / G.STEPS_PER_SECOND, closest: f.closest, assists: f.assisted.size };
         pendingCard = setTimeout(() => showCard(earned, before, stats), reduce ? 0 : 750);
       } else if (state === "crash") {
         sfx("crash");
         explode(s.x, s.y);
-        setStatus("Crashed. Try another angle, or more power. Your last flight stays on the board as a dotted line.", "bad");
+        setStatus("Lost WREN-1. Good thing we packed spares. Try another angle or more power; your last path stays dotted on the board.", "bad");
       } else if (state === "recalled") {
         sfx("click");
         burst(s.x, s.y, 10, [C.muted], 1.4);
@@ -694,63 +813,103 @@
         setStatus("Probe called back. The dotted line is that flight.");
       } else {
         sfx("click");
-        setStatus("Lost in deep space. The dotted line is your last flight.", "bad");
+        setStatus("WREN-1 drifted out of range. The dotted line shows where it went.", "bad");
       }
       telemetry();
       kick();
       draw();
     }
 
+    const add = (parent, tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; parent.appendChild(e); return e; };
+    function cardPanel(extra) {
+      els.card.innerHTML = "";
+      const panel = add(els.card, "div", `game-card-panel${extra ? ` ${extra}` : ""}`, "");
+      return panel;
+    }
+    function cardButtons(panel, list) {
+      const actions = add(panel, "div", "game-card-actions", "");
+      return list.map(([text, primary, fn]) => {
+        const b = add(actions, "button", `button ${primary ? "button-primary" : "button-secondary"}`, text);
+        b.type = "button";
+        b.addEventListener("click", fn);
+        return b;
+      });
+    }
+
     function showCard(earned, before, stats) {
       const L = lv();
-      const p = projects()[L.project] || { title: L.project, subtitle: "" };
+      const p = projects()[L.project] || { title: L.project };
       const last = level === N - 1;
-      els.card.innerHTML = "";
-      const panel = document.createElement("div");
-      panel.className = "game-card-panel";
-      els.card.appendChild(panel);
-      const add = (parent, tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; parent.appendChild(e); return e; };
-      add(panel, "p", "game-card-kicker", last ? "All missions complete" : `Mission ${level + 1} complete`);
+      const panel = cardPanel();
+      add(panel, "p", "game-card-kicker", `Station ${level + 1} back online`);
       const row = add(panel, "p", "game-card-stars", "");
       row.setAttribute("role", "img");
       row.setAttribute("aria-label", `${earned} of 3 stars`);
       for (let k = 0; k < 3; k++) {
-        const st = document.createElement("i");
-        if (k < earned) st.className = "on";
+        const st = add(row, "i", k < earned ? "on" : "", "");
         st.style.setProperty("--k", String(k));
-        row.appendChild(st);
       }
-      const dl = add(panel, "dl", "game-card-stats", "");
-      const stat = (dt, dd) => { const d = add(dl, "div", "", ""); add(d, "dt", "", dt); add(d, "dd", "", dd); };
-      stat("Launches", String(stats.launches));
-      stat("Shards", `${stats.shards} of ${L.shards.length}`);
-      stat("Flight", `${stats.time.toFixed(1)} s`);
-      stat("Closest pass", Number.isFinite(stats.closest) ? `${Math.max(0, Math.round(stats.closest))} km` : "None");
-      const unlock = add(panel, "div", "game-card-unlock", "");
-      add(unlock, "p", "game-card-label", "Unlocked");
-      add(unlock, "h3", "", p.title);
-      if (p.subtitle) add(unlock, "p", "game-card-sub", p.subtitle);
-      let note;
-      if (last) note = `${totalStars()} of ${MAX_STARS} stars across all ${N} missions.${totalStars() < MAX_STARS ? " Missions with fewer than three stars are waiting in the mission bar." : " A perfect run."}`;
-      else if (earned === 3) note = "Three stars: both shards on one flight.";
-      else note = `Collect both data shards on one flight for three stars.${before > earned ? ` Your best here is ${before}.` : ""}`;
-      add(panel, "p", "game-card-note", note);
-      const actions = add(panel, "div", "game-card-actions", "");
-      const btn = (text, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = text; b.addEventListener("click", fn); actions.appendChild(b); return b; };
-      const next = btn(last ? "Back to mission 1" : "Next mission", "button button-primary", () => { loadLevel(last ? 0 : level + 1); canvas.focus({ preventScroll: true }); });
-      if (earned < 3) btn("Try for three stars", "button button-secondary", () => { loadLevel(level); canvas.focus({ preventScroll: true }); });
-      btn("Open project", "button button-secondary", () => window.openProject && window.openProject(L.project));
-      if ((last || earned === 3) && typeof window.__starBurst === "function") window.__starBurst(last ? 10 : 4);
+      add(panel, "h3", "", p.title);
+      // the log: the first line comes back with the landing, one more per data core
+      const box = add(panel, "div", "game-log", "");
+      add(box, "p", "game-card-label", `Recovered log, ${earned} of 3 lines`);
+      const ol = add(box, "ol", "", "");
+      L.log.forEach((line, k) => {
+        const have = k === 0 || (stats.got & (1 << (k - 1)));
+        const li = add(ol, "li", have ? "" : "miss", "");
+        li.style.setProperty("--k", String(k));
+        if (have) li.textContent = line;
+        else {
+          add(li, "span", "game-log-gap", "").setAttribute("aria-hidden", "true");
+          add(li, "span", "", `Missing: data core ${k} was not on this flight.`);
+        }
+      });
+      const closest = Number.isFinite(stats.closest) ? `${Math.max(0, Math.round(stats.closest))} km` : "none";
+      const tip = earned < 3 ? ` Grab both cores on one flight for the full log.${before > earned ? ` Your best here is ${before} of 3.` : ""}` : "";
+      add(panel, "p", "game-card-meta", `${stats.launches} ${stats.launches === 1 ? "launch" : "launches"}, ${stats.time.toFixed(1)} s flight, closest pass ${closest}.${tip}`);
+      const [first] = cardButtons(panel, [
+        [last ? "Finish" : "Next station", true, () => (last ? showEnding() : enterLevel(level + 1))],
+        ...(earned < 3 ? [["Try for the full log", false, () => { loadLevel(level); canvas.focus({ preventScroll: true }); }]] : []),
+        ["Open project", false, () => window.openProject && window.openProject(L.project)],
+      ]);
+      if (earned === 3 && !last && typeof window.__starBurst === "function") window.__starBurst(4);
       for (let k = 0; k < earned; k++) setTimeout(() => sfx(`star${k + 1}`), 200 + k * 160);
       els.card.hidden = false;
-      next.focus({ preventScroll: true });
+      first.focus({ preventScroll: true });
+    }
+
+    /** After the last station: the network map lit up, and a word from Control and from me. */
+    function showEnding() {
+      const panel = cardPanel("game-card-end");
+      add(panel, "p", "game-card-kicker", "Network restored");
+      add(panel, "h3", "", `All ${N} stations are back online`);
+      netItems(add(panel, "ol", "game-net", ""));
+      const tx = add(panel, "div", "game-end-tx", "");
+      const say = (who, text) => { const line = add(tx, "p", "", ""); add(line, "b", "game-who", who); line.append(` ${text}`); };
+      say("Control", "That's the whole network, WREN. Every station is talking again. Bring it home.");
+      say("Warda", "Every station you just restored is a project I built. If you have a mission of your own, I'd like to hear about it.");
+      const total = totalStars();
+      add(panel, "p", "game-card-meta", `Log lines recovered: ${total} of ${MAX_STARS}.${total < MAX_STARS ? " Stations with missing lines are waiting in the mission bar." : " Every log is complete."}`);
+      const [first] = cardButtons(panel, [
+        ["Send me a message", true, () => {
+          if (document.fullscreenElement) document.exitFullscreen();
+          const c = document.getElementById("contact");
+          if (c) c.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+        }],
+        ["Fly again", false, () => enterLevel(0)],
+      ]);
+      sfx("win");
+      if (typeof window.__starBurst === "function") window.__starBurst(10);
+      els.card.hidden = false;
+      first.focus({ preventScroll: true });
     }
 
     /* ---------------- title screen ---------------- */
     function openIntro() {
       if (!els.intro) return;
       const anyProgress = save.stars.some(Boolean) || level > 0;
-      els.start.textContent = anyProgress ? `Continue: mission ${level + 1}` : "Start mission 1";
+      els.start.textContent = anyProgress ? `Continue: mission ${level + 1}` : "Launch WREN-1";
+      renderNet();
       els.intro.hidden = false;
     }
     function closeIntro() {
@@ -758,7 +917,81 @@
       els.intro.hidden = true;
       try { sessionStorage.setItem("slingshot-started", "1"); } catch (e) { /* storage blocked */ }
     }
-    if (els.start) els.start.addEventListener("click", () => { sfx("click"); closeIntro(); canvas.focus({ preventScroll: true }); draw(); });
+    if (els.start) els.start.addEventListener("click", () => { sfx("click"); closeIntro(); if (!maybeBrief()) canvas.focus({ preventScroll: true }); draw(); });
+
+    /* ---------------- briefings from Control ---------------- */
+    let briefed = new Set();
+    try { briefed = new Set(JSON.parse(sessionStorage.getItem("slingshot-briefed") || "[]")); } catch (e) { /* storage blocked */ }
+    let typing = null;
+    /** Type a transmission out a few letters at a time; the full text sits underneath, so the panel never jumps. */
+    function typeText(text) {
+      finishTyping();
+      const [ghost, typed] = els.briefText.children;
+      ghost.textContent = text;
+      if (reduce) { typed.textContent = text; return; }
+      let n = 0;
+      typed.textContent = "";
+      typing = { typed, text, id: setInterval(() => {
+        n += 3;
+        typed.textContent = text.slice(0, n);
+        if (n >= text.length) finishTyping();
+      }, 30) };
+    }
+    function finishTyping() {
+      if (!typing) return false;
+      clearInterval(typing.id);
+      typing.typed.textContent = typing.text;
+      typing = null;
+      return true;
+    }
+    /** Play this mission's briefing the first time this visit, or whenever asked. Returns whether it opened. */
+    function maybeBrief(force) {
+      if (!els.brief || introOpen() || flight || !els.card.hidden) return false;
+      if (!force && briefed.has(level)) return false;
+      const L = lv();
+      briefed.add(level);
+      try { sessionStorage.setItem("slingshot-briefed", JSON.stringify([...briefed])); } catch (e) { /* storage blocked */ }
+      els.briefMission.textContent = `Mission ${level + 1} of ${N}`;
+      // put the transmission where it hides the least: over the top or the bottom of the board
+      const x0 = G.W * 0.19, x1 = G.W * 0.81;
+      const weigh = (y0, y1) => {
+        let w = 0;
+        const hit = (x, y, r, k) => { if (x + r > x0 && x - r < x1 && y + r > y0 && y - r < y1) w += k; };
+        L.planets.forEach((p) => hit(p.x, p.y, p.r, 3));
+        (L.moons || []).forEach((m) => { const at = G.moonAt(m, 0); hit(at.x, at.y, m.r, 1); });
+        L.shards.forEach((d) => hit(d.x, d.y, 10, 1));
+        (L.holes || []).forEach((h) => { hit(h.a.x, h.a.y, h.r, 1); hit(h.b.x, h.b.y, h.r, 1); });
+        hit(L.target.x, L.target.y, L.target.r, 2);
+        hit(L.start.x, L.start.y, 20, 2);
+        return w;
+      };
+      els.brief.dataset.at = weigh(0, G.H * 0.38) < weigh(G.H * 0.62, G.H) ? "top" : "bottom";
+      els.briefSr.textContent = `Control: ${L.brief}`;
+      els.brief.hidden = false;
+      typeText(L.brief);
+      sfx("radio");
+      if (els.game && els.game.contains(document.activeElement)) els.briefGo.focus({ preventScroll: true });
+      draw();
+      return true;
+    }
+    function closeBrief() {
+      if (!briefOpen()) return;
+      finishTyping();
+      els.brief.hidden = true;
+      canvas.focus({ preventScroll: true });
+      draw();
+    }
+    if (els.brief) {
+      els.briefGo.addEventListener("click", () => { sfx("click"); closeBrief(); });
+      // a click on the transmission finishes the typing, a second one closes it
+      els.brief.addEventListener("click", (e) => { if (e.target === els.briefGo) return; if (!finishTyping()) closeBrief(); });
+      els.brief.addEventListener("keydown", (e) => { if (e.key === "Escape") closeBrief(); });
+    }
+    if (els.briefBtn) els.briefBtn.addEventListener("click", () => {
+      if (flight || !els.card.hidden) return;
+      if (introOpen()) closeIntro();
+      maybeBrief(true);
+    });
 
     /* ---------------- effects ---------------- */
     function burst(x, y, n, colors, speed, dirAngle, spread) {
@@ -1035,58 +1268,70 @@
       }
     }
 
-    /** The beacon: a small station that turns, with a docking ring the probe has to reach. */
+    /** The beacon: a small station. Dark and still, with a red warning light, until WREN-1 restores it;
+        then it turns, glows gold and blinks blue. */
     function station(L, t) {
       const g = L.target;
+      const online = save.stars[level] > 0;
       const pulse = reduce ? 0.5 : 0.5 + 0.5 * Math.sin(t * 2.6);
       const halo = ctx.createRadialGradient(g.x, g.y, g.r * 0.2, g.x, g.y, g.r * 2);
-      halo.addColorStop(0, rgba(C.gold, 0.22 + pulse * 0.1)); halo.addColorStop(1, rgba(C.gold, 0));
+      if (online) { halo.addColorStop(0, rgba(C.gold, 0.22 + pulse * 0.1)); halo.addColorStop(1, rgba(C.gold, 0)); }
+      else { halo.addColorStop(0, rgba(C.ember, 0.05 + pulse * 0.05)); halo.addColorStop(1, rgba(C.ember, 0)); }
       ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(g.x, g.y, g.r * 2, 0, TAU); ctx.fill();
       ctx.save();
       ctx.translate(g.x, g.y);
-      // outer dashed approach ring, turning slowly
+      // outer dashed approach ring, turning slowly once powered
       ctx.save();
-      ctx.rotate(reduce ? 0 : t * 0.4);
+      ctx.rotate(reduce || !online ? 0 : t * 0.4);
       ctx.setLineDash([6 * u, 5 * u]);
-      ctx.strokeStyle = rgba(C.gold, 0.5);
+      ctx.strokeStyle = online ? rgba(C.gold, 0.5) : rgba(C.muted, 0.35);
       ctx.lineWidth = 1.2 * u;
       ctx.beginPath(); ctx.arc(0, 0, g.r + 9 * u, 0, TAU); ctx.stroke();
       ctx.restore();
       // the docking ring
-      ctx.strokeStyle = C.gold; ctx.lineWidth = 2 * u;
+      ctx.strokeStyle = online ? C.gold : rgba(C.muted, 0.75); ctx.lineWidth = 2 * u;
       ctx.beginPath(); ctx.arc(0, 0, g.r, 0, TAU); ctx.stroke();
-      // modules on spokes, turning the other way
-      ctx.rotate(reduce ? 0.3 : -t * 0.6);
+      // modules on spokes, turning the other way once powered
+      ctx.rotate(reduce || !online ? 0.3 : -t * 0.6);
       for (let i = 0; i < 3; i++) {
         ctx.rotate(TAU / 3);
-        ctx.strokeStyle = rgba(C.goldHi, 0.65); ctx.lineWidth = 1.2 * u;
+        ctx.strokeStyle = online ? rgba(C.goldHi, 0.65) : rgba(C.muted, 0.5); ctx.lineWidth = 1.2 * u;
         ctx.beginPath(); ctx.moveTo(5 * u, 0); ctx.lineTo(g.r * 0.62, 0); ctx.stroke();
-        ctx.fillStyle = "#c9d2de";
+        ctx.fillStyle = online ? "#c9d2de" : "#5b6573";
         ctx.fillRect(g.r * 0.62 - 3 * u, -4 * u, 7 * u, 8 * u);
-        ctx.fillStyle = "#3d5f82";
+        ctx.fillStyle = online ? "#3d5f82" : "#29313d";
         ctx.fillRect(g.r * 0.62 - 1.5 * u, -9 * u, 4 * u, 4 * u);
         ctx.fillRect(g.r * 0.62 - 1.5 * u, 5 * u, 4 * u, 4 * u);
       }
       ctx.restore();
-      // hub and a blinking light
-      ctx.fillStyle = "#0c1119"; ctx.strokeStyle = C.goldHi; ctx.lineWidth = 1.4 * u;
+      // hub, and a light: blue blink when online, a slow red warning when dark
+      ctx.fillStyle = "#0c1119"; ctx.strokeStyle = online ? C.goldHi : rgba(C.muted, 0.8); ctx.lineWidth = 1.4 * u;
       ctx.beginPath(); ctx.arc(g.x, g.y, 5.5 * u, 0, TAU); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = C.goldHi;
-      ctx.beginPath(); ctx.arc(g.x, g.y, (2 + pulse * 1.4) * u, 0, TAU); ctx.fill();
-      if (reduce || Math.sin(t * 5) > 0.6) {
-        ctx.fillStyle = C.ice;
-        ctx.beginPath(); ctx.arc(g.x, g.y - g.r, 2 * u, 0, TAU); ctx.fill();
+      if (online) {
+        ctx.fillStyle = C.goldHi;
+        ctx.beginPath(); ctx.arc(g.x, g.y, (2 + pulse * 1.4) * u, 0, TAU); ctx.fill();
       }
-      // the project's name, kept on the board
+      const blink = online ? reduce || Math.sin(t * 5) > 0.6 : reduce || Math.sin(t * 2.2) > 0;
+      if (blink) {
+        ctx.fillStyle = online ? C.ice : C.ember;
+        ctx.beginPath(); ctx.arc(g.x, g.y - g.r, 2.2 * u, 0, TAU); ctx.fill();
+      }
+      // the project's name, kept on the board, and "Signal lost" while dark
       const size = 13 * u;
       ctx.font = `600 ${size}px 'Chakra Petch', 'Archivo', sans-serif`;
       ctx.textAlign = "center";
-      ctx.fillStyle = C.text;
       const label = projectTitle(L).toUpperCase();
       const half = ctx.measureText(label).width / 2;
       const lx = clamp(g.x, half + 8, G.W - half - 8);
       const below = g.y + g.r + 14 * u + size;
-      ctx.fillText(label, lx, below > G.H - 6 ? g.y - g.r - 16 * u : below);
+      const ly = below + (online ? 0 : 14 * u) > G.H - 6 ? g.y - g.r - 16 * u - (online ? 0 : 14 * u) : below;
+      ctx.fillStyle = online ? C.text : C.muted;
+      ctx.fillText(label, lx, ly);
+      if (!online) {
+        ctx.font = `600 ${11 * u}px 'Chakra Petch', 'Archivo', sans-serif`;
+        ctx.fillStyle = rgba(C.ember, 0.9);
+        ctx.fillText("SIGNAL LOST", lx, ly + 14 * u);
+      }
     }
 
     function cradle(L, t) {
@@ -1373,6 +1618,7 @@
     }
     canvas.addEventListener("pointerdown", (e) => {
       if (introOpen()) return;
+      if (briefOpen()) closeBrief();
       if (flight) { flightTap(); return; }
       if (!els.card.hidden || dock) return;
       canvas.setPointerCapture(e.pointerId);
@@ -1408,7 +1654,11 @@
       if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " ", "Enter"].includes(k)) e.preventDefault();
       if (k === "f" || k === "F") { toggleFull(); return; }
       if (introOpen()) {
-        if (k === " " || k === "Enter") { closeIntro(); draw(); }
+        if (k === " " || k === "Enter") { closeIntro(); if (!maybeBrief()) draw(); }
+        return;
+      }
+      if (briefOpen()) {
+        if (k === " " || k === "Enter" || k === "Escape") { if (!finishTyping()) closeBrief(); }
         return;
       }
       if (flight) {
@@ -1438,7 +1688,7 @@
       if (introOpen()) closeIntro();
       save.open = Math.min(N, Math.max(save.open, level + 2));
       persist();
-      loadLevel((level + 1) % N);
+      enterLevel((level + 1) % N);
     });
     if (els.speed) {
       els.speed.addEventListener("click", () => {
@@ -1483,5 +1733,6 @@
     let started = false;
     try { started = sessionStorage.getItem("slingshot-started") === "1"; } catch (e) { /* storage blocked */ }
     if (!started) openIntro();
+    else maybeBrief();
   }
 })(typeof window !== "undefined" ? window : globalThis);

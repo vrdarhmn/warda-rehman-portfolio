@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=22" />
+  <link rel="stylesheet" href="style.css?v=23" />
   <script>
     // Hide what will animate in before the first paint. If script.js never
     // starts the animations, show everything after three seconds.
@@ -905,7 +905,7 @@
             <h2 class="split">Play</h2>
             <p class="section-tag"><span>07</span>Slingshot<i></i></p>
           </div>
-          <p class="section-intro">Eight missions, one probe and one thruster burst per launch. Pull back and let go, and every planet bends your path: ringed worlds, wormholes, moons and a black hole. Land on the beacon to unlock one of my projects, and pick up both data shards on the same flight for three stars.</p>
+          <p class="section-intro">A solar storm knocked eight stations off the network, and each one runs a project I built. Fly WREN-1 to every station, past ringed worlds, a wormhole, moons and a black hole, and bring the network back online. Grab both data cores on the way to recover each station's full log.</p>
         </div>
         <div class="game" id="game">
           <div class="game-top">
@@ -915,6 +915,7 @@
               <div><dt>Launches</dt><dd id="gameLaunches">0</dd></div>
             </dl>
             <div class="game-tools">
+              <button type="button" class="game-icon" id="gameBriefBtn" aria-label="Replay the briefing from Control" title="Briefing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg></button>
               <button type="button" class="game-icon" id="gameRestart" aria-label="Restart mission" title="Restart mission (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
               <button type="button" class="game-icon" id="gameSkip" aria-label="Skip mission" title="Skip mission"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l9 7-9 7z"/><path d="M18 5v14"/></svg></button>
               <button type="button" class="game-icon game-speed" id="gameSpeed" aria-pressed="false" aria-label="Flight speed: normal. Switch to double" title="Flight speed">1×</button>
@@ -923,23 +924,33 @@
           </div>
           <div class="game-stage">
             <div class="game-screen">
-              <canvas id="gameCanvas" tabindex="0" role="application" aria-roledescription="game" aria-label="Slingshot, a gravity game. Pull back anywhere on the board and let go to launch the probe, or use the arrow keys to aim and Space to launch. In flight, Space fires the thruster once, then calls the probe back. Land on the beacon; data shards on the way earn extra stars." aria-describedby="gameStatus"></canvas>
+              <canvas id="gameCanvas" tabindex="0" role="application" aria-roledescription="game" aria-label="Slingshot, a gravity game. Pull back anywhere on the board and let go to launch the probe, or use the arrow keys to aim and Space to launch. In flight, Space fires the thruster once, then calls the probe back. Dock at the station to bring it back online; data cores on the way recover its log and earn extra stars." aria-describedby="gameStatus"></canvas>
             </div>
             <div class="game-intro" id="gameIntro" hidden>
               <div class="game-intro-inner">
                 <p class="game-logo" aria-hidden="true"><span data-text="SLINGSHOT">SLINGSHOT</span></p>
-                <p class="game-tagline">Eight missions, one probe. Gravity does the rest.</p>
+                <p class="game-story">Last night a solar storm knocked eight stations off the network. Each one runs a project I built, and each lost its memory: two data cores, now drifting nearby. You fly WREN-1, a probe with one burst of fuel. Gravity does the rest.</p>
+                <ol class="game-net" id="gameNet" aria-label="Station network"></ol>
+                <p class="game-net-cap" id="gameNetCap">All 8 stations offline</p>
                 <ol class="game-howto">
                   <li><b>Pull back</b>Drag anywhere on the board. The dots show where you will fly.</li>
-                  <li><b>Let go</b>Tap once in flight for a thruster burst, again to call the probe back.</li>
-                  <li><b>Land on the beacon</b>Grab both data shards on the way for three stars.</li>
+                  <li><b>Let go</b>Tap once in flight for the thruster, again to call WREN-1 back.</li>
+                  <li><b>Dock</b>Reach the station to bring it online. Each core on the way recovers a line of its log.</li>
                 </ol>
-                <button type="button" class="button button-primary" id="gameStart">Start mission 1</button>
+                <button type="button" class="button button-primary" id="gameStart">Launch WREN-1</button>
+              </div>
+            </div>
+            <div class="game-brief" id="gameBrief" hidden>
+              <div class="game-brief-panel">
+                <p class="game-brief-head"><i aria-hidden="true"></i><b>Control</b><span>to WREN-1</span><span id="gameBriefMission">Mission 1 of 8</span></p>
+                <p class="game-brief-text" id="gameBriefText" aria-hidden="true"><span></span><span></span></p>
+                <p class="sr-only" id="gameBriefSr" aria-live="polite"></p>
+                <div class="game-brief-foot"><span>Click to skip the typing.</span><button type="button" class="button button-primary" id="gameBriefGo">Fly</button></div>
               </div>
             </div>
             <div class="game-card" id="gameCard" hidden></div>
           </div>
-          <p class="game-status" id="gameStatus" role="status" aria-live="polite">Pull back anywhere on the board and let go.</p>
+          <p class="game-status" id="gameStatus" role="status" aria-live="polite"><b class="game-who">Control</b> Pull back anywhere on the board and let go.</p>
           <div class="game-bottom">
             <ol class="game-strip" id="gameStrip" aria-label="Missions"></ol>
             <dl class="game-telemetry">
@@ -1159,11 +1170,11 @@
     <p class="chat-foot">Runs in your browser. Nothing you type is sent anywhere.</p>
   </section>
 
-  <script src="script.js?v=20"></script>
+  <script src="script.js?v=21"></script>
   <script src="assets/planets.js?v=2"></script>
   <script src="assets/telemetry.js?v=3"></script>
   <script src="assets/chat/bot.js?v=1"></script>
   <script src="assets/chat/chat.js?v=1"></script>
-  <script src="assets/game.js?v=6"></script>
+  <script src="assets/game.js?v=7"></script>
 </body>
 </html>
