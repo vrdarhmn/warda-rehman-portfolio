@@ -641,6 +641,8 @@ void main() {
     let current = null;
 
     const reduceMotion = root.matchMedia && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // the visitor's own pause switch, set in script.js
+    const still = () => reduceMotion || document.documentElement.classList.contains("still");
     const maxQuality = Math.min(root.devicePixelRatio || 1, 1.5);
     const MIN_QUALITY = Math.min(maxQuality, 0.75);
     let quality = maxQuality;
@@ -790,7 +792,7 @@ void main() {
       if (stopped || document.hidden) return;
       const active = planets.filter((pl) => pl.visible);
       const moving = active.some((pl) => Math.abs(pl.dragVel) > 1e-4 || Math.abs(pl.boost - pl.boostTarget) > 0.01);
-      if (reduceMotion && !moving) return; // still frames only, redrawn on resize and drag
+      if (still() && !moving) return; // still frames only, redrawn on resize and drag
       const gap = now - lastFrame;
       if (gap < 33) { schedule(); return; } // about 30 frames a second is plenty for a slow spin
       const t = clock();
@@ -800,7 +802,7 @@ void main() {
       frameNo++;
       for (const pl of active) {
         pl.boost += (pl.boostTarget - pl.boost) * Math.min(1, dt * 4);
-        if (!reduceMotion) pl.spin += pl.cfg.spin * pl.boost * dt;
+        if (!still()) pl.spin += pl.cfg.spin * pl.boost * dt;
         if (Math.abs(pl.dragVel) > 1e-4) { pl.drag += pl.dragVel; pl.dragVel *= 0.92; }
         if (frameNo % pl.every === 0) draw(pl, t);
       }
@@ -829,6 +831,8 @@ void main() {
     }
     function schedule() { if (!running && !stopped) { running = true; requestAnimationFrame(frame); } }
     document.addEventListener("visibilitychange", () => { if (!document.hidden) schedule(); });
+
+    root.addEventListener("motionchange", schedule);
 
     glCanvas.addEventListener("webglcontextlost", (e) => {
       e.preventDefault();

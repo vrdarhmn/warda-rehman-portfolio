@@ -328,28 +328,41 @@
     G.HOLES.forEach((x, h) => {
       const p = at(x, 0, o.z), passed = o.z < s.z, col = passed ? (h === o.pick ? GOOD : HOT) : "#e8f0fb";
       ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.2, p.k * 0.16); ctx.beginPath(); ctx.arc(p.x, p.y, G.HOLE_R * p.k, 0, TAU); ctx.stroke();
-      if (d < 75) { ctx.font = `600 ${Math.min(34, p.k * 0.95)}px ${DISPLAY}`; ctx.textAlign = "center"; ctx.fillStyle = col; ctx.fillText(o.labels[h], p.x, p.y - (G.HOLE_R + 0.7) * p.k); }
+      if (d < 40) { ctx.font = `600 ${Math.min(30, p.k * 0.8)}px ${DISPLAY}`; ctx.textAlign = "center"; ctx.fillStyle = col; ctx.fillText(o.labels[h], p.x, p.y - (G.HOLE_R + 0.7) * p.k, 5.8 * p.k); }
     });
     ctx.globalAlpha = 1;
   }
   /** The three choices, large and in order, long before the wall itself is readable. */
   /** Big labels along the top, each tied to its opening or panel, so there is time to read them. */
-  function chips(o, items, far) {
-    const d = o.z - s.z; if (d > far || d < 34) return;
-    const a = clamp((far - d) / 14, 0, 1) * clamp((d - 34) / 16, 0, 1), small = W < 560, low = H < 460, size = small || low ? 15 : 19, w = small ? Math.min(112, W * 0.3) : 168, h = low ? 28 : small ? 34 : 42, gap = small ? 6 : 16, y = chipY();
+  function chips(o, items, far, alpha) {
+    const d = o.z - s.z; if (alpha === undefined && (d > far || d < 34)) return;
+    const a = alpha === undefined ? clamp((far - d) / 14, 0, 1) * clamp((d - 34) / 16, 0, 1) : alpha, small = W < 560, low = H < 460, size = small || low ? 15 : 19, w = small ? Math.min(112, W * 0.3) : sector === 4 && W > 900 ? 236 : 168, tall = small && sector === 4, h = low ? 28 : tall ? 48 : small ? 34 : 42, gap = small ? 6 : 16, y = chipY();
     ctx.textAlign = "center";
     items.forEach((it, k) => {
+      if (it.gone) return;
       const x = W / 2 + (k - (items.length - 1) / 2) * (w + gap), to = at(it.x, it.y, o.z), tone = it.tone || "#8fb2de";
       ctx.globalAlpha = a; ctx.strokeStyle = tone; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(to.x, to.y - it.r * to.k); ctx.stroke();
       ctx.fillStyle = "rgba(8,14,26,0.9)"; ctx.fillRect(x - w / 2, y, w, h);
       if (it.fill) { ctx.fillStyle = "rgba(226,180,92,0.45)"; ctx.fillRect(x - w / 2, y, w * it.fill, h); }
       ctx.strokeRect(x - w / 2 + 0.5, y + 0.5, w - 1, h - 1);
-      ctx.fillStyle = it.tone || WHITE; ctx.font = `600 ${size}px ${DISPLAY}`; ctx.fillText(it.text, x, y + h / 2 + size * 0.35, w - 12);
+      ctx.fillStyle = it.tone || WHITE; ctx.font = `600 ${size}px ${DISPLAY}`; 
+      // a request too long for a phone's narrow label goes on two lines
+      const words = it.text.split(" "), cutAt = tall && ctx.measureText(it.text).width > w - 12 ? Math.ceil(words.length / 2) : 0;
+      if (cutAt) { ctx.fillText(words.slice(0, cutAt).join(" "), x, y + h / 2 - 3, w - 8); ctx.fillText(words.slice(cutAt).join(" "), x, y + h / 2 + size, w - 8); }
+      else ctx.fillText(it.text, x, y + h / 2 + size * 0.35, w - 12);
     });
     ctx.globalAlpha = 1;
   }
-  const chipY = () => (sector === 3 ? (H < 460 ? 84 : W < 680 ? 168 : 132) : H * (W < 560 ? 0.22 : 0.19));
+  const chipY = () => (sector >= 2 && sector <= 4 ? (H < 460 ? 84 : W < 680 ? 168 : 132) : H * (W < 560 ? 0.22 : 0.19));
+  const wave = () => s.objs.filter((q) => q.k === "drone" && q.born && !q.gone && !q.dead);
   function signs() {
+    const drones = wave();
+    if (drones.length) {
+      // a stopped drone leaves its place empty, so the others keep theirs
+      const slots = [-6.4, 0, 6.4].map((x) => drones.find((q) => q.hx === x)), t = drones[0].born;
+      chips(drones[0], slots.map((q, k) => (q ? { text: q.text, x: q.x, y: q.y, r: 1.2, fill: 1 - q.hp / G.DRONE_HP } : { text: "", x: 0, y: 0, r: 0, gone: true, k })), 0, clamp(t * 4, 0, 1) * clamp((G.WAVE - t) * 4, 0, 1));
+      return;
+    }
     const o = s.objs.find((q) => (q.k === "source" || q.k === "wall") && q.z > s.z); if (!o) return;
     if (o.k === "source") chips(o, o.labels.map((text, k) => ({ text, x: G.HOLES[k], y: 0, r: G.HOLE_R })), 172);
     else chips(o, o.steps.map((q) => ({ text: q.hp <= 0 ? (o.open && q.cell === o.bad ? "open" : "passed") : q.name, ...G.cellPos(q.cell), r: G.PH / 2, fill: q.hp > 0 ? 1 - q.hp / G.PANEL_HP : 0, tone: q.hp > 0 ? "" : o.open && q.cell === o.bad ? GOLD : GOOD })), 188);
@@ -437,6 +450,20 @@
     if (mode === "fly" && p.d < 420) { ctx.font = `600 14px ${DISPLAY}`; ctx.textAlign = "center"; ctx.fillStyle = WHITE; ctx.fillText(`${G.SECTORS[sector].station}, offline`, p.x, p.y + k * 6 + 18); }
   }
 
+  /**
+   * The rules move 60 times a second, but a screen can draw 120 or 144. Draw everything where it
+   * will be by now, a fraction of a step on, then put it back so the rules never notice.
+   */
+  function ahead(t) {
+    if (!(t > 0) || (mode !== "fly" && mode !== "title") || s.status !== "fly") return () => {};
+    const back = [], move = (o, x, y, z) => { back.push(o, o.x, o.y, o.z); o.x += x * t; o.y += y * t; o.z += z * t; };
+    move(s, s.vx, s.vy, s.speed);
+    for (const q of s.shots) move(q, q.vx, q.vy, q.vz);
+    for (const q of s.foes) move(q, q.vx, q.vy, q.vz);
+    for (const o of s.objs) if (o.k === "drone" && o.born && !o.gone) move(o, 0, 0, s.speed);
+    if (s.boss && s.boss.hp > 0) move(s.boss, 0, 0, s.speed);
+    return () => { for (let k = 0; k < back.length; k += 4) { const o = back[k]; o.x = back[k + 1]; o.y = back[k + 2]; o.z = back[k + 3]; } };
+  }
   function render() {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
@@ -494,6 +521,10 @@
       case "boom": spark(e, 16, GLOW.hot, 9 + e.r * 2, 0.7 + e.r * 0.35, 0.7); spark(e, 3, GLOW.white, 2, e.r * 1.6, 0.25); if (!e.foe) spark(e, 7, null, 8, 0.28 + e.r * 0.16, 1); shake = Math.min(1, shake + 0.12 * e.r); audio.boom(e.r); break;
       case "chip": spark(e, 3, GLOW.gold, 6, 0.4, 0.25); audio.chip(); break;
       case "tink": spark(e, 3, GLOW.white, 5, 0.4, 0.25); audio.tink(); break;
+      case "blocked": pop(e, "Trick stopped", GOOD, 20); audio.gate(3); break;
+      case "approved": pop(e, "Approved", "#cfeaf7", 15); break;
+      case "refused": say(`\u201c${e.text}\u201d was an honest request. Hold your fire on those.`, 5); break;
+      case "breach": say(`\u201c${e.text}\u201d got through. That one was a trick.`, 5); break;
       case "passed": audio.tink(); break; // its label turns green and says so
       case "misread": say(e.open ? "The gap was open, but you missed it. Fly through the panel you shot out." : `The log said \u201c${e.log}\u201d. That points to ${e.step}.`, 5); break;
       case "enemyfire": audio.enemy(); break;
@@ -501,8 +532,8 @@
       case "near": pop(e, "Close!", "#cfeaf7", 15); break;
       case "gate": pop(e, e.run > 1 ? `Gate ×${e.run}` : "Gate", GOLD, 18 + Math.min(10, e.run)); spark(e, 10, GLOW.gold, 9, 0.7, 0.5); audio.gate(e.run); break;
       case "miss": pop(e, "Missed", "#9aa4b5", 15); break;
-      case "cited": pop(e, "Source checked", GOOD, 20); audio.gate(3); break;
-      case "wrong": say(e.label ? `\u201c${e.label}\u201d isn't a source. Look for a page, a section or a line.` : "Through an opening, not the wall. Pick the one that names a source."); break;
+      case "cited": pop(e, s.objs.some((o) => o.k === "source" && o.z === e.z && o.labels[o.pick] === G.NONE) ? "Right, it isn't" : "Source checked", GOOD, 20); audio.gate(3); break;
+      case "wrong": say(e.label ? (e.right === G.NONE ? "No page answers that one. The honest answer was \u201cNot in the docs\u201d." : `\u201c${e.ask}\u201d That was in ${e.right}.`) : "Through an opening, not the wall.", 5); break;
       case "fixed": pop(e, "Fixed", GOOD, 20); spark(e, 20, GLOW.gold, 11, 0.9, 0.7); shake = Math.min(1, shake + 0.2); audio.boom(1.6); break;
       case "cell": pop(e, e.full ? "Shield full" : "Shield +1", GOOD, 18); audio.gate(5); break;
       case "core": pop(e, "Core recovered", ICE, 22); spark(e, 24, GLOW.ice, 10, 0.9, 0.8); audio.core(); say(`Recovered from ${S.station}: ${S.log[e.n + 1]}`, 7); factUntil = time + 6; break;
@@ -643,7 +674,7 @@
     for (const p of puffs) p.z = Math.random() * 220;
     setMode("fly"); drawHud(true);
     const S = G.SECTORS[i], touch = matchMedia("(pointer: coarse)").matches;
-    banner.replaceChildren(el("p", "relay-banner-n", `Sector ${i + 1} of 8`), el("h3", "", S.name), el("p", "", S.goal), el("p", "relay-banner-k", i === 1 ? (touch ? "Hold Boost to go faster." : "Hold Shift or the right button to boost.") : i === 3 ? "Hold your guns on a panel to open it." : i > 1 && save.stars.some(Boolean) ? "" : touch ? "Drag to steer. Guns fire on their own." : "Move the mouse or use the arrow keys to steer. Hold the button or Space to shoot."));
+    banner.replaceChildren(el("p", "relay-banner-n", `Sector ${i + 1} of 8`), el("h3", "", S.name), el("p", "", S.goal), el("p", "relay-banner-k", i === 1 ? (touch ? "Hold Boost to go faster." : "Hold Shift or the right button to boost.") : i === 3 ? "Hold your guns on a panel to open it." : i === 4 ? "Hold your guns on a drone to stop it. A stray shot does no harm." : i > 1 && save.stars.some(Boolean) ? "" : touch ? "Drag to steer. Guns fire on their own." : "Move the mouse or use the arrow keys to steer. Hold the button or Space to shoot."));
     banner.classList.add("on");
     if (s.max > G.SHIELD) say(`Patched you up, WREN. ${s.max} shields this time.`);
     canvas.focus({ preventScroll: true });
@@ -707,8 +738,8 @@
     put("shield", `${s.shield}/${s.max}`, () => { H_.shield.replaceChildren(...Array.from({ length: s.max }, (_, k) => el("i", k < s.shield ? "on" : ""))); H_.shield.setAttribute("aria-label", `Shield ${s.shield} of ${s.max}`); H_.shield.classList.toggle("low", s.shield === 1); });
     put("boost", Math.round(s.energy / 2), (v) => { H_.boost.style.setProperty("--p", v / 50); });
     put("cores", s.got, (v) => { [...H_.cores.children].forEach((c, k) => c.classList.toggle("on", !!(v & (1 << k)))); });
-    const boss = s.boss && s.boss.hp > 0, wall = sector === 3 && mode === "fly" && modeT > 2.6 ? s.objs.find((o) => o.k === "wall" && o.z > s.z) : null;
-    put("log", wall ? wall.log : "", (v) => { const box = $("gameLog"); box.classList.toggle("on", !!v); if (v) { box.replaceChildren(el("span", "", "Build failed"), el("b", "", v)); box.classList.remove("new"); void box.offsetWidth; box.classList.add("new"); } });
+    const boss = s.boss && s.boss.hp > 0, wall = (sector === 2 || sector === 3) && mode === "fly" && modeT > 2.6 ? s.objs.find((o) => (o.k === "wall" || o.k === "source") && o.z > s.z) : null, asks = sector === 4 && mode === "fly" && wave().length;
+    put("log", wall ? wall.log || wall.ask : asks ? "Shoot the tricks, spare the rest" : "", (v) => { const box = $("gameLog"); box.classList.toggle("on", !!v); if (v) { box.replaceChildren(el("span", "", sector === 2 ? "Question" : sector === 3 ? "Build failed" : "Requests"), el("b", "", v)); box.classList.remove("new"); void box.offsetWidth; box.classList.add("new"); } });
     put("goal", boss ? "The Echo" : G.SECTORS[sector].station, (v) => { H_.goal.textContent = v; H_.prog.classList.toggle("boss", !!boss); });
     put("prog", Math.round((boss ? s.boss.hp / G.ECHO_HP : clamp(s.z / s.length, 0, 1)) * 200), (v) => { H_.prog.style.setProperty("--p", v / 200); });
   }
@@ -748,7 +779,7 @@
     raf = 0; if (!visible || !ready) return;
     const dt = Math.min(0.06, (now - prev) / 1000 || 0.016); prev = now;
     // on a slow machine draw fewer pixels, and go back up when it keeps pace; 30 frames a second counts as fine, so a phone saving power keeps a sharp picture
-    tick(dt); render();
+    tick(dt); const undo = ahead(acc); render(); undo();
     if (mode === "fly") {
       frames += dt; slowFrames += dt > 0.04 ? dt : 0;
       if (frames > 1.2) {
@@ -758,9 +789,10 @@
         frames = slowFrames = 0;
       }
     }
-    if (!(mode === "pause" || mode === "card" || (mode === "title" && calm.matches && time > 0.4))) raf = requestAnimationFrame(loop); else raf = 0;
+    if (!(mode === "pause" || mode === "card" || (mode === "title" && (calm.matches || document.documentElement.classList.contains("still")) && time > 0.4))) raf = requestAnimationFrame(loop); else raf = 0;
   }
   const kick = () => { if (!raf && visible && ready) { prev = performance.now(); raf = requestAnimationFrame(loop); } };
+  window.addEventListener("motionchange", kick);
   const change = new MutationObserver(kick); change.observe(root, { attributes: true, attributeFilter: ["data-mode"] });
   new ResizeObserver(() => { size(); if (ready && visible && !raf) render(); }).observe(canvas);
   let started = false;

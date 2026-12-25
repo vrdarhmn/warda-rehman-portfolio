@@ -80,6 +80,11 @@ const projects = {
     ],
     stack: ["Python", "Gemini", "Ollama", "Vosk", "edge-tts", "Unity", "MediaPipe"],
     repo: "https://github.com/vrdarhmn/zen-ai-assistant",
+    images: [
+      ["zen-answer.webp", "A technical answer, spoken and written out"],
+      ["zen-urdu.webp", "A conversation in Urdu"],
+      ["zen-why.webp", "The card that explains why it answered that way"]
+    ],
     gh: { repo: "zen-ai-assistant" }
   },
 
@@ -101,6 +106,11 @@ const projects = {
     ],
     stack: ["Python", "MediaPipe", "OpenCV", "pygame", "Raspberry Pi 5"],
     repo: "https://github.com/vrdarhmn/reflekt-ai",
+    images: [
+      ["reflekt-home.webp", "The mirror's home screen"],
+      ["reflekt-gym.webp", "Summary after a workout"],
+      ["reflekt-diet.webp", "A diet plan for the day"]
+    ],
     gh: { repo: "reflekt-ai" }
   },
 
@@ -186,6 +196,9 @@ const projects = {
     stack: ["Python", "Claude API", "FastAPI", "Pyodide", "Hugging Face Spaces"],
     live: "https://vrda01-bilingual-support-bot.static.hf.space",
     repo: "https://github.com/vrdarhmn/bilingual-support-bot",
+    images: [
+      ["bot-chat.webp", "The live demo checking an order in Roman Urdu"]
+    ],
     gh: { repo: "bilingual-support-bot", workflow: "ci.yml", label: "CI" }
   },
 
@@ -352,6 +365,51 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 /* =========================================================
+   PAUSE MOTION
+   One switch for everything that moves on its own: stars,
+   planets, moons, typing lines, screenshots, the flight deck
+   and the game's title. Movement you start yourself stays.
+========================================================= */
+
+let motionOff = reduceMotion;
+try { motionOff = motionOff || localStorage.getItem("motion") === "off"; } catch (e) { /* storage blocked */ }
+const still = () => motionOff;
+const waiting = [];
+/** Run now, or as soon as motion is switched back on. */
+const whenMoving = (fn) => (motionOff ? waiting.push(fn) : fn());
+
+function showMotion() {
+  document.documentElement.classList.toggle("still", motionOff);
+  const text = motionOff ? "Resume motion" : "Pause motion";
+  $$("[data-motion], [data-motion-label]").forEach((el) => { el.textContent = text; });
+}
+function toggleMotion() {
+  motionOff = !motionOff;
+  try { localStorage.setItem("motion", motionOff ? "off" : "on"); } catch (e) { /* storage blocked */ }
+  showMotion();
+  if (!motionOff) waiting.splice(0).forEach((fn) => fn());
+  window.dispatchEvent(new Event("motionchange"));
+}
+showMotion();
+$$("[data-motion]").forEach((b) => b.addEventListener("click", toggleMotion));
+// the visitor's system already asked for no motion, so there is nothing to switch
+if (reduceMotion) $$("[data-motion], [data-command='motion']").forEach((el) => el.remove());
+
+// Animations that never end get a class, so CSS can hold them: all of them while motion
+// is paused, and the ones in a section that is off screen
+const markEndless = (list) => list.forEach((a) => {
+  if (a.effect && a.effect.target && a.effect.getTiming().iterations === Infinity) a.effect.target.classList.add("endless");
+});
+if (document.getAnimations) {
+  markEndless(document.getAnimations());
+  document.addEventListener("animationstart", (e) => markEndless(e.target.getAnimations({ subtree: true }).filter((a) => a.effect.target === e.target)));
+  if ("IntersectionObserver" in window) {
+    const idle = new IntersectionObserver((list) => list.forEach((x) => x.target.classList.toggle("offscreen", !x.isIntersecting)), { rootMargin: "150px" });
+    $$("main > section, .site-footer").forEach((s) => idle.observe(s));
+  }
+}
+
+/* =========================================================
    STARFIELD (canvas)
    White stars that twinkle and drift with the scroll, nearer
    stars faster, and now and then a shooting star. One still
@@ -364,7 +422,7 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const ctx = canvas.getContext("2d");
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   let w = 0, h = 0, stars = [], shooters = [], nextShooter = 0, figures = [];
-  let lastScroll = window.scrollY, velocity = 0;
+  let lastScroll = window.scrollY, velocity = 0, queued = false;
 
   // A burst of shooting stars, for finding everything on the flight deck
   window.__starBurst = (count = 7) => {
@@ -450,7 +508,10 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
       }
     }
     ctx.globalAlpha = 1;
-    if (!reduceMotion) requestAnimationFrame(draw);
+    if (!reduceMotion && !queued) {
+      queued = true;
+      whenMoving(() => requestAnimationFrame((t2) => { queued = false; draw(t2); }));
+    }
   }
 
   function resize() {
@@ -482,14 +543,14 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
       }
       return { x, y: (i / count2) * (h + 320) + Math.random() * 120, points, phase: Math.random() * 6.3 };
     });
-    if (reduceMotion) draw(0);
+    if (still()) draw(0);
   }
 
   resize();
   window.addEventListener("resize", resize);
   if (!reduceMotion) {
     nextShooter = performance.now() + 2500;
-    requestAnimationFrame(draw);
+    if (!still()) requestAnimationFrame(draw);
   }
 })();
 
@@ -555,6 +616,7 @@ if (typeTarget && !reduceMotion) {
   let p = 0, i = phrases[0].length, deleting = true;
 
   setTimeout(function tick() {
+    if (still()) { typeTarget.textContent = phrases[p]; i = phrases[p].length; deleting = true; whenMoving(tick); return; }
     const word = phrases[p];
     typeTarget.textContent = word.slice(0, i);
     if (deleting) {
@@ -578,8 +640,9 @@ const cards = $$(".project-card");
 const emptyState = $("#emptyState");
 
 filters.forEach((btn) => {
+  btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
   btn.addEventListener("click", () => {
-    filters.forEach((f) => f.classList.toggle("active", f === btn));
+    filters.forEach((f) => { f.classList.toggle("active", f === btn); f.setAttribute("aria-pressed", String(f === btn)); });
     const key = btn.dataset.filter;
     let shown = 0;
     cards.forEach((card) => {
@@ -643,7 +706,7 @@ function openProject(id) {
     a.target = "_blank";
     a.rel = "noopener";
     const img = document.createElement("img");
-    img.src = `assets/projects/${file}`;
+    img.src = `assets/projects/${file.replace(".webp", "-800.webp")}`; // the link opens the full size
     img.alt = alt;
     img.loading = "lazy";
     a.appendChild(img);
@@ -735,6 +798,8 @@ function runCommand(btn) {
   if (cmd === "email") window.location.href = `mailto:${EMAIL}`;
   else if (cmd === "github") window.open("https://github.com/vrdarhmn", "_blank", "noopener");
   else if (cmd === "ask") window.openMissionChat?.();
+  else if (cmd === "cv") $(".header-cv").click();
+  else if (cmd === "motion") toggleMotion();
   else $(cmd)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
 }
 
@@ -789,12 +854,16 @@ const copyBtn = $("#copyEmail");
 const copyLabel = $("#copyLabel");
 
 copyBtn.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(EMAIL);
-    copyLabel.textContent = "Copied ✓";
-  } catch {
-    copyLabel.textContent = "Press Ctrl+C";
+  let done = false;
+  try { await navigator.clipboard.writeText(EMAIL); done = true; } catch {
+    // no clipboard access: select the address, then try the older way
+    const range = document.createRange();
+    range.selectNodeContents($("span", copyBtn));
+    getSelection().removeAllRanges();
+    getSelection().addRange(range);
+    try { done = document.execCommand("copy"); } catch { /* it stays selected, ready for the keyboard */ }
   }
+  copyLabel.textContent = done ? "Copied ✓" : "Selected, now copy it";
   copyBtn.classList.add("copied");
   setTimeout(() => {
     copyLabel.textContent = "Copy";
@@ -818,8 +887,8 @@ $$(".showcase").forEach((card) => {
 
   function show(i) {
     index = (i + shots.length) % shots.length;
-    shots.forEach((s, n) => s.classList.toggle("active", n === index));
-    thumbs.forEach((t, n) => t.classList.toggle("active", n === index));
+    shots.forEach((s, n) => { s.classList.toggle("active", n === index); s.setAttribute("aria-hidden", String(n !== index)); });
+    thumbs.forEach((t, n) => { t.classList.toggle("active", n === index); t.setAttribute("aria-pressed", String(n === index)); });
     if (bar) {
       bar.style.transition = "none";
       bar.style.width = "0%";
@@ -833,11 +902,13 @@ $$(".showcase").forEach((card) => {
   function stop() { clearInterval(timer); timer = null; if (bar) { bar.style.transition = "none"; bar.style.width = "0%"; } }
   function start() {
     stop();
-    if (reduceMotion || !inView || hovering) return;
+    if (still() || !inView || hovering) return;
     timer = setInterval(() => show(index + 1), DURATION);
     show(index);
   }
 
+  show(0);
+  window.addEventListener("motionchange", start);
   thumbs.forEach((t, n) => t.addEventListener("click", () => { show(n); start(); }));
   card.addEventListener("mouseenter", () => { hovering = true; stop(); });
   card.addEventListener("mouseleave", () => { hovering = false; start(); });
@@ -962,6 +1033,7 @@ if (typed && !reduceMotion) {
   const phrases = JSON.parse(typed.dataset.phrases);
   let p = 0, i = phrases[0].length, deleting = true;
   setTimeout(function tick() {
+    if (still()) { typed.textContent = phrases[p]; i = phrases[p].length; deleting = true; whenMoving(tick); return; }
     if (deleting) {
       i--;
       typed.textContent = phrases[p].slice(0, i);

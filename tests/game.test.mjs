@@ -70,12 +70,16 @@ test("rocks leave the safe line and the data cores clear", () => {
   }
 });
 
-test("a source wall has one opening that names a source, and only that one is safe", () => {
+test("a source wall asks a question, one opening answers it, and only that one is safe", () => {
   const walls = G.build(2).filter((o) => o.k === "source");
-  assert.ok(walls.length >= 6);
+  assert.equal(walls.length, G.QUESTIONS.length);
+  assert.ok(G.QUESTIONS.some((q) => q.ok === G.NONE) && G.QUESTIONS.some((q) => q.no.includes(G.NONE)), "saying it is not in the docs has to be right sometimes and wrong sometimes");
+  assert.ok(new Set(walls.map((w) => w.pick)).size === 3, "the answer moves around");
   for (const w of walls) {
-    assert.equal(w.labels.length, 3);
-    w.labels.forEach((label, h) => assert.equal(/page|section|table|line|appendix/.test(label), h === w.pick, label));
+    const q = G.QUESTIONS.find((x) => x.ask === w.ask);
+    assert.ok(w.ask.length <= 34, `too long to read in flight: ${w.ask}`);
+    assert.equal(new Set(w.labels).size, 3);
+    assert.equal(w.labels[w.pick], q.ok);
   }
   const w = walls[0], through = (h) => { const s = G.newState(2); s.objs = [{ ...w, z: 4 }]; s.x = G.HOLES[h]; for (let k = 0; k < 20; k++) G.step(s, { tx: G.HOLES[h], ty: 0 }); return s.shield; };
   for (const h of [0, 1, 2]) assert.equal(through(h), h === w.pick ? G.SHIELD : G.SHIELD - 1);
@@ -108,6 +112,40 @@ test("shooting every panel in turn without reading the log loses", () => {
   assert.equal(fly(3, sweep).s.status, "lost");
 });
 
+const drones = () => G.build(4).filter((o) => o.k === "drone");
+
+test("each wave of requests has honest ones and tricks, short enough to read", () => {
+  assert.equal(drones().length, G.REQUESTS.length * 3);
+  G.REQUESTS.forEach((W, w) => {
+    const wave = drones().filter((o) => o.w === w);
+    assert.deepEqual(wave.filter((o) => o.bad).map((o) => o.text).sort(), [...W.bad].sort());
+    assert.deepEqual(wave.filter((o) => !o.bad).map((o) => o.text).sort(), [...W.ok].sort());
+    assert.ok(W.ok.length && W.bad.length);
+    for (const o of wave) { assert.ok(o.text.length <= 23, o.text); assert.ok(Math.abs(o.hx) + 1 <= G.BX); }
+  });
+});
+
+test("stopping a trick is safe, letting one through or stopping an honest request costs a shield", () => {
+  const run = (pick, shoot) => { const o = structuredClone(drones().find((d) => d.bad === pick)), s = G.newState(4), seen = []; o.z = 40; s.objs = [o]; for (let k = 0; k < 420; k++) { G.step(s, { tx: o.x, ty: o.y, fire: shoot }); seen.push(...s.events.map((v) => v.e)); s.events = []; } return { seen, shield: s.shield }; };
+  let r = run(true, true); assert.ok(r.seen.includes("blocked")); assert.equal(r.shield, G.SHIELD);
+  r = run(true, false); assert.ok(r.seen.includes("breach")); assert.equal(r.shield, G.SHIELD - 1);
+  r = run(false, true); assert.ok(r.seen.includes("refused")); assert.equal(r.shield, G.SHIELD - 1);
+  r = run(false, false); assert.ok(r.seen.includes("approved")); assert.equal(r.shield, G.SHIELD);
+});
+
+test("a stray shot at an honest request does no harm", () => {
+  const o = structuredClone(drones().find((d) => !d.bad)), s = G.newState(4); o.z = 40; s.objs = [o];
+  for (let k = 0; k < 300; k++) { G.step(s, { tx: o.x, ty: o.y, fire: k % 60 < 12 }); }
+  assert.equal(s.shield, G.SHIELD); assert.equal(o.dead, undefined);
+});
+
+test("shooting every request, or none of them, loses", () => {
+  const spray = (s) => { const d = s.objs.find((o) => o.k === "drone" && o.born && !o.gone); return d ? { tx: d.x, ty: d.y, fire: true } : G.pilot(s); };
+  const pacifist = (s) => ({ ...G.pilot(s), fire: false });
+  assert.equal(fly(4, spray).s.status, "lost");
+  assert.equal(fly(4, pacifist).s.status, "lost");
+});
+
 test("steering, gates, guns and shields follow their rules", () => {
   const bare = (i, objs) => { const s = G.newState(i); s.objs = objs; return s; };
   const run = (s, input, n) => { const ev = []; for (let k = 0; k < n; k++) { G.step(s, input); ev.push(...s.events); s.events = []; } return ev.map((e) => e.e); };
@@ -117,9 +155,21 @@ test("steering, gates, guns and shields follow their rules", () => {
   const rock = (z) => ({ k: "rock", x: 0, y: 0, z, r: 1.5, hp: 2, rot: 0, spin: 0, v: 0 });
   s = bare(0, [rock(8), rock(14)]); s.chain = 9; run(s, idle(), 40); assert.equal(s.shield, G.SHIELD - 1, "two hits at once cost one shield"); assert.equal(s.chain, 0);
   s = bare(0, [{ ...rock(60), iron: true, hp: 99 }]); assert.ok(run(s, { ax: 0, ay: 0, fire: true }, 60).includes("tink")); assert.equal(s.objs[0].dead, undefined);
-  s = bare(4, G.build(4).filter((o) => o.k === "drone").slice(0, 2)); assert.ok(run(s, idle(), 500).includes("enemyfire")); assert.ok(s.shield < G.SHIELD);
   s = bare(6, []); run(s, { tx: 0, ty: 0 }, 150); assert.ok(Math.abs(s.x) > 2, "the black hole pulls a mouse too");
   s = bare(0, [{ k: "cell", x: 0, y: 0, z: 5 }]); s.shield = 2; run(s, idle(), 20); assert.equal(s.shield, 3);
+});
+
+test("the space between two openings is wall", () => {
+  const s = G.newState(2), w = G.build(2).find((o) => o.k === "source" && o.pick === 1); s.objs = [{ ...w, z: 4 }]; s.x = 3;
+  for (let k = 0; k < 20; k++) G.step(s, { tx: 3, ty: 0 });
+  assert.equal(s.shield, G.SHIELD - 1);
+});
+
+test("lights charge the booster, and a long chain multiplies points up to five times", () => {
+  const s = G.newState(0); s.objs = [{ k: "light", x: 0, y: 0, z: 6 }]; const before = s.energy;
+  for (let k = 0; k < 20; k++) G.step(s, idle());
+  assert.ok(s.energy > before && s.chain === 1);
+  assert.deepEqual([0, 7, 8, 16, 32, 400].map((chain) => G.mult({ chain })), [1, 1, 2, 3, 5, 5]);
 });
 
 test("a data core the Echo dropped comes round again until it is picked up", () => {

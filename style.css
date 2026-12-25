@@ -484,7 +484,7 @@ h2 { font-size: clamp(30px, 3.4vw, 46px); }
   overflow: hidden;
 }
 .app-window {
-  width: min(360px, 88%);
+  width: min(480px, 92%);
   border-radius: var(--r-panel);
   background: var(--hull-2);
   border: 1px solid var(--rule-strong);
@@ -1993,3 +1993,42 @@ body:is(.game-on, .game-near) :is(.chat-launcher, .chat-greet) { opacity: 0; poi
 }
 
 .chat-msg { overflow-wrap: anywhere; }
+
+/* =========================================================
+   PAUSED MOTION
+   script.js marks every animation that never ends. They hold
+   still while the visitor has motion paused, and in sections
+   that are off screen, where they would only cost battery.
+========================================================= */
+.still .endless, .still .endless::before, .still .endless::after,
+.offscreen .endless, .offscreen .endless::before, .offscreen .endless::after { animation-play-state: paused !important; }
+
+.motion-toggle {
+  margin-left: auto; padding: 4px 0;
+  font-size: 13px; color: var(--muted);
+  text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 4px;
+}
+.motion-toggle:hover { color: var(--text); text-decoration-color: var(--foil); }
+.footer-links button, .mobile-nav-footer button { font: inherit; color: inherit; }
+.footer-links button:hover, .mobile-nav-footer button:hover { color: var(--text); }
+.command-options em { font-style: normal; }
+
+.zen-shot { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--r-control); }
+.tile-acts { display: flex; flex-shrink: 0; gap: 8px; }
+a.project-arrow { display: inline-flex; align-items: center; }
+.project-arrow.live, .project-card:hover .project-arrow.live { border-color: var(--foil); color: var(--foil); }
+.hero-facts b { color: var(--text); font-weight: 600; }
+
+/* On a phone the project tiles and services sit in a row you swipe, with the next one
+   peeking in, instead of one very long column */
+@media (max-width: 680px) {
+  .project-grid, .takeon-grid {
+    display: flex; gap: 12px;
+    margin-inline: -16px; padding: 2px 16px 14px;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 16px;
+    scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent;
+  }
+  .project-grid > *, .takeon-grid > * { flex: 0 0 85%; scroll-snap-align: start; }
+  .tile-foot { flex-wrap: wrap; }
+}

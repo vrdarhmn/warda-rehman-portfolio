@@ -79,6 +79,9 @@
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(value)); } catch { /* private mode, full storage */ }
   }
 
+  // only ever link to GitHub itself, whatever the answer says
+  const onGitHub = (url) => (/^https:\/\/github\.com\//.test(url) ? url : "");
+
   async function getJSON(url) {
     const res = await fetch(url, { headers: { Accept: "application/vnd.github+json" }, signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined });
     if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
@@ -91,7 +94,7 @@
     try {
       const list = await getJSON(`${API}/users/${OWNER}/repos?per_page=100&sort=pushed`);
       const repos = {};
-      for (const r of list) repos[r.name.toLowerCase()] = { pushed: r.pushed_at, name: r.name, url: r.html_url, fork: r.fork };
+      for (const r of list) repos[r.name.toLowerCase()] = { pushed: r.pushed_at, name: r.name, url: onGitHub(r.html_url), fork: r.fork };
       // start from the last known runs, so one refused call doesn't wipe a good status
       const runs = { ...(cached && cached.data && cached.data.runs) };
       const withWorkflow = Object.values(projects).filter((p) => p.gh && p.gh.workflow);
@@ -99,7 +102,7 @@
         try {
           const d = await getJSON(`${API}/repos/${OWNER}/${gh.repo}/actions/workflows/${gh.workflow}/runs?branch=main&per_page=1&exclude_pull_requests=true`);
           const run = d.workflow_runs && d.workflow_runs[0];
-          if (run) runs[gh.repo.toLowerCase()] = { status: run.status, conclusion: run.conclusion, at: run.updated_at, url: run.html_url };
+          if (run) runs[gh.repo.toLowerCase()] = { status: run.status, conclusion: run.conclusion, at: run.updated_at, url: onGitHub(run.html_url) };
         } catch { /* one workflow failing to load leaves that card on its push time */ }
       }));
       const data = { repos, runs };

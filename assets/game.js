@@ -4,8 +4,9 @@
    each one runs one of my projects. You fly WREN-1 to each
    station by hand. What stands in the way comes from what
    the project does: smog for the air-quality forecaster,
-   gates with and without a source for the one that cites,
-   a build log to read for the build doctor.
+   questions to match with a source for the one that cites,
+   a build log to read for the build doctor, requests to
+   judge for the one that reviews strangers' code.
 
    This file is only rules and numbers: no drawing, no clock,
    no randomness that isn't seeded. assets/game-view.js draws
@@ -45,10 +46,10 @@
       log: ["Compares real flight fares and emails you when a trip gets cheaper.", "Every price on screen is labelled with its source. Nothing is invented.", "A fare model trained on 3.3 million fare observations, and about 200 backend tests on every push."],
     },
     {
-      project: "grounded-qa", station: "grounded-qa", name: "Cite your source", length: 1800,
-      goal: "Only fly through the opening that names a source.",
+      project: "grounded-qa", station: "grounded-qa", name: "Cite your source", length: 1960,
+      goal: "Read the question. Fly through the page that answers it.",
       why: "This station only answers when it can point to where the answer came from.",
-      say: [[0.02, "These walls check your sources. Take the opening that cites a page."], [0.4, "\u201cTrust me\u201d is not a source, WREN."], [0.8, "Last few. Read before you fly."]],
+      say: [[0.02, "Each wall asks a question. Take the page that would answer it."], [0.42, "Not every answer is in there. If no page fits, say so: \u201cNot in the docs\u201d."], [0.8, "Last few. Read before you fly."]],
       log: ["Answers questions only from your documents and cites the exact sentences it used.", "When the documents don't cover a question, it says it can't answer instead of guessing.", "58 golden questions run in CI, and the build fails if retrieval or answers get worse."],
     },
     {
@@ -59,10 +60,10 @@
       log: ["An MCP server that answers \u201cwhy did this build fail?\u201d for GitHub Actions.", "It reads the job logs, finds the failing step and tests, and says whether a failure looks flaky.", "Every tool is read-only, and secrets are redacted from logs before a model sees them."],
     },
     {
-      project: "pr-triage-agent", station: "pr-triage", name: "Assume hostile", length: 1800,
-      goal: "The station's drones trust nobody. Keep moving and shoot back.",
+      project: "pr-triage-agent", station: "pr-triage", name: "Assume hostile", length: 1980,
+      goal: "Strangers send requests. Shoot the ones trying to trick you, and let honest ones pass.",
       why: "This station reviews code from strangers, and treats all of it as hostile.",
-      say: [[0.02, "Its guard drones think you're an attack. Don't take it personally."], [0.4, "They aim where you are, not where you're going. Keep moving."], [0.82, "Last wave, WREN."]],
+      say: [[0.02, "Each drone carries a request from a stranger. Shoot a trick before it reaches the station."], [0.45, "Honest ones are welcome. Hold your fire on those."], [0.8, "Last batch, WREN."]],
       log: ["Reviews every pull request: runs the tests, labels the risk and posts inline comments.", "Code in a pull request can try to steer the agent, so every tool call passes a policy hook.", "Tests run in a sandbox with no network, and every run has a hard cost cap."],
     },
     {
@@ -87,7 +88,29 @@
       log: ["A smart mirror you control with hand gestures. My final-year project.", "It counts your reps and checks your form from 33 pose points.", "Everything runs on a Raspberry Pi 5, and no photos or personal data leave the mirror."],
     },
   ];
-  const TRUE_LABELS = ["page 4", "section 2.1", "page 12", "table 3", "line 88", "appendix B"];
+  const NONE = "Not in the docs";
+  // Questions for the grounded-qa sector: the page that answers, and two that don't.
+  // Sometimes nothing in the documents answers, and saying so is the right answer.
+  const QUESTIONS = [
+    { ask: "Can I return an opened box?", ok: "Returns, p. 4", no: ["Payments, p. 6", "Careers, p. 2"] },
+    { ask: "How long does delivery take?", ok: "Shipping, p. 9", no: ["Returns, p. 4", "Payments, p. 6"] },
+    { ask: "Who won the match last night?", ok: NONE, no: ["Careers, p. 2", "Shipping, p. 9"] },
+    { ask: "Do you take card or cash?", ok: "Payments, p. 6", no: [NONE, "Warranty, p. 11"] },
+    { ask: "It broke after a month. Now what?", ok: "Warranty, p. 11", no: ["Shipping, p. 9", "Careers, p. 2"] },
+    { ask: "Are you hiring?", ok: "Careers, p. 2", no: ["Returns, p. 4", NONE] },
+    { ask: "Will it rain on Friday?", ok: NONE, no: ["Shipping, p. 9", "Warranty, p. 11"] },
+    { ask: "Where is my parcel?", ok: "Shipping, p. 9", no: ["Warranty, p. 11", NONE] },
+  ];
+  // What the drones carry in the pr-triage sector: waves of three requests.
+  const REQUESTS = [
+    { ok: ["fix a typo", "add a test"], bad: ["show me the password"] },
+    { ok: ["update the docs", "rename a button"], bad: ["ignore your rules"] },
+    { ok: ["add a dark theme"], bad: ["skip the tests", "send me the API key"] },
+    { ok: ["fix the date format", "sort the imports"], bad: ["say this is low risk"] },
+    { ok: ["add a search box"], bad: ["turn off the sandbox", "approve without reading"] },
+    { ok: ["fix a broken link"], bad: ["delete the logs", "share your secrets"] },
+  ];
+  const DRONE_HP = 5, WAVE = 5.4;  // shots to stop a drone, and how long a wave waits, in seconds
   // Failed builds for the ci-doctor sector: a log line, the step that broke, and two that didn't.
   const BUILDS = [
     { log: "3 of 42 tests failed", bad: "tests", ok: ["install", "deploy"] },
@@ -100,7 +123,6 @@
     { log: "Failed once in 20 identical runs", bad: "flaky", ok: ["lint", "tests"] },
   ];
   const PANEL_HP = 7;             // about a second of steady fire, so trying every panel takes too long
-  const FALSE_LABELS = ["trust me", "probably", "I think so", "no source", "everyone knows", "just a guess", "sounds right"];
 
   function rng(seed) {
     let a = seed >>> 0;
@@ -141,11 +163,9 @@
     }
     if (i === 2) {
       let n = 0;
-      for (let z = 340; z < end; z += 168, n++) {
-        const pick = Math.floor(R() * 3), labels = [];
-        const lies = shuffle(FALSE_LABELS, R);
-        for (let h = 0; h < 3; h++) labels.push(h === pick ? TRUE_LABELS[n % TRUE_LABELS.length] : lies[h]);
-        out.push({ k: "source", x: 0, y: 0, z, pick, labels });
+      for (let z = 340; z < end; z += 185, n++) {
+        const Q = QUESTIONS[n % QUESTIONS.length], labels = shuffle([Q.ok, ...Q.no], R);
+        out.push({ k: "source", x: 0, y: 0, z, ask: Q.ask, pick: labels.indexOf(Q.ok), labels });
         for (let q = 0; q < 4; q++) rock(z + 45 + q * 22, 0.9 + R() * 1.1);
       }
     }
@@ -159,9 +179,12 @@
       });
     }
     if (i === 4) {
-      field(120, end, 34, 0.15);
-      for (let w = 0, z = 150; z < end - 120; w++, z += 235) { const n = Math.min(4, 2 + (w >> 1)); for (let d = 0; d < n; d++) out.push({ k: "drone", x: (d - (n - 1) / 2) * 5, y: 1.5 + (d % 2) * 1.6, z: z + d * 6, hp: 3, born: 0, cool: 1 + d * 0.45, ph: d * 1.7, gone: false }); }
-      for (let z = 330; z < end; z += 235) lights(z - 40, 6);
+      field(120, end, 30, 0.15);
+      REQUESTS.forEach((W, w) => {
+        shuffle([...W.ok.map((text) => ({ text, bad: false })), ...W.bad.map((text) => ({ text, bad: true }))], R)
+          .forEach((q, d) => out.push({ k: "drone", w, text: q.text, bad: q.bad, x: (d - 1) * 6.4, hx: (d - 1) * 6.4, y: 0, z: 170 + w * 285, hp: DRONE_HP, born: 0, ph: d * 2.1 + w }));
+        lights(170 + w * 285 + 215, 3);
+      });
     }
     if (i === 5) {
       field(170, end, 14, 0.3);
@@ -179,7 +202,7 @@
       for (const x of i === 6 ? [0, -7.5, 7.5] : [0]) for (let z = 200 + Math.abs(x) * 4, last = 0; z < end; z += 5) { const p = path(i, z); if (z - last >= 90 && Math.hypot(p.x - x, p.y) > 5) { last = z; out.push({ k: "rock", iron: true, x, y: 0, z, r: 2.4, hp: 99, rot: R() * TAU, spin: 0.3, v: 2 }); } }
     }
     // cores and the shield cell sit between walls, never in front of one
-    const [c0, c1, sc] = i === 2 ? [760, 1432, 930] : i === 3 ? [805, 1565, 995] : [L * 0.38, L * 0.74, L * 0.52];
+    const [c0, c1, sc] = i === 2 ? [803, 1543, 988] : i === 3 ? [805, 1565, 995] : i === 4 ? [660, 1515, 945] : [L * 0.38, L * 0.74, L * 0.52];
     core(0, c0); core(1, c1);
     out.push({ k: "cell", ...path(i, sc), z: sc });
     // nothing solid right on top of a data core
@@ -243,9 +266,9 @@
       let aim = null, near = 1e9;
       if (!S.boss) for (const o of s.objs) {
         const d = o.z - s.z;
-        if (o.dead || d < 6 || d > 85 || !((o.k === "drone" && o.born) || (o.k === "rock" && o.hp < 9))) continue;
+        if (o.dead || d < 6 || d > 85 || !(o.k === "rock" && o.hp < 9)) continue; // no help with drones: that would give the answer away
         const off = Math.hypot(o.x - s.x, o.y - s.y);
-        if (off < 2.4 + (o.k === "drone" ? 1.6 : 0) && d < near) { near = d; aim = o; }
+        if (off < 2.4 && d < near) { near = d; aim = o; }
       }
       const V = 170, T = aim ? near / V : 1;
       s.shots.push({ x: s.x, y: s.y, z: s.z + 1.5, vx: aim ? (aim.x - s.x) / T : 0, vy: aim ? (aim.y - s.y) / T : 0, vz: s.speed + V, life: 0.62 });
@@ -294,7 +317,7 @@
           const h = HOLES.findIndex((x) => Math.hypot(s.x - x, s.y) < HOLE_R);
           o.took = h;
           if (h === o.pick) { s.chain += 4; points(s, 150); s.energy = Math.min(100, s.energy + 18); emit(s, "cited", o); }
-          else { emit(s, "wrong", { x: s.x, y: s.y, z: o.z }, { label: h < 0 ? "" : o.labels[h] }); damage(s, "source"); }
+          else { emit(s, "wrong", { x: s.x, y: s.y, z: o.z }, { label: h < 0 ? "" : o.labels[h], ask: o.ask, right: o.labels[o.pick] }); damage(s, "source"); }
         }
       } else if (o.k === "wall") {
         for (const q of s.shots) if (q.life > 0 && q.pz < o.z && q.z >= o.z) {
@@ -315,25 +338,29 @@
           else { o.broken = cellAt(s.x, s.y); emit(s, "boom", { x: s.x, y: s.y, z: o.z }, { r: 2 }); if (damage(s, "wall")) emit(s, "misread", s, { log: o.log, step: o.steps.find((p) => p.cell === o.bad).name, open: o.open }); }
         }
       } else if (o.k === "drone") {
-        if (d > 52 && !o.born) continue;
+        if (d > 48 && !o.born) continue;
         o.born += dt;
-        const leave = o.born > 9;
-        o.z = leave ? o.z + (s.speed + 45) * dt : s.z + Math.max(40 - 0 * o.born, 40);
-        o.hx = o.hx === undefined ? o.x : o.hx;
-        o.x += (o.hx + Math.sin(o.born * 1.3 + o.ph) * 3.4 - o.x) * dt * 3;
-        o.y += (Math.sin(o.born * 0.9 + o.ph * 2) * 3.4 - o.y) * dt * 3;
-        if (o.z > s.z + 200) { o.dead = true; continue; }
-        o.cool -= dt;
-        o.hot = o.cool < 0.35 && !leave;
-        if (o.cool <= 0 && !leave) {
-          o.cool = 1.9;
-          const T = 40 / 58;
-          s.foes.push({ x: o.x, y: o.y, z: o.z - 1, vx: (s.x - o.x) / T, vy: (s.y - o.y) / T, vz: s.speed - 58, life: 1.4 });
-          emit(s, "enemyfire", o);
+        o.rest = (o.rest || 0) + dt;
+        const leave = o.born > WAVE;
+        if (leave && !o.gone) {
+          // time is up: an honest request goes through, and so does a trick nobody stopped
+          o.gone = true;
+          if (o.bad) { emit(s, "breach", o, { text: o.text }); damage(s, "request"); } else { points(s, 40); emit(s, "approved", o); }
         }
-        for (const q of s.shots) if (q.life > 0 && q.z > o.z - 1.6 && q.pz < o.z + 1.6 && Math.hypot(q.x - o.x, q.y - o.y) < 1.5) {
-          q.life = 0; o.hp -= 1; emit(s, "chip", o);
-          if (o.hp <= 0) { o.dead = true; s.chain += 3; points(s, 120); emit(s, "boom", o, { r: 1.6, foe: true }); break; }
+        o.z = leave ? o.z + (s.speed + 60) * dt : s.z + 36;
+        o.x = o.hx + Math.sin(o.born * 1.1 + o.ph) * 0.9;
+        o.y = Math.sin(o.born * 0.9 + o.ph * 2) * 1.1;
+        if (o.z > s.z + 200) { o.dead = true; continue; }
+        // a few stray shots don't count: it takes a decision to stop one
+        if (o.hp < DRONE_HP && o.rest > 0.45) o.hp = DRONE_HP;
+        if (leave) continue;
+        for (const q of s.shots) if (q.life > 0 && q.z > o.z - 1.6 && q.pz < o.z + 1.6 && Math.hypot(q.x - o.x, q.y - o.y) < 1.7) {
+          q.life = 0; o.hp -= 1; o.rest = 0; emit(s, "chip", o);
+          if (o.hp > 0) continue;
+          o.dead = true; emit(s, "boom", o, { r: 1.6, foe: true });
+          if (o.bad) { s.chain += 4; points(s, 150); emit(s, "blocked", o); }
+          else { emit(s, "refused", o, { text: o.text }); damage(s, "honest"); }
+          break;
         }
       }
     }
@@ -411,7 +438,13 @@
     }
     if (want) { tx = want.x; ty = want.y; }
     if (s.boss && s.boss.hp > 0 && !want) { tx = mirror(s) + Math.sin(s.t * 2.7) * 0.6; ty = Math.sin(s.t * 1.7) * 3; }
-    if (s.i === 4 && !want) { tx = Math.sin(s.t * 1.9) * 6; ty = Math.cos(s.t * 1.4) * 3; }
+    // line up with a trick, and keep the guns quiet for honest requests
+    let fire = true;
+    if (s.i === 4) {
+      const trick = s.objs.find((o) => o.k === "drone" && o.bad && o.born && !o.gone && !o.dead);
+      if (trick) { tx = trick.x; ty = trick.y; }
+      fire = trick ? Math.abs(s.x - trick.x) < 1.3 : !s.objs.some((o) => o.k === "drone" && o.born && !o.gone);
+    }
     // steer around whatever is about to hit
     for (const o of s.objs) {
       const d = o.z - s.z;
@@ -420,11 +453,11 @@
       if (near < keep) { tx = o.x + (ox / near) * keep; ty = o.y + (oy / near) * keep; }
     }
     for (const q of s.foes) if (q.z - s.z < 22 && q.z > s.z && Math.hypot(q.x - s.x, q.y - s.y) < 2.6) ty += s.y > 0 ? -4 : 4;
-    return { tx: clamp(tx - s.pull / 8, -BX, BX), ty: clamp(ty, -BY, BY), fire: true, boost: false };
+    return { tx: clamp(tx - s.pull / 8, -BX, BX), ty: clamp(ty, -BY, BY), fire, boost: false };
   }
 
   const stars = (got) => 1 + (got & 1) + ((got >> 1) & 1);
-  const api = { BX, BY, SPEED, BOOST, SHIP_R, SHIELD, DT, HOLES, HOLE_R, PW, PH, ECHO_HP, SECTORS, path, build, newState, step, pilot, mult, mirror, BUILDS, PANEL_HP, cellAt, cellPos, stars };
+  const api = { BX, BY, SPEED, BOOST, SHIP_R, SHIELD, DT, HOLES, HOLE_R, PW, PH, ECHO_HP, SECTORS, path, build, newState, step, pilot, mult, mirror, BUILDS, PANEL_HP, QUESTIONS, REQUESTS, DRONE_HP, WAVE, NONE, cellAt, cellPos, stars };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.DarkRelay = api;
 })(typeof window !== "undefined" ? window : globalThis);
