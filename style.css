@@ -34,6 +34,9 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* A class that sets display must not bring back something the page has hidden. */
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; scroll-padding-top: 84px; overflow-x: clip; }
 
 body {

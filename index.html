@@ -8,7 +8,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vrdarhmn.github.io/warda-rehman-portfolio/" />
   <meta property="og:title" content="Syeda Warda Rehman — AI and Machine Learning Engineer" />
-  <meta property="og:description" content="AI and machine learning engineer, open to graduate and junior roles: 16 projects in agents, retrieval, forecasting and computer vision, live build status from GitHub, a CV and a small gravity game." />
+  <meta property="og:description" content="AI and machine learning engineer, open to graduate and junior roles: 16 projects in agents, retrieval, forecasting and computer vision, live build status from GitHub, a CV and a space flight game." />
   <meta property="og:image" content="https://vrdarhmn.github.io/warda-rehman-portfolio/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -25,7 +25,7 @@
     "address": { "@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Iqra University" },
     "knowsAbout": ["Machine learning", "AI agents", "Retrieval-augmented generation", "LLM evaluation", "Model Context Protocol", "Computer vision", "Python", "TensorFlow", "XGBoost", "FastAPI"],
-    "sameAs": ["https://github.com/vrdarhmn", "https://linkedin.com/in/warda-rehman22"]
+    "sameAs": ["https://github.com/vrdarhmn", "https://www.linkedin.com/in/wrdarhmn/"]
   }
   </script>
   <meta name="theme-color" content="#06090f" />
@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=24" />
+  <link rel="stylesheet" href="style.css?v=25" />
   <script>
     // Hide what will animate in before the first paint. If script.js never
     // starts the animations, show everything after three seconds.
@@ -119,7 +119,7 @@
       <a href="#contact">Contact</a>
       <div class="mobile-nav-footer">
         <a href="mailto:s.wardarehman22@gmail.com">s.wardarehman22@gmail.com</a>
-        <span><a href="Syeda-Warda-Rehman-CV.pdf" download>CV ↓</a><a href="https://github.com/vrdarhmn" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/warda-rehman22" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></span>
+        <span><a href="Syeda-Warda-Rehman-CV.pdf" download>CV ↓</a><a href="https://github.com/vrdarhmn" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/wrdarhmn/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></span>
       </div>
     </div>
   </div>
@@ -144,7 +144,7 @@
           <a href="#work" class="button button-primary">See my work</a>
           <a href="Syeda-Warda-Rehman-CV.pdf" class="button button-secondary" download>Download CV</a>
           <a href="https://github.com/vrdarhmn" class="button button-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://linkedin.com/in/warda-rehman22" class="button button-secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/wrdarhmn/" class="button button-secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
         <ul class="hero-facts" data-enter>
           <li><span class="status-dot ping" aria-hidden="true"></span>Open to graduate and junior roles in AI, machine learning and Python</li>
@@ -515,7 +515,7 @@
                 <h3>AI &amp; Data Science Intern <span>10Pearls</span></h3>
                 <ul class="xp-points">
                   <li>Built PEARLSAQI, an end-to-end pipeline that forecasts the air quality index three days ahead for 12 Pakistani cities.</li>
-                  <li>Engineered 108 time-series features and benchmarked ridge regression, random forest, XGBoost and TensorFlow models. The served XGBoost model scores R² 0.913 (MAE 8.8 AQI) on held-out data.</li>
+                  <li>Engineered 108 time-series features and benchmarked ridge regression, random forest, XGBoost and TensorFlow models. The served XGBoost model scores R² 0.913 (MAE 8.8 AQI) on held-out data for the next day; days two and three are less certain.</li>
                   <li>Automated hourly ingestion and daily retraining with GitHub Actions, with a model registry that only promotes a model when it beats the one in production.</li>
                   <li>Shipped a Flask API and React dashboard that explains every forecast with SHAP and flags hazardous levels.</li>
                 </ul>
@@ -539,8 +539,8 @@
                 <p class="xp-when">2026 <i>·</i> Final-year project</p>
                 <h3>Reflekt AI smart mirror <span>Iqra University</span></h3>
                 <ul class="xp-points">
-                  <li>A Raspberry Pi 5 mirror for posture analysis, skin-condition classification and progress tracking, all processed on the device with no cloud.</li>
-                  <li>Posture from MediaPipe BlazePose (33 keypoints); skin classification with a MobileNetV2 model fine-tuned and run in TensorFlow Lite; controlled by hand gestures.</li>
+                  <li>Built with my teammate Sajjad: a Raspberry Pi 5 mirror for posture analysis, skin analysis and progress tracking, all processed on the device with no cloud.</li>
+                  <li>Posture from MediaPipe BlazePose (33 keypoints), controlled by hand gestures. We fine-tuned a MobileNetV2 model for skin conditions; the version on GitHub uses OpenCV colour and shape rules instead.</li>
                 </ul>
                 <div class="xp-links"><button type="button" data-open-project="reflekt-ai">Project details</button></div>
               </div>
@@ -673,7 +673,7 @@
             <div class="stage"><span>T-03</span><strong>Measure it</strong><small>A golden question set runs in CI, and the build fails when quality drops.</small><div class="stage-links"><em>Enforced in</em><button type="button" data-open-project="grounded-qa">grounded-qa</button><button type="button" data-open-project="eval-toolkit">eval-toolkit</button><button type="button" data-open-project="ci-doctor-mcp">ci-doctor-mcp</button></div></div>
             <div class="stage"><span>T-02</span><strong>Cite or decline</strong><small>Answers quote their sources, and say so when the sources don't cover the question.</small><div class="stage-links"><em>Enforced in</em><button type="button" data-open-project="grounded-qa">grounded-qa</button><button type="button" data-ask>Mission control</button></div></div>
             <div class="stage"><span>T-01</span><strong>Keep the model in bounds</strong><small>Rules set the risk, untrusted code runs in a sandbox, and anything that can't be undone asks first.</small><div class="stage-links"><em>Enforced in</em><button type="button" data-open-project="pr-triage-agent">pr-triage-agent</button><button type="button" data-open-project="bilingual-support-bot">Support Bot</button><button type="button" data-open-project="zen-ai-assistant">Zen</button></div></div>
-            <div class="stage"><span>T-00</span><strong>Test on unseen data</strong><small>Reported scores come from blind holdout sets written before any tuning.</small><div class="stage-links"><em>Enforced in</em><button type="button" data-open-project="ci-doctor-mcp">ci-doctor-mcp</button><button type="button" data-open-project="sheet-skills">sheet-skills</button><button type="button" data-ask>Mission control</button></div></div>
+            <div class="stage"><span>T-00</span><strong>Test on unseen data</strong><small>Scores come from examples the code had not seen, and I report the first run, not just the best one.</small><div class="stage-links"><em>Enforced in</em><button type="button" data-open-project="ci-doctor-mcp">ci-doctor-mcp</button><button type="button" data-open-project="sheet-skills">sheet-skills</button><button type="button" data-ask>Mission control</button></div></div>
           </div>
         </div>
       </div>
@@ -1009,7 +1009,7 @@
             </div>
             <div class="contact-links">
               <a class="button button-secondary" href="https://github.com/vrdarhmn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a class="button button-secondary" href="https://linkedin.com/in/warda-rehman22" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="button button-secondary" href="https://www.linkedin.com/in/wrdarhmn/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
               <a class="button button-secondary" href="Syeda-Warda-Rehman-CV.pdf" download>CV ↓</a>
             </div>
           </div>
@@ -1047,7 +1047,7 @@
       </div>
       <div class="footer-links">
         <a href="https://github.com/vrdarhmn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://linkedin.com/in/warda-rehman22" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://www.linkedin.com/in/wrdarhmn/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a href="mailto:s.wardarehman22@gmail.com">Email</a>
         <a href="Syeda-Warda-Rehman-CV.pdf" download>CV ↓</a>
         <a href="#top">Back to top ↑</a>
@@ -1107,7 +1107,7 @@
   </div>
 
   <!-- ============ MISSION CONTROL (chat) ============ -->
-  <button class="chat-launcher" id="chatLauncher" aria-label="Ask mission control" aria-controls="chatPanel" aria-expanded="false" data-kb="assets/chat/kb.js?v=2" hidden>
+  <button class="chat-launcher" id="chatLauncher" aria-label="Ask mission control" aria-controls="chatPanel" aria-expanded="false" data-kb="assets/chat/kb.js?v=3" hidden>
     <span class="chat-launcher-orb" aria-hidden="true"><i></i></span>
     <span class="chat-launcher-text">Ask mission control</span>
   </button>
@@ -1151,7 +1151,7 @@
     <p class="chat-foot">Runs in your browser. Nothing you type is sent anywhere.</p>
   </section>
 
-  <script src="script.js?v=22"></script>
+  <script src="script.js?v=23"></script>
   <script src="assets/planets.js?v=2"></script>
   <script src="assets/telemetry.js?v=3"></script>
   <script src="assets/chat/bot.js?v=1"></script>

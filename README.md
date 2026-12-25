@@ -1,6 +1,6 @@
 # Syeda Warda Rehman — Portfolio
 
-The portfolio of Syeda Warda Rehman, an AI and machine learning engineer looking for graduate and junior roles. It is space-themed and lively: a twinkling starfield, a planet hero in a tracking frame, projects presented as missions and skills as constellations, with an Experience section, a one-page CV for recruiters and a small gravity game. Each project card shows its **live build status** from GitHub, and **mission control**, a chat in the corner, answers questions about the projects by quoting their docs.
+The portfolio of Syeda Warda Rehman, an AI and machine learning engineer looking for graduate and junior roles. It is space-themed and lively: a twinkling starfield, a planet hero in a tracking frame, projects presented as missions and skills as constellations, with an Experience section, a one-page CV for recruiters and a space flight game. Each project card shows its **live build status** from GitHub, and **mission control**, a chat in the corner, answers questions about the projects by quoting their docs.
 
 Live: https://vrdarhmn.github.io/warda-rehman-portfolio/
 

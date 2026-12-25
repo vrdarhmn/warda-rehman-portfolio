@@ -40,13 +40,13 @@
     <h1>SYEDA WARDA REHMAN</h1>
     <p class="role">AI &amp; Machine Learning Engineer | Python | Generative AI | Computer Vision</p>
     <p class="contact">
-      <span>Karachi, Pakistan</span><span>s.wardarehman22@gmail.com</span><span>linkedin.com/in/warda-rehman22</span><span>github.com/vrdarhmn</span>
+      <span>Karachi, Pakistan</span><span><a href="mailto:s.wardarehman22@gmail.com">s.wardarehman22@gmail.com</a></span><span><a href="https://www.linkedin.com/in/wrdarhmn/">linkedin.com/in/wrdarhmn</a></span><span><a href="https://github.com/vrdarhmn">github.com/vrdarhmn</a></span>
     </p>
     <p class="contact"><span>Portfolio: vrdarhmn.github.io/warda-rehman-portfolio</span></p>
   </header>
 
   <h2>Summary</h2>
-  <p class="summary">Computer Science graduate (B.Sc., Iqra University, CGPA 3.58; convocation January 2027) who builds AI that shows its work. At 10Pearls I built an end-to-end air-quality forecasting pipeline (XGBoost, R² 0.913 on held-out data); my own projects include Claude agents and retrieval systems that cite their sources and are tested in CI, and an on-device computer vision mirror on a Raspberry Pi 5. Looking for graduate or junior roles as an AI engineer, machine learning engineer or Python developer.</p>
+  <p class="summary">Computer Science graduate (B.Sc., Iqra University, CGPA 3.58; convocation January 2027) who builds AI that shows its work. At 10Pearls I built an end-to-end air-quality forecasting pipeline (XGBoost, next-day R² 0.913 on held-out data); my own projects include Claude agents and retrieval systems that cite their sources and are tested in CI, and an on-device computer vision mirror on a Raspberry Pi 5. Looking for graduate or junior roles as an AI engineer, machine learning engineer or Python developer.</p>
 
   <h2>Education</h2>
   <div class="item">
@@ -72,7 +72,7 @@
     <p class="sub">PEARLSAQI: air-quality forecasting for 12 Pakistani cities (pearlsaqi.vercel.app)</p>
     <ul>
       <li>Built an end-to-end pipeline that collects hourly air-quality and weather data and forecasts the AQI three days ahead.</li>
-      <li>Engineered 108 time-series features and benchmarked ridge regression, random forest, XGBoost and TensorFlow models; the deployed XGBoost model scores R² 0.913 (MAE 8.8 AQI) on held-out data.</li>
+      <li>Engineered 108 time-series features and benchmarked ridge regression, random forest, XGBoost and TensorFlow models; the deployed XGBoost model scores R² 0.913 (MAE 8.8 AQI) on held-out data for next-day forecasts.</li>
       <li>Automated hourly ingestion and daily retraining with GitHub Actions, with a model registry that promotes a new model only when it beats the one in production.</li>
       <li>Shipped a Flask API and React dashboard that explains every forecast with SHAP and flags hazardous AQI levels.</li>
     </ul>
@@ -87,7 +87,7 @@
 
   <h2>Projects</h2>
   <div class="proj"><b>Reflekt AI, smart mirror (final-year project)</b> <span class="tech">Raspberry Pi 5, MediaPipe, TensorFlow Lite, OpenCV</span>
-    <ul><li>On-device posture analysis with MediaPipe BlazePose (33 keypoints), skin-condition classification with a fine-tuned MobileNetV2 in TensorFlow Lite, and hand-gesture control; no data leaves the device.</li></ul></div>
+    <ul><li>Built with a teammate: on-device posture analysis with MediaPipe BlazePose (33 keypoints), skin analysis and hand-gesture control; no data leaves the device. We fine-tuned a MobileNetV2 for skin conditions; the public version uses OpenCV rules.</li></ul></div>
   <div class="proj"><b>FlyCompare, flight comparison with fare prediction</b> <span class="tech">React, TypeScript, FastAPI, PostgreSQL</span>
     <ul><li>Real fares from the Aviasales Data API, a log-ridge fare model trained on 3.3M fare observations, and emailed price alerts; about 200 backend tests run in GitHub Actions. Live at flycompare-ai.vercel.app.</li></ul></div>
   <div class="proj"><b>pr-triage-agent, code-review agent</b> <span class="tech">Claude Agent SDK, Python, OpenTelemetry</span>

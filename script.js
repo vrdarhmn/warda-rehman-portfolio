@@ -90,7 +90,7 @@ const projects = {
     title: "Reflekt AI",
     subtitle: "A smart mirror you control with hand gestures",
     overview:
-      "My final-year project. A camera behind a two-way mirror watches your hand, face and body, and the screen behind the glass gives you a skin analysis, a workout coach that counts your reps and checks your form, a personal diet plan and a progress dashboard for each person who uses it. Everything runs on a Raspberry Pi 5, and no photos or personal data leave the mirror.",
+      "My final-year project, built with my teammate Sajjad. A camera behind a two-way mirror watches your hand, face and body, and the screen behind the glass gives you a skin analysis, a workout coach that counts your reps and checks your form, a personal diet plan and a progress dashboard for each person who uses it. Everything runs on a Raspberry Pi 5, and no photos or personal data leave the mirror.",
     features: [
       "Hand-gesture cursor with MediaPipe Hands: point to move, a V-sign to click, a fist to go back",
       "Skin analysis on the skin only, with eyes, brows, lips and hair masked out using Face Mesh",
@@ -139,7 +139,7 @@ const projects = {
       "Finds flaky tests from re-runs and from commits that passed elsewhere",
       "Redacts tokens and secrets from every log",
       "209 tests and an eval gate in CI",
-      "Scored on blind holdout sets written before tuning"
+      "First run on logs it had not seen: 67% right on the cause, then 75% on a second set; the misses are now fixed"
     ],
     stack: ["TypeScript", "Node.js", "MCP SDK", "Zod", "Vitest", "GitHub API"],
     repo: "https://github.com/vrdarhmn/ci-doctor-mcp",
@@ -634,6 +634,7 @@ function openProject(id) {
   const live = $("#modalLive");
   live.hidden = !data.live;
   if (data.live) live.href = data.live;
+  else live.removeAttribute("href");
   const repo = $("#modalRepo");
   repo.href = data.repo || "https://github.com/vrdarhmn";
   repo.textContent = data.repo ? "Source code ↗" : "GitHub profile ↗";

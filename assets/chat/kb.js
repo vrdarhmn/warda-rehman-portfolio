@@ -1731,7 +1731,7 @@ window.MISSION_KB = {
     "Pi",
     "5"
    ],
-   "text": "My final-year project. A camera behind a two-way mirror watches your hand, face and body, and the screen behind the glass gives you a skin analysis, a workout coach that counts your reps and checks your form, a personal diet plan and a progress dashboard for each person who uses it. Everything runs on a Raspberry Pi 5, and no photos or personal data leave the mirror.\nHand-gesture cursor with MediaPipe Hands: point to move, a V-sign to click, a fist to go back.\nSkin analysis on the skin only, with eyes, brows, lips and hair masked out using Face Mesh.\nRep counting and form warnings for squats, push-ups, curls and shoulder press from 33 pose points.\nDiet plans from the Mifflin-St Jeor formula, adjusted for each person's goal.\nProfiles made with an on-screen keyboard, and a guest mode that saves nothing.\n107 automatic tests, including a click-through of every screen with no camera.\nTechnologies: Python, MediaPipe, OpenCV, pygame, Raspberry Pi 5."
+   "text": "My final-year project, built with my teammate Sajjad. A camera behind a two-way mirror watches your hand, face and body, and the screen behind the glass gives you a skin analysis, a workout coach that counts your reps and checks your form, a personal diet plan and a progress dashboard for each person who uses it. Everything runs on a Raspberry Pi 5, and no photos or personal data leave the mirror.\nHand-gesture cursor with MediaPipe Hands: point to move, a V-sign to click, a fist to go back.\nSkin analysis on the skin only, with eyes, brows, lips and hair masked out using Face Mesh.\nRep counting and form warnings for squats, push-ups, curls and shoulder press from 33 pose points.\nDiet plans from the Mifflin-St Jeor formula, adjusted for each person's goal.\nProfiles made with an on-screen keyboard, and a guest mode that saves nothing.\n107 automatic tests, including a click-through of every screen with no camera.\nTechnologies: Python, MediaPipe, OpenCV, pygame, Raspberry Pi 5."
   },
   {
    "id": "reflekt-ai:intro:0",
@@ -2232,7 +2232,7 @@ window.MISSION_KB = {
     "GitHub",
     "API"
    ],
-   "text": "An MCP server that answers “why did this build fail?” for GitHub Actions. Point Claude or any MCP client at a repository and it reads the job logs, finds the failing step, the error lines and the failing tests, says whether the failure looks flaky and suggests a next step. Every tool is read-only, and secrets are redacted from logs before a model sees them.\nFour read-only tools: failed runs, run diagnosis, flaky tests and job logs.\nGroups matrix jobs that failed the same way.\nFinds flaky tests from re-runs and from commits that passed elsewhere.\nRedacts tokens and secrets from every log.\n209 tests and an eval gate in CI.\nScored on blind holdout sets written before tuning.\nTechnologies: TypeScript, Node.js, MCP SDK, Zod, Vitest, GitHub API."
+   "text": "An MCP server that answers “why did this build fail?” for GitHub Actions. Point Claude or any MCP client at a repository and it reads the job logs, finds the failing step, the error lines and the failing tests, says whether the failure looks flaky and suggests a next step. Every tool is read-only, and secrets are redacted from logs before a model sees them.\nFour read-only tools: failed runs, run diagnosis, flaky tests and job logs.\nGroups matrix jobs that failed the same way.\nFinds flaky tests from re-runs and from commits that passed elsewhere.\nRedacts tokens and secrets from every log.\n209 tests and an eval gate in CI.\nFirst run on logs it had not seen: 67% right on the cause, then 75% on a second set; the misses are now fixed.\nTechnologies: TypeScript, Node.js, MCP SDK, Zod, Vitest, GitHub API."
   },
   {
    "id": "ci-doctor-mcp:intro:0",
@@ -3714,7 +3714,7 @@ window.MISSION_KB = {
    "project": "about",
    "title": "Getting in touch",
    "url": "#contact",
-   "text": "The quickest way to reach Warda is by email at s.wardarehman22@gmail.com. Warda is looking for graduate or junior roles as an AI engineer, machine learning engineer or Python developer, and is happy to hear about projects too. The CV can be downloaded from the site. The code is on GitHub at github.com/vrdarhmn, and Warda is on LinkedIn at linkedin.com/in/warda-rehman22.",
+   "text": "The quickest way to reach Warda is by email at s.wardarehman22@gmail.com. Warda is looking for graduate or junior roles as an AI engineer, machine learning engineer or Python developer, and is happy to hear about projects too. The CV can be downloaded from the site. The code is on GitHub at github.com/vrdarhmn, and Warda is on LinkedIn at linkedin.com/in/wrdarhmn.",
    "keywords": [
     "contact",
     "email",
