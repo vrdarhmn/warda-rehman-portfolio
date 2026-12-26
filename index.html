@@ -3,63 +3,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Syeda Warda Rehman — AI Developer, Python Developer and Computer Science student building intelligent software and practical systems." />
-  <meta name="theme-color" content="#05060f" />
-  <title>Syeda Warda Rehman — AI Developer</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='%23b69cff'/%3E%3Cellipse cx='32' cy='32' rx='28' ry='8' fill='none' stroke='%2362e6ff' stroke-width='3' transform='rotate(-20 32 32)'/%3E%3C/svg%3E" />
+  <meta name="description" content="Syeda Warda Rehman, AI and machine learning engineer in Karachi, open to graduate and junior roles: agents that review code in a sandbox, answers that cite their sources, and forecasts that explain themselves." />
+  <link rel="canonical" href="https://vrdarhmn.github.io/warda-rehman-portfolio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vrdarhmn.github.io/warda-rehman-portfolio/" />
+  <meta property="og:title" content="Syeda Warda Rehman — AI and Machine Learning Engineer" />
+  <meta property="og:description" content="AI and machine learning engineer, open to graduate and junior roles: 16 projects in agents, retrieval, forecasting and computer vision, live build status from GitHub, a CV and a space flight game." />
+  <meta property="og:image" content="https://vrdarhmn.github.io/warda-rehman-portfolio/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Syeda Warda Rehman, AI and machine learning engineer, next to a ringed planet" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Syeda Warda Rehman",
+    "jobTitle": "AI and Machine Learning Engineer",
+    "url": "https://vrdarhmn.github.io/warda-rehman-portfolio/",
+    "email": "mailto:s.wardarehman22@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Iqra University" },
+    "knowsAbout": ["Machine learning", "AI agents", "Retrieval-augmented generation", "LLM evaluation", "Model Context Protocol", "Computer vision", "Python", "TensorFlow", "XGBoost", "FastAPI"],
+    "sameAs": ["https://github.com/vrdarhmn", "https://www.linkedin.com/in/wrdarhmn/"]
+  }
+  </script>
+  <meta name="theme-color" content="#06090f" />
+  <title>Syeda Warda Rehman — AI and Machine Learning Engineer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='13' fill='%23e9edf3'/%3E%3Cellipse cx='32' cy='32' rx='28' ry='8' fill='none' stroke='%23e2b45c' stroke-width='3.5' transform='rotate(-20 32 32)'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="style.css?v=26" />
+  <script>
+    // Hide what will animate in before the first paint. If script.js never
+    // starts the animations, show everything after three seconds.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("motion");
+      setTimeout(function () { if (!window.__motion) document.documentElement.classList.remove("motion"); }, 3000);
+      try {
+        if (!sessionStorage.getItem("launched")) document.documentElement.classList.add("launching");
+      } catch (e) {}
+    }
+  </script>
 </head>
 
 <body>
-  <div class="launch" id="launch" aria-hidden="true">
-    <div class="launch-planet"><i></i></div>
-    <p class="launch-text">INITIALIZING SYSTEMS</p>
-    <div class="launch-bar"><span></span></div>
-  </div>
+  <a class="skip-link" href="#top">Skip to main content</a>
   <!-- Deep space background -->
-  <canvas id="starfield" aria-hidden="true"></canvas>
-  <div class="nebula nebula-a" aria-hidden="true"></div>
-  <div class="nebula nebula-b" aria-hidden="true"></div>
-  <div class="nebula nebula-c" aria-hidden="true"></div>
+  <!-- Launch countdown: plays once a visit; click or any key skips it -->
+  <div class="launch" id="launch" aria-hidden="true">
+    <div class="launch-core">
+      <svg class="launch-system" viewBox="0 30 160 100">
+        <defs>
+          <radialGradient id="launchPlanet" cx="36%" cy="30%" r="75%">
+            <stop offset="0" stop-color="#efe6d2" />
+            <stop offset="0.35" stop-color="#9db7cc" />
+            <stop offset="0.7" stop-color="#3d5f82" />
+            <stop offset="1" stop-color="#0f1c2e" />
+          </radialGradient>
+        </defs>
+        <g transform="rotate(-16 80 80)">
+          <ellipse class="launch-track" cx="80" cy="80" rx="66" ry="22" />
+          <path id="launchPath" class="launch-orbit" d="M14,80 a66,22 0 1,0 132,0 a66,22 0 1,0 -132,0" pathLength="100" />
+        </g>
+        <circle cx="80" cy="80" r="27" fill="url(#launchPlanet)" />
+        <circle class="launch-moon" r="3.6">
+          <animateMotion dur="1.15s" fill="freeze" rotate="0" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1">
+            <mpath href="#launchPath" />
+          </animateMotion>
+        </circle>
+      </svg>
+      <p class="launch-name">Syeda Warda Rehman</p>
+      <p class="launch-status"><span id="launchStatus">Countdown T-3</span></p>
+      <div class="launch-bar"><span></span></div>
+    </div>
+    <p class="launch-skip">Click or press any key to skip</p>
+  </div>
 
-  <div class="scroll-progress"><span id="scrollProgress"></span></div>
-  <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="alt-ruler" id="altRuler" aria-hidden="true"><span class="alt-mark"><b id="altLabel"></b></span></div>
 
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="siteHeader">
     <a href="#top" class="brand" aria-label="Go to homepage">
-      <span class="brand-mark"><i></i>WR</span>
-      <span class="brand-name">SYEDA WARDA REHMAN</span>
+      <span class="brand-mark" aria-hidden="true"><i></i></span>
+      <span class="brand-name">Warda Rehman</span>
     </a>
 
     <nav class="desktop-nav" aria-label="Primary navigation">
-      <a href="#work" data-nav="work"><span>01</span>Missions</a>
-      <a href="#about" data-nav="about"><span>02</span>About</a>
-      <a href="#skills" data-nav="skills"><span>03</span>Skills</a>
-      <a href="#journey" data-nav="journey"><span>04</span>Journey</a>
-      <a href="#contact" data-nav="contact"><span>05</span>Contact</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#experience" data-nav="experience">Experience</a>
+      <a href="#skills" data-nav="skills">Skills</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#play" data-nav="play">Play</a>
+      <a href="#contact" data-nav="contact">Contact</a>
     </nav>
 
     <div class="header-actions">
-      <button class="command-button" id="commandButton" aria-label="Open command menu"><span>⌘</span><span>K</span></button>
-      <a class="header-contact" href="mailto:s.wardarehman22@gmail.com">Open channel</a>
+      <button class="sfx-toggle" id="sfxToggle" type="button" aria-pressed="false"><span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="sfx-label">Sound off</span></button>
+      <button class="command-button" id="commandButton" aria-label="Open command menu">Ctrl K</button>
+      <a class="header-cv" href="Syeda-Warda-Rehman-CV.pdf" download aria-label="Download my CV as a PDF">CV <span aria-hidden="true">↓</span></a>
       <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
 
   <div class="mobile-nav" id="mobileNav">
     <div class="mobile-nav-inner">
-      <p class="eyebrow">NAVIGATION</p>
-      <a href="#work">01 — Missions</a>
-      <a href="#about">02 — About</a>
-      <a href="#skills">03 — Skills</a>
-      <a href="#journey">04 — Journey</a>
-      <a href="#contact">05 — Contact</a>
-      <div class="mobile-nav-footer"><a href="mailto:s.wardarehman22@gmail.com">s.wardarehman22@gmail.com</a></div>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#play">Play</a>
+      <a href="#contact">Contact</a>
+      <div class="mobile-nav-footer">
+        <a href="mailto:s.wardarehman22@gmail.com">s.wardarehman22@gmail.com</a>
+        <span><a href="Syeda-Warda-Rehman-CV.pdf" download>CV ↓</a><a href="https://github.com/vrdarhmn" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/wrdarhmn/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><button type="button" data-motion>Pause motion</button></span>
+      </div>
     </div>
   </div>
 
@@ -67,43 +129,57 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero section-shell">
-      <div class="hero-content reveal">
-        <div class="availability"><span class="status-dot"></span><span>Signal open · available for opportunities</span></div>
-        <p class="hero-kicker">AI DEVELOPER · PYTHON · GENERATIVE AI</p>
-        <h1>
-          I build software
-          <span class="gradient-text">that makes complex</span>
-          things feel simple.
+      <div class="hero-content">
+        <p class="hero-kicker" data-enter><b>WR-01</b>Syeda Warda Rehman</p>
+        <h1 class="hero-name" data-enter>
+          <span class="hero-name-word" data-text="WARDA" aria-hidden="true">WARDA</span>
+          <span class="sr-only">Syeda Warda Rehman, AI and machine learning engineer</span>
         </h1>
-        <p class="hero-description">
-          Computer Science student focused on Python, Generative AI,
-          intelligent systems and practical software engineering.
+        <p class="hero-role" data-enter><span class="sr-only">AI engineer, machine learning engineer and Python developer</span><span class="typed" id="heroTyped" aria-hidden="true" data-phrases='["AI &amp; machine learning engineer", "Python developer", "Generative AI developer", "Computer vision developer"]'>AI &amp; machine learning engineer</span><span class="block-caret" aria-hidden="true"></span></p>
+        <p class="hero-description" data-enter>
+          I've just finished a B.Sc. in Computer Science, and I build AI that shows its work:
+          answers that cite their sources, forecasts that explain themselves, and tests that
+          fail the build when quality drops.
         </p>
-        <div class="hero-actions">
-          <a href="#work" class="button button-primary magnetic"><span>Explore missions</span><span>↗</span></a>
-          <a href="Warda Rehman.pdf" class="button button-secondary magnetic" download>Download CV <span>↓</span></a>
+        <div class="hero-actions" data-enter>
+          <a href="#work" class="button button-primary">See my work</a>
+          <a href="Syeda-Warda-Rehman-CV.pdf" class="button button-secondary" download>Download CV</a>
+          <a href="https://github.com/vrdarhmn" class="button button-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/wrdarhmn/" class="button button-secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
-        <div class="hero-coords">
-          <div><span>ORIGIN</span><strong>Karachi, PK</strong></div>
-          <div><span>STATUS</span><strong class="live">In orbit</strong></div>
-          <div><span>FOCUS</span><strong>AI / RAG / Voice</strong></div>
-        </div>
+        <ul class="hero-facts" data-enter>
+          <li><span class="status-dot ping" aria-hidden="true"></span>Open to graduate and junior roles in AI, machine learning and Python</li>
+          <li><span class="fact-ring" aria-hidden="true"></span><span>Interned at <b>10Pearls</b> as a data science intern, where I built a live air-quality forecaster</span></li>
+          <li><span class="fact-ring" aria-hidden="true"></span><span>Karachi, Pakistan, <span id="heroClock">00:00:00</span> local time</span></li>
+          <li><span class="fact-ring" aria-hidden="true"></span><span>16 projects and 3 live demos<span class="push-note" hidden>, last pushed to GitHub <b data-last-push></b><i data-last-push-label hidden></i></span></span></li>
+        </ul>
       </div>
 
-      <!-- Orbital system -->
-      <div class="hero-orbit reveal delay-1" aria-hidden="true">
-        <div class="orbit-halo"></div>
+      <div class="hero-side">
+      <!-- Orbital system, framed like a tracking display -->
+      <div class="hero-stage" data-enter>
+        <div class="hud" aria-hidden="true">
+          <span class="hud-glow"></span>
+          <span class="hud-ring"></span>
+          <span class="hud-ring inner"></span>
+          <i class="hud-corner tl"></i><i class="hud-corner tr"></i><i class="hud-corner bl"></i><i class="hud-corner br"></i>
+          <span class="hud-label tl"><b>Tracking</b> WR-01</span>
+          <span class="hud-label tr"><b>PKT</b> <span id="hudClock">00:00:00</span></span>
+          <span class="hud-label bl"><b>Orbit tilt</b> 68°</span>
+          <span class="hud-label br">Drag the planet to spin it</span>
+        </div>
+      <div class="hero-orbit" aria-hidden="true">
         <div class="orbit-system">
-          <div class="orbit o1" style="--c: var(--amber)">
+          <div class="orbit o1">
             <span class="moon"><b class="moon-label"><i></i>Python</b></span>
           </div>
-          <div class="orbit o2 two" style="--c: var(--cyan)">
-            <span class="moon"><b class="moon-label"><i></i>LangChain</b></span>
-            <span class="moon opposite" style="--c: var(--pink)"><b class="moon-label"><i></i>RAG</b></span>
+          <div class="orbit o2">
+            <span class="moon"><b class="moon-label"><i></i>Claude</b></span>
+            <span class="moon opposite"><b class="moon-label"><i></i>RAG</b></span>
           </div>
-          <div class="orbit o3 two" style="--c: var(--green)">
-            <span class="moon"><b class="moon-label"><i></i>OpenAI</b></span>
-            <span class="moon opposite" style="--c: var(--violet)"><b class="moon-label"><i></i>Flask</b></span>
+          <div class="orbit o3">
+            <span class="moon"><b class="moon-label"><i></i>MCP</b></span>
+            <span class="moon opposite"><b class="moon-label"><i></i>FastAPI</b></span>
           </div>
 
           <div class="planet">
@@ -113,23 +189,40 @@
               <div class="planet-shade"></div>
             </div>
             <div class="planet-ring front"></div>
+            <canvas class="planet-gl" data-planet="hero"></canvas>
           </div>
         </div>
       </div>
+      </div>
+
+      <div class="hero-status" data-enter>
+        <p class="live-line"><span class="status-dot ping"></span><span id="liveStatus">Karachi time</span><span class="live-tag">Live</span><button type="button" class="motion-toggle" data-motion>Pause motion</button></p>
+        <div class="moon-picks" role="group" aria-label="Find missions by tool">
+          <span class="moon-picks-label">Click a moon</span>
+          <button type="button" data-moon="Python">Python</button>
+          <button type="button" data-moon="Claude">Claude</button>
+          <button type="button" data-moon="RAG">RAG</button>
+          <button type="button" data-moon="MCP">MCP</button>
+          <button type="button" data-moon="FastAPI">FastAPI</button>
+        </div>
+      </div>
+      </div>
+
+      <a class="scroll-hint" href="#work" aria-label="Scroll to my work"><span>Scroll</span><i></i></a>
     </section>
 
     <!-- ============ WORK ============ -->
     <section class="section section-work" id="work">
       <div class="section-shell">
-        <div class="section-heading reveal">
-          <div>
-            <p class="eyebrow">01 / MISSION LOG</p>
-            <h2>Projects launched<br /><span class="gradient-text">with purpose.</span></h2>
+        <div class="section-heading">
+          <div class="title-block">
+            <h2 class="split">Work</h2>
+            <p class="section-tag"><span>01</span>Mission log<i></i></p>
           </div>
-          <p class="section-intro">A selection of AI, software engineering and systems projects developed across my studies and technical work.</p>
+          <p class="section-intro">AI, machine learning and software projects from my internship, my degree and my own work. Build status and activity load live from GitHub.</p>
         </div>
 
-        <div class="project-filters reveal" role="tablist">
+        <div class="project-filters" role="group" aria-label="Filter missions">
           <button class="filter active" data-filter="all">All</button>
           <button class="filter" data-filter="ai">AI</button>
           <button class="filter" data-filter="python">Python</button>
@@ -138,9 +231,11 @@
           <button class="filter" data-filter="java">Java</button>
         </div>
 
-        <!-- Showcase: deployed projects -->
+        <!-- In service: deployed projects -->
+        <div class="mission-group">
+          <div class="group-head"><h3 class="group-name">In service</h3><span class="group-rule" aria-hidden="true"></span><span class="group-meta">2 deployed</span></div>
         <div class="showcase-grid">
-          <article class="showcase project-card glow-card reveal" data-category="ai python backend" data-project="pearlsaqi" style="--accent: #3ee6a8">
+          <article class="showcase project-card" data-category="ai python backend" data-project="pearlsaqi">
             <div class="browser">
               <div class="browser-bar">
                 <span class="browser-dots"><i></i><i></i><i></i></span>
@@ -150,10 +245,10 @@
               </div>
               <div class="browser-view" style="aspect-ratio: 1600 / 1000">
               <figure class="shot active">
-                <img class="shot-img" src="assets/projects/aqi-dashboard.webp" alt="Live AQI dashboard for Lahore" width="1600" height="1000" decoding="async" />
+                <img class="shot-img" src="assets/projects/aqi-dashboard-800.webp" srcset="assets/projects/aqi-dashboard-800.webp 800w, assets/projects/aqi-dashboard-1200.webp 1200w, assets/projects/aqi-dashboard.webp 1600w" sizes="(max-width: 1080px) 92vw, 600px" alt="Live AQI dashboard for Lahore" width="1600" height="1000" loading="lazy" decoding="async" />
               </figure>
               <figure class="shot">
-                <img class="shot-img" src="assets/projects/aqi-cities.webp" alt="City cards for 12 Pakistani cities" width="1600" height="1001" loading="lazy" decoding="async" />
+                <img class="shot-img" src="assets/projects/aqi-cities-800.webp" srcset="assets/projects/aqi-cities-800.webp 800w, assets/projects/aqi-cities-1200.webp 1200w, assets/projects/aqi-cities.webp 1600w" sizes="(max-width: 1080px) 92vw, 600px" alt="City cards for 12 Pakistani cities" width="1600" height="1001" loading="lazy" decoding="async" />
               </figure>
               </div>
             </div>
@@ -166,14 +261,15 @@
               <p class="project-subtitle">Pakistan AQI Forecasting Platform</p>
               <p class="project-description">Built during my internship at 10Pearls: hourly air-quality data, 3-day XGBoost AQI forecasts for 12 Pakistani cities, and SHAP explanations for every prediction.</p>
               <div class="tech-list small"><span>XGBoost</span><span>SHAP</span><span>DuckDB</span><span>Flask</span><span>React</span></div>
+              <div class="telemetry" data-telemetry="pearlsaqi"></div>
               <div class="showcase-actions">
                 <a class="button button-primary" href="https://pearlsaqi.vercel.app" target="_blank" rel="noopener noreferrer">Live demo <span>↗</span></a>
                 <a class="button button-secondary" href="https://github.com/vrdarhmn/PEARLSAQI" target="_blank" rel="noopener noreferrer">Code</a>
-                <button class="project-open" data-open-project="pearlsaqi">Details <span>↗</span></button>
+                <button class="project-open" data-open-project="pearlsaqi">Details</button>
               </div>
             </div>
           </article>
-          <article class="showcase project-card glow-card reveal" data-category="ai python backend" data-project="flycompare" style="--accent: #4f8dff">
+          <article class="showcase project-card" data-category="ai python backend" data-project="flycompare">
             <div class="browser">
               <div class="browser-bar">
                 <span class="browser-dots"><i></i><i></i><i></i></span>
@@ -181,21 +277,21 @@
                 <div class="shot-dots" role="group" aria-label="FlyCompare AI screenshots"><button class="thumb active" data-shot="0" aria-label="Show screenshot 1: FlyCompare home and flight search"></button><button class="thumb" data-shot="1" aria-label="Show screenshot 2: Day-by-day trip planner"></button><button class="thumb" data-shot="2" aria-label="Show screenshot 3: Travel guide with best months to visit"></button><button class="thumb" data-shot="3" aria-label="Show screenshot 4: Insights from real searches"></button><button class="thumb" data-shot="4" aria-label="Show screenshot 5: How it's built"></button></div>
                 <span class="live-pill"><span class="status-dot"></span>LIVE</span>
               </div>
-              <div class="browser-view" style="aspect-ratio: 1440 / 1000">
+              <div class="browser-view" style="aspect-ratio: 1600 / 1000">
               <figure class="shot active">
-                <img class="shot-img" src="assets/projects/fly-home.webp" alt="FlyCompare home and flight search" width="1440" height="1000" decoding="async" />
+                <img class="shot-img" src="assets/projects/fly-home-800.webp" srcset="assets/projects/fly-home-800.webp 800w, assets/projects/fly-home-1200.webp 1200w, assets/projects/fly-home.webp 1440w" sizes="(max-width: 1080px) 92vw, 600px" alt="FlyCompare home and flight search" width="1440" height="1000" loading="lazy" decoding="async" />
               </figure>
               <figure class="shot">
-                <img class="shot-img" src="assets/projects/fly-trip-planner.webp" alt="Day-by-day trip planner" width="1440" height="1000" loading="lazy" decoding="async" />
+                <img class="shot-img" src="assets/projects/fly-trip-planner-800.webp" srcset="assets/projects/fly-trip-planner-800.webp 800w, assets/projects/fly-trip-planner-1200.webp 1200w, assets/projects/fly-trip-planner.webp 1440w" sizes="(max-width: 1080px) 92vw, 600px" alt="Day-by-day trip planner" width="1440" height="1000" loading="lazy" decoding="async" />
               </figure>
               <figure class="shot">
-                <img class="shot-img" src="assets/projects/fly-travel-guide.webp" alt="Travel guide with best months to visit" width="1440" height="1000" loading="lazy" decoding="async" />
+                <img class="shot-img" src="assets/projects/fly-travel-guide-800.webp" srcset="assets/projects/fly-travel-guide-800.webp 800w, assets/projects/fly-travel-guide-1200.webp 1200w, assets/projects/fly-travel-guide.webp 1440w" sizes="(max-width: 1080px) 92vw, 600px" alt="Travel guide with best months to visit" width="1440" height="1000" loading="lazy" decoding="async" />
               </figure>
               <figure class="shot">
-                <img class="shot-img" src="assets/projects/fly-insights.webp" alt="Insights from real searches" width="1440" height="1000" loading="lazy" decoding="async" />
+                <img class="shot-img" src="assets/projects/fly-insights-800.webp" srcset="assets/projects/fly-insights-800.webp 800w, assets/projects/fly-insights-1200.webp 1200w, assets/projects/fly-insights.webp 1440w" sizes="(max-width: 1080px) 92vw, 600px" alt="Insights from real searches" width="1440" height="1000" loading="lazy" decoding="async" />
               </figure>
               <figure class="shot">
-                <img class="shot-img" src="assets/projects/fly-how-its-built.webp" alt="How it's built" width="1440" height="1000" loading="lazy" decoding="async" />
+                <img class="shot-img" src="assets/projects/fly-how-its-built-800.webp" srcset="assets/projects/fly-how-its-built-800.webp 800w, assets/projects/fly-how-its-built-1200.webp 1200w, assets/projects/fly-how-its-built.webp 1440w" sizes="(max-width: 1080px) 92vw, 600px" alt="How it's built" width="1440" height="1000" loading="lazy" decoding="async" />
               </figure>
               </div>
             </div>
@@ -207,161 +303,258 @@
               <p class="project-subtitle">Flight Fare Comparison &amp; Price Alerts</p>
               <p class="project-description">Compare real flight fares, track how they change and get emailed when a trip gets cheaper, with a fare model trained on 3.3M observations.</p>
               <div class="tech-list small"><span>React</span><span>TypeScript</span><span>FastAPI</span><span>PostgreSQL</span></div>
+              <div class="telemetry" data-telemetry="flycompare"></div>
               <div class="showcase-actions">
                 <a class="button button-primary" href="https://flycompare-ai.vercel.app" target="_blank" rel="noopener noreferrer">Live demo <span>↗</span></a>
                 <a class="button button-secondary" href="https://github.com/vrdarhmn/flycompare-ai" target="_blank" rel="noopener noreferrer">Code</a>
-                <button class="project-open" data-open-project="flycompare">Details <span>↗</span></button>
+                <button class="project-open" data-open-project="flycompare">Details</button>
               </div>
             </div>
           </article>
         </div>
+        </div>
 
-        <!-- Featured -->
-        <article class="glow-card featured-project project-card reveal" data-category="ai python backend" data-project="novadesk">
-          <div class="project-meta"><span>MISSION 03</span><span>AI / AUTOMATION</span></div>
+        <!-- Recent builds -->
+        <div class="mission-group">
+          <div class="group-head"><h3 class="group-name">Recent builds</h3><span class="group-rule" aria-hidden="true"></span><span class="group-meta">9 projects</span></div>
+        <article class="featured-project project-card" data-category="ai python" data-project="zen-ai-assistant">
+          <div class="project-meta"><span>MISSION 03</span><span>AI / VOICE ASSISTANT</span></div>
           <div class="featured-project-content">
             <div>
-              <p class="project-label">✦ AI ASSISTANT</p>
-              <h3>NovaDesk</h3>
-              <p class="project-subtitle">AI-Powered Desktop Assistant</p>
-              <p class="project-description">A desktop assistant designed to automate tasks through natural-language and voice interaction.</p>
-              <div class="tech-list"><span>Python</span><span>GPT-4</span><span>PyAutoGUI</span><span>SpeechRecognition</span><span>TTS</span></div>
-              <button class="project-open" data-open-project="novadesk">Open mission file <span>↗</span></button>
+              <h3>Zen</h3>
+              <p class="project-subtitle">Zero-Effort Navigator for Windows, in English and Urdu</p>
+              <p class="project-description">Say “Hey Zen” and it runs your PC, reads your screen, and keeps your tasks, notes and memories. 104 skills, Gemini as the brain with an offline model as backup, and a Unity avatar made of about 14,000 particles.</p>
+              <div class="tech-list"><span>Python</span><span>Gemini</span><span>Ollama</span><span>Vosk</span><span>Unity</span></div>
+              <div class="telemetry" data-telemetry="zen-ai-assistant"></div>
+              <div class="featured-actions">
+                <button class="project-open" data-open-project="zen-ai-assistant">Open mission file</button>
+                <a class="project-open" href="https://github.com/vrdarhmn/zen-ai-assistant" target="_blank" rel="noopener noreferrer">Code <span>↗</span></a>
+              </div>
             </div>
 
             <div class="project-visual">
-              <div class="radar"><span class="sweep"></span><i></i><i></i><i></i></div>
               <div class="app-window">
                 <div class="app-header">
                   <div class="app-dots"><span></span><span></span><span></span></div>
-                  <span>NovaDesk</span>
-                  <span class="app-state">ACTIVE</span>
+                  <span>Zen</span>
+                  <span class="app-state">LISTENING</span>
                 </div>
                 <div class="app-content">
-                  <div class="assistant-avatar">N</div>
-                  <div class="assistant-message"><small>NovaDesk</small><p>Ready for your command.</p></div>
+                  <img class="zen-shot" src="assets/projects/zen-answer-800.webp" srcset="assets/projects/zen-answer-800.webp 800w, assets/projects/zen-answer-1200.webp 1200w" sizes="(max-width: 1080px) 92vw, 600px" alt="Zen's window: a glowing particle avatar, live PC readings and a spoken answer written out in the log" width="1400" height="723" loading="lazy" decoding="async" />
                   <div class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                  <div class="assistant-command"><span>›</span><span id="typeTarget">Open workspace</span><span class="cursor-blink"></span></div>
+                  <div class="assistant-command"><span>›</span><span id="typeTarget">What's this error on my screen?</span><span class="cursor-blink"></span></div>
                 </div>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- Secondary -->
         <div class="project-grid">
-          <article class="glow-card project-tile project-card reveal" data-category="ai python backend" data-project="petsearch" style="--planet: #62e6ff; --planet-2: #2a5bd7">
-            <div class="tile-planet"><span></span></div>
-            <p class="project-type">MISSION 04 · AI / SEMANTIC SEARCH</p>
-            <h3>PetSearchRAG</h3>
-            <p>Semantic search system using LangChain, Gemini embeddings and Pinecone.</p>
+          <article class="project-tile project-card" data-category="ai python" data-project="reflekt-ai" style="--planet: #dfe6ff; --planet-2: #4a52a0">
+            <div class="tile-planet"><span></span><canvas class="planet-gl" data-planet="reflekt-ai"></canvas></div>
+            <p class="project-type">MISSION 04 · FINAL-YEAR PROJECT</p>
+            <h3>Reflekt AI</h3>
+            <p>A smart mirror you control with hand gestures: skin analysis, a workout coach that counts reps and checks form, and diet plans. Runs on a Raspberry Pi 5.</p>
+            <div class="telemetry" data-telemetry="reflekt-ai"></div>
             <div class="tile-foot">
+              <div class="tech-list small"><span>MediaPipe</span><span>OpenCV</span><span>Raspberry Pi</span></div>
+              <button class="project-arrow" data-open-project="reflekt-ai" aria-label="Open Reflekt AI: details and screenshots">Details and screenshots</button>
+            </div>
+          </article>
+          <article class="project-tile project-card" data-category="ai python backend" data-project="pr-triage-agent" style="--planet: #f08a7e; --planet-2: #a3333f">
+            <div class="tile-planet ringed"><span></span><canvas class="planet-gl" data-planet="pr-triage-agent"></canvas></div>
+            <p class="project-type">MISSION 05 · AI AGENTS / CODE REVIEW</p>
+            <h3>pr-triage-agent</h3>
+            <p>Reviews pull requests with the Claude Agent SDK, runs their tests in a sandbox and labels the risk. The model can raise the risk but never lower it.</p>
+            <div class="telemetry" data-telemetry="pr-triage-agent"></div>
+            <div class="tile-foot">
+              <div class="tech-list small"><span>Claude Agent SDK</span><span>Python</span><span>Sandbox</span></div>
+              <button class="project-arrow" data-open-project="pr-triage-agent" aria-label="Open pr-triage-agent">Details</button>
+            </div>
+          </article>
+          <article class="project-tile project-card" data-category="ai backend" data-project="ci-doctor-mcp" style="--planet: #ffc46b; --planet-2: #b4552a">
+            <div class="tile-planet"><span></span><canvas class="planet-gl" data-planet="ci-doctor-mcp"></canvas></div>
+            <p class="project-type">MISSION 06 · MCP / DEVELOPER TOOLS</p>
+            <h3>ci-doctor-mcp</h3>
+            <p>An MCP server that tells Claude why a GitHub Actions build failed: the failing step, the error lines, flaky tests and a next step.</p>
+            <div class="telemetry" data-telemetry="ci-doctor-mcp"></div>
+            <div class="tile-foot">
+              <div class="tech-list small"><span>TypeScript</span><span>MCP</span><span>GitHub API</span></div>
+              <button class="project-arrow" data-open-project="ci-doctor-mcp" aria-label="Open ci-doctor-mcp">Details</button>
+            </div>
+          </article>
+          <article class="project-tile project-card" data-category="ai python backend" data-project="grounded-qa" style="--planet: #62e6ff; --planet-2: #1d6f8f">
+            <div class="tile-planet"><span></span><canvas class="planet-gl" data-planet="grounded-qa"></canvas></div>
+            <p class="project-type">MISSION 07 · AI / RAG</p>
+            <h3>grounded-qa</h3>
+            <p>Answers only from your documents, cites the sentences it used and refuses when they don't cover the question. CI fails if quality drops.</p>
+            <div class="telemetry" data-telemetry="grounded-qa"></div>
+            <div class="tile-foot">
+              <div class="tech-list small"><span>Claude API</span><span>pgvector</span><span>FastAPI</span></div>
+              <button class="project-arrow" data-open-project="grounded-qa" aria-label="Open grounded-qa">Details</button>
+            </div>
+          </article>
+          <article class="project-tile project-card" data-category="ai python backend" data-project="bilingual-support-bot" style="--planet: #8dffc1; --planet-2: #1f7a55">
+            <div class="tile-planet ringed"><span></span><canvas class="planet-gl" data-planet="bilingual-support-bot"></canvas></div>
+            <p class="project-type">MISSION 08 · AI / CONVERSATIONAL · LIVE</p>
+            <h3>Bilingual Support Bot</h3>
+            <p>A shopping stylist and support chatbot that chats in English, Urdu and Roman Urdu, fills a bag and checks orders safely.</p>
+            <div class="telemetry" data-telemetry="bilingual-support-bot"></div>
+            <div class="tile-foot">
+              <div class="tech-list small"><span>Claude API</span><span>FastAPI</span><span>Pyodide</span></div>
+              <div class="tile-acts"><a class="project-arrow live" href="https://vrda01-bilingual-support-bot.static.hf.space" target="_blank" rel="noopener noreferrer" aria-label="Try the Bilingual Support Bot live demo">Live demo ↗</a><button class="project-arrow" data-open-project="bilingual-support-bot" aria-label="Open Bilingual Support Bot">Details</button></div>
+            </div>
+          </article>
+          <article class="project-tile project-card" data-category="ai python" data-project="eval-toolkit" style="--planet: #2e9c95; --planet-2: #0f4650">
+            <div class="tile-planet"><span></span><canvas class="planet-gl" data-planet="eval-toolkit"></canvas></div>
+            <p class="project-type">MISSION 09 · LLM EVALUATION</p>
+            <h3>eval-toolkit</h3>
+            <p>Golden-dataset evals for LLM apps that comment on each pull request and fail the check when quality drops.</p>
+            <div class="telemetry" data-state="private"><span class="tm-dot" aria-hidden="true"></span>Private repository</div>
+            <div class="tile-foot">
+              <div class="tech-list small"><span>Python</span><span>LLM judge</span><span>GitHub Actions</span></div>
+              <button class="project-arrow" data-open-project="eval-toolkit" aria-label="Open eval-toolkit">Details</button>
+            </div>
+          </article>
+          <article class="project-tile project-card" data-category="ai python" data-project="sheet-skills" style="--planet: #ffe27a; --planet-2: #9a7a1c">
+            <div class="tile-planet ringed"><span></span><canvas class="planet-gl" data-planet="sheet-skills"></canvas></div>
+            <p class="project-type">MISSION 10 · AI AGENTS / DATA</p>
+            <h3>sheet-skills</h3>
+            <p>Agent Skills for Claude that clean messy spreadsheets, reconcile bank statements and build reports, with every change logged.</p>
+            <div class="telemetry" data-state="private"><span class="tm-dot" aria-hidden="true"></span>Private repository</div>
+            <div class="tile-foot">
+              <div class="tech-list small"><span>Agent Skills</span><span>Python</span><span>Excel</span></div>
+              <button class="project-arrow" data-open-project="sheet-skills" aria-label="Open sheet-skills">Details</button>
+            </div>
+          </article>
+          <article class="project-tile project-card" data-category="backend java" data-project="shiptrack" style="--planet: #ff8a7a; --planet-2: #8f2a3a">
+            <div class="tile-planet"><span></span><canvas class="planet-gl" data-planet="shiptrack"></canvas></div>
+            <p class="project-type">MISSION 11 · BACKEND / MICROSERVICES</p>
+            <h3>ShipTrack</h3>
+            <p>A logistics backend: four Java microservices behind one gateway that move shipments through delivery, track drivers live and bill each delivery.</p>
+            <div class="telemetry" data-telemetry="shiptrack"></div>
+            <div class="tile-foot">
+              <div class="tech-list small"><span>Java 21</span><span>Spring Boot</span><span>Docker</span></div>
+              <button class="project-arrow" data-open-project="shiptrack" aria-label="Open ShipTrack">Details</button>
+            </div>
+          </article>
+        </div>
+        </div>
+
+        <!-- Earlier projects and coursework -->
+        <div class="mission-group">
+          <div class="group-head"><h3 class="group-name">Earlier projects and coursework</h3><span class="group-rule" aria-hidden="true"></span><span class="group-meta">5 projects</span></div>
+          <div class="archive">
+            <article class="archive-row project-card" data-category="ai python backend" data-project="novadesk">
+              <span class="archive-num">12</span>
+              <h3>NovaDesk</h3>
+              <p>Desktop assistant that automates tasks by voice, with GPT-4.</p>
+              <div class="tech-list small"><span>Python</span><span>GPT-4</span><span>PyAutoGUI</span></div>
+              <button class="project-arrow" data-open-project="novadesk" aria-label="Open NovaDesk">Details</button>
+            </article>
+            <article class="archive-row project-card" data-category="ai python backend" data-project="petsearch">
+              <span class="archive-num">13</span>
+              <h3>PetSearchRAG</h3>
+              <p>Semantic search with LangChain, Gemini embeddings and Pinecone.</p>
               <div class="tech-list small"><span>LangChain</span><span>Gemini</span><span>Pinecone</span></div>
-              <button class="project-arrow" data-open-project="petsearch" aria-label="Open PetSearchRAG">↗</button>
-            </div>
-          </article>
-
-          <article class="glow-card project-tile project-card reveal" data-category="ai python" data-project="vocamate" style="--planet: #ff8fd8; --planet-2: #7a3bd1">
-            <div class="tile-planet ringed"><span></span></div>
-            <p class="project-type">MISSION 05 · AI / VOICE</p>
-            <h3>VocaMate</h3>
-            <p>Voice assistant built around GPT-3.5, speech-to-text and text-to-speech.</p>
-            <div class="tile-foot">
+              <button class="project-arrow" data-open-project="petsearch" aria-label="Open PetSearchRAG">Details</button>
+            </article>
+            <article class="archive-row project-card" data-category="ai python" data-project="vocamate">
+              <span class="archive-num">14</span>
+              <h3>VocaMate</h3>
+              <p>Voice assistant built around GPT-3.5, speech-to-text and text-to-speech.</p>
               <div class="tech-list small"><span>Python</span><span>GPT-3.5</span><span>TTS / STT</span></div>
-              <button class="project-arrow" data-open-project="vocamate" aria-label="Open VocaMate">↗</button>
-            </div>
-          </article>
-
-          <article class="glow-card project-tile project-card reveal" data-category="cpp" data-project="vending" style="--planet: #ffc46b; --planet-2: #c24a2b">
-            <div class="tile-planet"><span></span></div>
-            <p class="project-type">MISSION 06 · DSA / C++</p>
-            <h3>Vending Machine</h3>
-            <p>Interactive DSA system covering inventory and transaction functionality.</p>
-            <div class="tile-foot">
+              <button class="project-arrow" data-open-project="vocamate" aria-label="Open VocaMate">Details</button>
+            </article>
+            <article class="archive-row project-card" data-category="cpp" data-project="vending">
+              <span class="archive-num">15</span>
+              <h3>Vending Machine</h3>
+              <p><span class="archive-tag">Coursework</span>Inventory and transactions, built for a data structures course.</p>
               <div class="tech-list small"><span>C++</span><span>Arrays</span><span>DFS / BFS</span></div>
-              <button class="project-arrow" data-open-project="vending" aria-label="Open Vending Machine project">↗</button>
-            </div>
-          </article>
-
-          <article class="glow-card project-tile project-card reveal" data-category="java" data-project="bank" style="--planet: #8dffc1; --planet-2: #1b7a6a">
-            <div class="tile-planet ringed"><span></span></div>
-            <p class="project-type">MISSION 07 · OOP / JAVA</p>
-            <h3>Bank Management System</h3>
-            <p>Modular account-management system applying core object-oriented programming principles.</p>
-            <div class="tile-foot">
-              <div class="tech-list small"><span>Java</span><span>OOP</span><span>Transactions</span></div>
-              <button class="project-arrow" data-open-project="bank" aria-label="Open Bank Management System">↗</button>
-            </div>
-          </article>
+              <button class="project-arrow" data-open-project="vending" aria-label="Open Vending Machine">Details</button>
+            </article>
+            <article class="archive-row project-card" data-category="java" data-project="bank">
+              <span class="archive-num">16</span>
+              <h3>Bank Management System</h3>
+              <p><span class="archive-tag">Coursework</span>Account management, built for an object-oriented programming course.</p>
+              <div class="tech-list small"><span>Java</span><span>OOP</span></div>
+              <button class="project-arrow" data-open-project="bank" aria-label="Open Bank Management System">Details</button>
+            </article>
+          </div>
         </div>
         <p class="empty-state" id="emptyState" hidden>No missions in this sector yet.</p>
       </div>
     </section>
 
-    <!-- ============ ENGINEERING / TRAJECTORY ============ -->
-    <section class="section engineering-section">
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section journey-section" id="experience">
       <div class="section-shell">
-        <div class="engineering-grid">
-          <div class="reveal">
-            <p class="eyebrow">ENGINEERING MINDSET</p>
-            <h2>From idea<br /><span class="gradient-text">to launch.</span></h2>
-            <p class="large-copy">I approach software as a connected system — understanding the problem first, then designing the logic, interface and implementation around it.</p>
+        <div class="section-heading">
+          <div class="title-block">
+            <h2 class="split">Experience</h2>
+            <p class="section-tag"><span>02</span>Flight log<i></i></p>
           </div>
-          <div class="trajectory reveal delay-1">
-            <svg class="trajectory-path" viewBox="0 0 400 420" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M30 400 C 60 260, 340 300, 300 190 S 120 80, 370 20" />
-            </svg>
-            <div class="stage glow-card"><span>T-03</span><strong>UNDERSTAND</strong><small>Problem / Requirements</small></div>
-            <div class="stage glow-card"><span>T-02</span><strong>DESIGN</strong><small>UX / Architecture</small></div>
-            <div class="stage glow-card"><span>T-01</span><strong>BUILD</strong><small>Code / APIs / Models</small></div>
-            <div class="stage glow-card"><span>T-00</span><strong>REFINE</strong><small>Test / Simplify / Improve</small></div>
-          </div>
+          <p class="section-intro">I've completed my B.Sc. in Computer Science, with convocation in January 2027, and I'm looking for graduate or junior roles as an AI engineer, machine learning engineer or Python developer.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="section about-section" id="about">
-      <div class="section-shell">
-        <div class="section-heading reveal">
-          <div>
-            <p class="eyebrow">02 / ABOUT THE PILOT</p>
-            <h2>Curious by nature.<br /><span class="gradient-text">Technical by practice.</span></h2>
+        <div class="journey-grid">
+          <div class="xp-side">
+            <dl class="journey-summary">
+              <div><dt>Degree</dt><dd>B.Sc. Computer Science</dd></div>
+              <div><dt>University</dt><dd>Iqra University, 2022–2026</dd></div>
+              <div><dt>CGPA</dt><dd>3.58 / 4.0</dd></div>
+              <div><dt>Convocation</dt><dd>January 2027</dd></div>
+              <div><dt>Certification</dt><dd>Generative AI, PIAIC</dd></div>
+              <div><dt>Looking for</dt><dd class="go">Graduate and junior roles</dd></div>
+            </dl>
+            <a class="button button-primary xp-cv" href="Syeda-Warda-Rehman-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
           </div>
-        </div>
-        <div class="about-grid">
-          <div class="about-statement reveal">
-            <p>I'm a Computer Science student interested in building software around intelligent systems, automation and natural-language interaction.</p>
-            <p>My work combines programming fundamentals with modern AI tools — from APIs and RAG pipelines to voice interaction and computer vision.</p>
+          <div class="timeline xp-timeline">
+            <article class="timeline-item">
+              <div class="timeline-marker"></div>
+              <div class="timeline-content">
+                <p class="xp-when">July to October 2026 <i>·</i> Internship, SHINE cohort 9</p>
+                <h3>Data Science Intern <span>10Pearls</span></h3>
+                <ul class="xp-points">
+                  <li>Built PEARLSAQI, an end-to-end pipeline that forecasts the air quality index three days ahead for 12 Pakistani cities.</li>
+                  <li>Engineered 108 time-series features and benchmarked ridge regression, random forest, XGBoost and TensorFlow models. The served XGBoost model scores R² 0.913 (MAE 8.8 AQI) on held-out data for the next day; days two and three are less certain.</li>
+                  <li>Automated hourly ingestion and daily retraining with GitHub Actions, with a model registry that only promotes a model when it beats the one in production.</li>
+                  <li>Shipped a Flask API and React dashboard that explains every forecast with SHAP and flags hazardous levels.</li>
+                </ul>
+                <div class="xp-links"><button type="button" data-open-project="pearlsaqi">Project details</button><a href="https://pearlsaqi.vercel.app" target="_blank" rel="noopener noreferrer">Live dashboard ↗</a></div>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <div class="timeline-marker"></div>
+              <div class="timeline-content">
+                <p class="xp-when">September 2025 to present</p>
+                <h3>Operations Manager <span>DoubleSpeed</span></h3>
+                <ul class="xp-points">
+                  <li>Run social media operations, account management and performance tracking across several platforms.</li>
+                  <li>Streamline processes and monitor productivity so operational work is delivered on time.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <div class="timeline-marker"></div>
+              <div class="timeline-content">
+                <p class="xp-when">2026 <i>·</i> Final-year project</p>
+                <h3>Reflekt AI smart mirror <span>Iqra University</span></h3>
+                <ul class="xp-points">
+                  <li>A team project: a Raspberry Pi 5 mirror for posture analysis, skin analysis and progress tracking, all processed on the device with no cloud.</li>
+                  <li>Posture from MediaPipe BlazePose (33 keypoints), controlled by hand gestures. We fine-tuned a MobileNetV2 model for skin conditions; the version on GitHub uses OpenCV colour and shape rules instead.</li>
+                </ul>
+                <div class="xp-links"><button type="button" data-open-project="reflekt-ai">Project details</button></div>
+              </div>
+            </article>
+            <article class="timeline-item">
+              <div class="timeline-marker"></div>
+              <div class="timeline-content">
+                <p class="xp-when">2022 to 2026</p>
+                <h3>B.Sc. Computer Science <span>Iqra University</span></h3>
+                <p class="xp-text">CGPA 3.58 / 4.0, convocation in January 2027. Coursework in artificial intelligence, machine learning, computer vision, data structures and algorithms, and embedded systems. Certified in Cloud Applied Generative AI by PIAIC in 2025.</p>
+              </div>
+            </article>
           </div>
-          <div class="id-wrap reveal delay-1">
-            <div class="id-card glow-card">
-              <div class="id-holo" aria-hidden="true"></div>
-              <div class="id-top">
-                <span>CREW IDENTIFICATION</span>
-                <span class="id-chip" aria-hidden="true"></span>
-              </div>
-              <div class="id-main">
-                <div class="id-avatar" aria-hidden="true"><span>WR</span><i></i></div>
-                <div>
-                  <p class="id-name">Syeda Warda Rehman</p>
-                  <p class="id-role">AI Developer · Python Developer</p>
-                  <p class="id-status"><span class="status-dot"></span>Active · open to opportunities</p>
-                </div>
-              </div>
-              <dl class="id-fields">
-                <div><dt>EDUCATION</dt><dd>B.Sc. Computer Science</dd><small>Iqra University · 2022–2026</small></div>
-                <div><dt>CERTIFICATION</dt><dd>Cloud Applied Generative AI</dd><small>PIAIC · 2025</small></div>
-                <div><dt>BASE STATION</dt><dd>Karachi, Pakistan</dd></div>
-                <div><dt>SPECIALTY</dt><dd>GenAI · RAG · Voice</dd></div>
-              </dl>
-              <div class="id-foot" aria-hidden="true">
-                <span class="id-barcode"></span>
-                <span>WR-CS-2026</span>
-              </div>
-            </div>
-          </div>
-        </div>
         </div>
       </div>
     </section>
@@ -369,94 +562,433 @@
     <!-- ============ SKILLS ============ -->
     <section class="section skills-section" id="skills">
       <div class="section-shell">
-        <div class="section-heading reveal">
-          <div>
-            <p class="eyebrow">03 / CONSTELLATIONS</p>
-            <h2>A broad toolkit.<br /><span class="gradient-text">One engineering mindset.</span></h2>
+        <div class="section-heading">
+          <div class="title-block">
+            <h2 class="split">Skills</h2>
+            <p class="section-tag"><span>03</span>Constellations<i></i></p>
           </div>
-          <p class="section-intro">Technologies and disciplines I use across AI, software development and intelligent systems.</p>
+          <p class="section-intro">The tools I use across generative AI, machine learning and software development.</p>
         </div>
 
         <div class="skills-grid">
-          <article class="glow-card skill-panel reveal">
+          <article class="skill-panel">
             <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="8,48 30,20 54,34 80,10 112,26" /><circle cx="8" cy="48" r="2.4"/><circle cx="30" cy="20" r="2.4"/><circle cx="54" cy="34" r="2.4"/><circle cx="80" cy="10" r="2.4"/><circle cx="112" cy="26" r="2.4"/></svg>
-            <div class="skill-index">01</div>
-            <h3>AI / GENERATIVE AI</h3>
+            <h3>AI and generative AI</h3>
             <p>Building applications around modern language models, retrieval and intelligent interaction.</p>
-            <div class="skill-tags"><span>OpenAI API</span><span>LangChain</span><span>Gemini</span><span>Transformers</span><span>NLP</span><span>RAG</span><span>Prompt Engineering</span></div>
+            <div class="skill-tags"><span>Claude API</span><span>Claude Agent SDK</span><span>MCP</span><span>RAG</span><span>LLM evals</span><span>OpenAI API</span><span>Gemini</span><span>LangChain</span><span>Pinecone</span><span>Ollama</span><span>Prompt Engineering</span></div>
           </article>
 
-          <article class="glow-card skill-panel reveal">
+          <article class="skill-panel">
+            <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="10,46 34,26 58,40 84,16 110,30" /><polyline points="34,26 40,8" /><circle cx="10" cy="46" r="2.4"/><circle cx="34" cy="26" r="2.4"/><circle cx="58" cy="40" r="2.4"/><circle cx="84" cy="16" r="2.4"/><circle cx="110" cy="30" r="2.4"/><circle cx="40" cy="8" r="2.4"/></svg>
+            <h3>Machine learning</h3>
+            <p>Models trained, compared and explained on held-out data, then retrained on a schedule.</p>
+            <div class="skill-tags"><span>scikit-learn</span><span>XGBoost</span><span>TensorFlow</span><span>SHAP</span><span>pandas</span><span>NumPy</span><span>Time-series features</span><span>Model evaluation</span></div>
+          </article>
+
+          <article class="skill-panel">
             <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="10,14 40,30 70,18 96,44" /><polyline points="40,30 52,54" /><circle cx="10" cy="14" r="2.4"/><circle cx="40" cy="30" r="2.4"/><circle cx="70" cy="18" r="2.4"/><circle cx="96" cy="44" r="2.4"/><circle cx="52" cy="54" r="2.4"/></svg>
-            <div class="skill-index">02</div>
-            <h3>PROGRAMMING</h3>
+            <h3>Programming</h3>
             <p>Strong programming foundations across multiple languages and software paradigms.</p>
-            <div class="skill-tags"><span>Python</span><span>Java</span><span>C++</span><span>OOP</span><span>DSA</span></div>
+            <div class="skill-tags"><span>Python</span><span>TypeScript</span><span>Java</span><span>C++</span><span>OOP</span><span>DSA</span></div>
           </article>
 
-          <article class="glow-card skill-panel reveal">
+          <article class="skill-panel">
             <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="14,40 44,12 76,40 106,12" /><circle cx="14" cy="40" r="2.4"/><circle cx="44" cy="12" r="2.4"/><circle cx="76" cy="40" r="2.4"/><circle cx="106" cy="12" r="2.4"/></svg>
-            <div class="skill-index">03</div>
-            <h3>BACKEND / APIs</h3>
+            <h3>Backend and APIs</h3>
             <p>Connecting applications to external services, APIs and intelligent backend workflows.</p>
-            <div class="skill-tags"><span>Flask</span><span>REST APIs</span><span>Pinecone</span><span>API Integration</span></div>
+            <div class="skill-tags"><span>FastAPI</span><span>Flask</span><span>Spring Boot</span><span>PostgreSQL</span><span>pgvector</span><span>REST APIs</span><span>Microservices</span></div>
           </article>
 
-          <article class="glow-card skill-panel reveal">
+          <article class="skill-panel">
             <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polygon points="30,12 90,12 104,46 16,46" /><circle cx="30" cy="12" r="2.4"/><circle cx="90" cy="12" r="2.4"/><circle cx="104" cy="46" r="2.4"/><circle cx="16" cy="46" r="2.4"/></svg>
-            <div class="skill-index">04</div>
-            <h3>COMPUTER VISION</h3>
-            <p>Exploring visual intelligence and interaction through computer vision tooling.</p>
-            <div class="skill-tags"><span>OpenCV</span><span>MediaPipe</span></div>
+            <h3>Computer vision</h3>
+            <p>Hand, face and pose tracking on small devices, as in a gesture-controlled smart mirror.</p>
+            <div class="skill-tags"><span>MediaPipe</span><span>OpenCV</span><span>Pose estimation</span><span>Gesture recognition</span><span>TensorFlow Lite</span><span>Raspberry Pi</span></div>
           </article>
 
-          <article class="glow-card skill-panel reveal">
+          <article class="skill-panel">
             <svg class="constellation" viewBox="0 0 120 60" aria-hidden="true"><polyline points="12,30 46,30 66,10 66,50 100,30" /><circle cx="12" cy="30" r="2.4"/><circle cx="46" cy="30" r="2.4"/><circle cx="66" cy="10" r="2.4"/><circle cx="66" cy="50" r="2.4"/><circle cx="100" cy="30" r="2.4"/></svg>
-            <div class="skill-index">05</div>
-            <h3>DEVELOPMENT TOOLS</h3>
-            <p>Practical development environments and workflows for experimentation and delivery.</p>
-            <div class="skill-tags"><span>Git</span><span>Jupyter</span><span>Google Colab</span></div>
+            <h3>Development tools</h3>
+            <p>Tests and checks that run on every push, and containers that start with one command.</p>
+            <div class="skill-tags"><span>Git</span><span>GitHub Actions</span><span>Docker</span><span>pytest</span><span>Vitest</span><span>Jupyter</span></div>
           </article>
 
-          <article class="glow-card skill-panel skill-panel-featured reveal">
-            <div class="skill-index">06</div>
-            <h3>SOFTWARE THINKING</h3>
-            <p>The foundation underneath the tools: decomposition, abstraction, algorithms, modularity and problem solving.</p>
-            <ul class="core-list">
-              <li><span>◉</span>Problem solving</li>
-              <li><span>◉</span>Algorithmic thinking</li>
-              <li><span>◉</span>System design</li>
-              <li><span>◉</span>Modularity &amp; abstraction</li>
-            </ul>
-          </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ JOURNEY ============ -->
-    <section class="section journey-section" id="journey">
+    <!-- ============ ABOUT ============ -->
+    <section class="section about-section" id="about">
       <div class="section-shell">
-        <div class="section-heading reveal">
-          <div>
-            <p class="eyebrow">04 / FLIGHT PATH</p>
-            <h2>Learning by<br /><span class="gradient-text">building.</span></h2>
+        <div class="section-heading">
+          <div class="title-block">
+            <h2 class="split">About</h2>
+            <p class="section-tag"><span>04</span>About the pilot<i></i></p>
+          </div>
+          <p class="section-intro">I like software that can explain itself: where an answer came from, why a build failed, what a forecast is based on.</p>
+        </div>
+        <div class="about-grid">
+          <div class="id-wrap">
+            <div class="id-card">
+              <p class="id-top">CREW RECORD</p>
+              <div class="id-main">
+                <div class="id-avatar" aria-hidden="true"><span>WR</span><i></i></div>
+                <div>
+                  <p class="id-name">Syeda Warda Rehman</p>
+                  <p class="id-role">AI and machine learning engineer</p>
+                  <p class="id-status"><span class="status-dot"></span>Open to graduate and junior roles</p>
+                </div>
+              </div>
+              <dl class="id-rows">
+                <div><dt>Based in</dt><dd>Karachi, Pakistan</dd></div>
+                <div><dt>Focus</dt><dd>Generative AI, ML and vision</dd></div>
+                <div><dt>Internship</dt><dd>10Pearls, data science</dd></div>
+                <div><dt>Final-year project</dt><dd>Reflekt AI, a smart mirror</dd></div>
+                <div><dt>Mostly writes</dt><dd>Python</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="about-side">
+            <div class="words-panel">
+              <p class="words-label"><span class="status-dot"></span>In my words</p>
+              <p class="words-text" id="wordsText">I've just completed a B.Sc. in Computer Science at Iqra University, and I build software around intelligent systems, machine learning and natural-language interaction: RAG pipelines and Claude agents, forecasting models that explain their predictions, and computer vision that runs on a Raspberry Pi.</p>
+            </div>
+            <a class="cta-bar" href="#contact"><span aria-hidden="true">▸</span>For teams: AI features that show their work, tested before they ship.</a>
           </div>
         </div>
-        <div class="timeline">
-          <article class="timeline-item reveal">
-            <div class="timeline-date">2022</div>
-            <div class="timeline-marker"></div>
-            <div class="timeline-content glow-card"><p>LIFT-OFF · EDUCATION</p><h3>B.Sc. Computer Science</h3><span>Iqra University</span></div>
+      </div>
+    </section>
+
+    <!-- ============ ENGINEERING / TRAJECTORY ============ -->
+    <section class="section engineering-section" id="method">
+      <div class="section-shell">
+        <div class="engineering-grid">
+          <div>
+            <div class="title-block">
+              <h2 class="split">Method</h2>
+              <p class="section-tag"><span>05</span>Checked before every launch<i></i></p>
+            </div>
+            <p class="large-copy">Four checks I hold my AI projects to. Each one is enforced in code, not just promised: open a mission to see where.</p>
+          </div>
+          <div class="trajectory">
+            <div class="stage"><span>T-03</span><strong>Measure it</strong><small>A golden question set runs in CI, and the build fails when quality drops.</small><div class="stage-links"><em>Enforced in</em><button type="button" data-open-project="grounded-qa">grounded-qa</button><button type="button" data-open-project="eval-toolkit">eval-toolkit</button><button type="button" data-open-project="ci-doctor-mcp">ci-doctor-mcp</button></div></div>
+            <div class="stage"><span>T-02</span><strong>Cite or decline</strong><small>Answers quote their sources, and say so when the sources don't cover the question.</small><div class="stage-links"><em>Enforced in</em><button type="button" data-open-project="grounded-qa">grounded-qa</button><button type="button" data-ask>Mission control</button></div></div>
+            <div class="stage"><span>T-01</span><strong>Keep the model in bounds</strong><small>Rules set the risk, untrusted code runs in a sandbox, and anything that can't be undone asks first.</small><div class="stage-links"><em>Enforced in</em><button type="button" data-open-project="pr-triage-agent">pr-triage-agent</button><button type="button" data-open-project="bilingual-support-bot">Support Bot</button><button type="button" data-open-project="zen-ai-assistant">Zen</button></div></div>
+            <div class="stage"><span>T-00</span><strong>Test on unseen data</strong><small>Scores come from examples the code had not seen, and I report the first run, not just the best one.</small><div class="stage-links"><em>Enforced in</em><button type="button" data-open-project="ci-doctor-mcp">ci-doctor-mcp</button><button type="button" data-open-project="sheet-skills">sheet-skills</button><button type="button" data-ask>Mission control</button></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FLIGHT DECK ============
+         Artwork drawn with Figma, inlined so its parts can move.
+         Ten spots open a card each; script.js keeps count. -->
+    <section class="section deck-section" id="deck">
+      <div class="section-shell">
+        <div class="section-heading">
+          <div class="title-block">
+            <h2 class="split">Flight deck</h2>
+            <p class="section-tag"><span>06</span>Live from GitHub<i></i></p>
+          </div>
+          <p class="section-intro">What I'm building right now, read from GitHub as you look. Click anything on the deck, or pick a view.</p>
+        </div>
+        <div class="deck-layout">
+          <div class="deck-frame">
+            <i class="deck-corner tl" aria-hidden="true"></i><i class="deck-corner tr" aria-hidden="true"></i><i class="deck-corner bl" aria-hidden="true"></i><i class="deck-corner br" aria-hidden="true"></i>
+            <div class="deck-stage" id="deckStage">
+            <svg class="deck-art" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A spacecraft flight deck: a window onto a ringed planet and a moon, a console with three screens, a small robot, a coffee mug, a notebook and a headset on the pilot's chair">
+            <g class="dk-generated-illustration" clip-path="url(#deck-clip-0)">
+            <g class="dk-cabin">
+            <path d="M0 0H1600V1000H0V0Z" fill="#121925"/>
+            <path d="M0 0H1600V74C1066.67 16.6667 533.333 16.6667 0 74V0ZM0 771C533.333 692.333 1066.67 692.333 1600 771V1000H0V771Z" fill="#0C1119"/>
+            <path d="M0 902C533.333 806.667 1066.67 806.667 1600 902" stroke-width="3" stroke="#3D5F82"/>
+            <path d="M235 1000L464 839M1365 1000L1136 839" stroke-width="3" stroke="#3D5F82"/>
+            </g>
+            <g class="dk-window-frame">
+            <path d="M112 76C570.667 14 1029.33 14 1488 76L1520 441C1040 553 560 553 80 441L112 76Z" fill="#3D5F82" stroke-width="12" stroke-linejoin="round" stroke="#06090F"/>
+            <path d="M136 100C578.667 41.3333 1021.33 41.3333 1464 100L1490 418C1030 524.667 570 524.667 110 418L136 100Z" fill="#06090F" stroke-width="5" stroke-linejoin="round" stroke="#9DB7CC"/>
+            </g>
+            <g class="dk-clip-path-group">
+            <mask id="deck-mask-0" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="110" y="56" width="1380" height="442">
+            <g class="dk-window-clip">
+            <path d="M136 100C578.667 41.3333 1021.33 41.3333 1464 100L1490 418C1030 524.667 570 524.667 110 418L136 100Z" fill="white"/>
+            </g>
+            </mask>
+            <g mask="url(#deck-mask-0)">
+            <g class="dk-space-view">
+            <path d="M100 40H1500V550H100V40Z" fill="#06090F"/>
+            <g class="dk-stars">
+            <path class="dk-tw dk-tw-a" d="M292 157V175M283 166H301M672 117V133M664 125H680M1312 320V338M1303 329H1321M585 382V396M578 389H592" stroke-width="3" stroke-linecap="round" stroke="#EFE6D2"/>
+            <path class="dk-tw dk-tw-b" d="M211 324H212M386 259H387M489 117H490M747 260H748M707 431H708M1248 145H1249M1390 214H1391M1391 393H1392M1137 452H1138M326 420H327M854 88H855M527 297H528" stroke-width="3" stroke-linecap="round" stroke="#9DB7CC"/>
+            <path class="dk-tw dk-tw-c" d="M817 368C818.657 368 820 366.657 820 365C820 363.343 818.657 362 817 362C815.343 362 814 363.343 814 365C814 366.657 815.343 368 817 368Z" fill="#EFE6D2"/>
+            <path class="dk-tw dk-tw-a" d="M1197 93C1198.66 93 1200 91.6569 1200 90C1200 88.3431 1198.66 87 1197 87C1195.34 87 1194 88.3431 1194 90C1194 91.6569 1195.34 93 1197 93Z" fill="#7CC7E8"/>
+            <path class="dk-tw dk-tw-b" d="M178 208.5C179.381 208.5 180.5 207.381 180.5 206C180.5 204.619 179.381 203.5 178 203.5C176.619 203.5 175.5 204.619 175.5 206C175.5 207.381 176.619 208.5 178 208.5Z" fill="#EFE6D2"/>
+            <path class="dk-tw dk-tw-c" d="M617 234.5C618.381 234.5 619.5 233.381 619.5 232C619.5 230.619 618.381 229.5 617 229.5C615.619 229.5 614.5 230.619 614.5 232C614.5 233.381 615.619 234.5 617 234.5Z" fill="#EFE6D2"/>
+            </g>
+            <g class="dk-moon">
+            <path d="M461 258C484.748 258 504 238.748 504 215C504 191.252 484.748 172 461 172C437.252 172 418 191.252 418 215C418 238.748 437.252 258 461 258Z" fill="#9DB7CC"/>
+            <path d="M473 174C480.019 176.034 486.403 179.823 491.551 185.009C496.698 190.195 500.439 196.608 502.421 203.641C504.402 210.675 504.558 218.097 502.875 225.208C501.191 232.319 497.723 238.883 492.799 244.281C487.874 249.68 481.655 253.734 474.728 256.061C467.801 258.389 460.396 258.913 453.21 257.584C446.025 256.254 439.297 253.116 433.661 248.465C428.025 243.814 423.668 237.803 421 231C440.333 245 457.667 242.667 473 224C484.333 211.333 484.333 194.667 473 174Z" fill="#3D5F82"/>
+            <path d="M448 208C451.866 208 455 204.866 455 201C455 197.134 451.866 194 448 194C444.134 194 441 197.134 441 201C441 204.866 444.134 208 448 208Z" fill="#EFE6D2"/>
+            <path d="M434 223C436.209 223 438 221.209 438 219C438 216.791 436.209 215 434 215C431.791 215 430 216.791 430 219C430 221.209 431.791 223 434 223Z" fill="#3D5F82"/>
+            </g>
+            <g class="dk-planet-ring-rear">
+            <path d="M1285.33 192.937C1294.54 223.041 1187.68 282.396 1046.67 325.509C905.648 368.622 783.871 379.168 774.667 349.063C765.463 318.959 872.318 259.604 1013.33 216.491C1154.35 173.377 1276.13 162.832 1285.33 192.937Z" stroke-width="9" stroke="#EFE6D2"/>
+            </g>
+            <g class="dk-gas-giant">
+            <path d="M1030 438C1122.23 438 1197 363.232 1197 271C1197 178.768 1122.23 104 1030 104C937.768 104 863 178.768 863 271C863 363.232 937.768 438 1030 438Z" fill="#3D5F82"/>
+            <g class="dk-clip-path-group-2">
+            <mask id="deck-mask-1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="863" y="104" width="334" height="334">
+            <g class="dk-planet-clip">
+            <path d="M1030 438C1122.23 438 1197 363.232 1197 271C1197 178.768 1122.23 104 1030 104C937.768 104 863 178.768 863 271C863 363.232 937.768 438 1030 438Z" fill="white"/>
+            </g>
+            </mask>
+            <g mask="url(#deck-mask-1)">
+            <g class="dk-planet-bands">
+            <path d="M848 147C948 173.667 1068.67 168.667 1210 132V162C1073.33 200 952.667 204.333 848 175V147Z" fill="#9DB7CC"/>
+            <path d="M846 211C965.333 244.333 1090 240 1220 198V219C1096 259 971.333 264.667 846 236V211Z" fill="#121925"/>
+            <path d="M846 264C918.667 292 985.333 297.333 1046 280C1106.67 262.667 1164.67 256.333 1220 261V302C1148 290.667 1091.33 295.333 1050 316C1008.67 336.667 940.667 330.667 846 298V264Z" fill="#9DB7CC"/>
+            <path d="M846 342C956.667 372.667 1078 367 1210 325V343C1078 386.333 956.667 392.333 846 361V342Z" fill="#121925"/>
+            <path d="M884 393C976 414.333 1073.67 410.333 1177 381L1171 407C1067.67 440.333 972 442.667 884 414V393Z" fill="#9DB7CC"/>
+            <path d="M1022 300C1043.33 287.333 1067 283.667 1093 289" stroke-width="9" stroke-linecap="round" stroke="#3D5F82"/>
+            </g>
+            </g>
+            </g>
+            </g>
+            <g class="dk-planet-ring-front">
+            <path d="M775 349C784 379 905 366 1047 325C1188 284 1295 228 1285 193" stroke-width="9" stroke-linecap="round" stroke="#EFE6D2"/>
+            </g>
+            </g>
+            </g>
+            </g>
+            <g class="dk-window-trim">
+            <path d="M176 452C592 539.333 1008 539.333 1424 452" stroke-width="5" stroke-linecap="round" stroke="#E2B45C"/>
+            <path d="M0 44L77 54L105 440L70 540H0V44ZM1600 44L1523 54L1495 440L1530 540H1600V44Z" fill="#0C1119"/>
+            <path d="M41 110L62 385M1559 110L1538 385" stroke-width="8" stroke-linecap="round" stroke="#3D5F82"/>
+            <path d="M29 454H57V469H29V454ZM1543 454H1571V469H1543V454Z" fill="#E2B45C"/>
+            </g>
+            <g class="dk-console-body">
+            <path d="M52 667C550.667 583 1049.33 583 1548 667L1515 841C1038.33 749 561.667 749 85 841L52 667Z" fill="#0C1119" stroke-width="8" stroke="#06090F"/>
+            <path d="M96 531C565.333 463.667 1034.67 463.667 1504 531L1558 724C1052.67 648.667 547.333 648.667 42 724L96 531Z" fill="#3D5F82" stroke-width="8" stroke-linejoin="round" stroke="#06090F"/>
+            <path d="M119 551C573 487.667 1027 487.667 1481 551L1516 685C1038.67 619.667 561.333 619.667 84 685L119 551Z" fill="#121925"/>
+            <path d="M70 715C556.667 645 1043.33 645 1530 715" stroke-width="5" stroke-linecap="round" stroke="#9DB7CC"/>
+            <path d="M111 754C259.667 729.333 406.333 715 551 711M1049 711C1193.67 715 1340.33 729.333 1489 754" stroke-width="4" stroke-linecap="round" stroke="#E2B45C"/>
+            <path d="M123 788L265 768V788L123 809V788ZM1335 768L1477 788V809L1335 788V768Z" fill="#3D5F82"/>
+            </g>
+            <g class="dk-left-screen">
+            <path d="M291 533L559 516C567.667 515.333 572.667 520 574 530L589 662L273 683L278 549C278.667 539 283 533.667 291 533Z" fill="#E2B45C"/>
+            <path d="M300 544L557 528L570 649L292 668L300 544Z" fill="#06090F" stroke-width="4" stroke-linejoin="round" stroke="#9DB7CC"/>
+            <path d="M312 555L546 541L555 637L306 653L312 555Z" fill="#121925"/>
+            <path d="M330 571L328 629L531 615M330 599L531 586M381 567L382 625M432 564L435 622M483 561L488 619" stroke-width="3" stroke="#3D5F82"/>
+            <path class="dk-chart" d="M332 615L369 599L401 608L437 578L471 589L523 559" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#7CC7E8"/>
+            <path class="dk-chart-dot" d="M523 565C526.314 565 529 562.314 529 559C529 555.686 526.314 553 523 553C519.686 553 517 555.686 517 559C517 562.314 519.686 565 523 565Z" fill="#E2B45C"/>
+            <path d="M396 660L454 656" stroke-width="4" stroke-linecap="round" stroke="#E2B45C"/>
+            </g>
+            <g class="dk-middle-screen">
+            <path d="M665 508C755 504 845 504 935 508L951 653H649L665 508Z" fill="#E2B45C"/>
+            <path d="M678 521C759.333 517.667 840.667 517.667 922 521L935 639H665L678 521Z" fill="#06090F" stroke-width="4" stroke-linejoin="round" stroke="#9DB7CC"/>
+            <path d="M689 533H911L921 626H679L689 533Z" fill="#121925"/>
+            <path class="dk-code dk-code-a" d="M711 551H746M764 551H830M724 569H780M797 569H877M724 587H756M774 587H847M711 605H746" stroke-width="5" stroke-linecap="round" stroke="#7CC7E8"/>
+            <path class="dk-code dk-code-b" d="M851 551H883M864 587H889M764 605H811" stroke-width="5" stroke-linecap="round" stroke="#E2B45C"/>
+            <path d="M800 649C801.657 649 803 647.657 803 646C803 644.343 801.657 643 800 643C798.343 643 797 644.343 797 646C797 647.657 798.343 649 800 649Z" fill="#E2B45C"/>
+            </g>
+            <g class="dk-right-screen">
+            <path d="M1041 516L1309 533C1317 533.667 1321.33 539 1322 549L1327 683L1011 662L1026 530C1027.33 520 1032.33 515.333 1041 516Z" fill="#E2B45C"/>
+            <path d="M1043 528L1300 544L1308 668L1030 649L1043 528Z" fill="#06090F" stroke-width="4" stroke-linejoin="round" stroke="#9DB7CC"/>
+            <path d="M1054 541L1288 555L1294 653L1045 637L1054 541Z" fill="#121925"/>
+            <path class="dk-ticks" d="M1071 561L1077 568L1089 555M1069 589L1075 596L1087 583M1067 617L1073 624L1085 611" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#5CC98F"/>
+            <path class="dk-tick-lines" d="M1108 564L1254 573M1106 592L1221 599M1104 620L1246 629" stroke-width="5" stroke-linecap="round" stroke="#9DB7CC"/>
+            <path d="M1146 656L1204 660" stroke-width="4" stroke-linecap="round" stroke="#E2B45C"/>
+            </g>
+            <g class="dk-console-controls">
+            <path d="M339 692L358 691M377 689L396 688M415 686L434 685M1166 685L1185 686M1204 688L1223 689M1242 691L1261 692" stroke-width="7" stroke-linecap="round" stroke="#9DB7CC"/>
+            <path d="M613 687C620.18 687 626 681.18 626 674C626 666.82 620.18 661 613 661C605.82 661 600 666.82 600 674C600 681.18 605.82 687 613 687Z" fill="#06090F" stroke-width="3" stroke="#9DB7CC"/>
+            <path d="M613 674L619 667" stroke-width="4" stroke-linecap="round" stroke="#E2B45C"/>
+            <path d="M987 687C994.18 687 1000 681.18 1000 674C1000 666.82 994.18 661 987 661C979.82 661 974 666.82 974 674C974 681.18 979.82 687 987 687Z" fill="#06090F" stroke-width="3" stroke="#9DB7CC"/>
+            <path d="M987 674V665" stroke-width="4" stroke-linecap="round" stroke="#7CC7E8"/>
+            </g>
+            <g class="dk-robot-companion">
+            <path d="M197 685C231.242 685 259 679.627 259 673C259 666.373 231.242 661 197 661C162.758 661 135 666.373 135 673C135 679.627 162.758 685 197 685Z" fill="#06090F"/>
+            <path d="M162 641H232L240 670C211.333 681.333 182.667 681.333 154 670L162 641Z" fill="#3D5F82" stroke-width="4" stroke="#06090F"/>
+            <path d="M197 549V531" stroke-width="6" stroke-linecap="round" stroke="#9DB7CC"/>
+            <path class="dk-antenna" d="M197 535C200.866 535 204 531.866 204 528C204 524.134 200.866 521 197 521C193.134 521 190 524.134 190 528C190 531.866 193.134 535 197 535Z" fill="#E2B45C"/>
+            <path d="M143 594C129.667 595.333 124.667 604.667 128 622C131.333 630.667 137 633 145 629L143 594ZM251 594C264.333 595.333 269.333 604.667 266 622C262.667 630.667 257 633 249 629L251 594Z" fill="#3D5F82" stroke-width="4" stroke="#06090F"/>
+            <path d="M197 663C228.48 663 254 637.48 254 606C254 574.52 228.48 549 197 549C165.52 549 140 574.52 140 606C140 637.48 165.52 663 197 663Z" fill="#EFE6D2" stroke-width="5" stroke="#06090F"/>
+            <path d="M146 629C180 654.333 214 654.333 248 629C235.333 653 218.333 664.333 197 663C174.333 663 157.333 651.667 146 629Z" fill="#9DB7CC"/>
+            <path class="dk-eye" d="M197 628C211.912 628 224 615.912 224 601C224 586.088 211.912 574 197 574C182.088 574 170 586.088 170 601C170 615.912 182.088 628 197 628Z" fill="#121925" stroke-width="5" stroke="#3D5F82"/>
+            <path class="dk-eye" d="M197 618C206.389 618 214 610.389 214 601C214 591.611 206.389 584 197 584C187.611 584 180 591.611 180 601C180 610.389 187.611 618 197 618Z" fill="#7CC7E8"/>
+            <path class="dk-eye" d="M200 612C204.971 612 209 607.971 209 603C209 598.029 204.971 594 200 594C195.029 594 191 598.029 191 603C191 607.971 195.029 612 200 612Z" fill="#06090F"/>
+            <path class="dk-eye" d="M190 599C192.761 599 195 596.761 195 594C195 591.239 192.761 589 190 589C187.239 589 185 591.239 185 594C185 596.761 187.239 599 190 599Z" fill="#EFE6D2"/>
+            <path d="M187 642C193.667 647.333 200.333 647.333 207 642" stroke-width="4" stroke-linecap="round" stroke="#3D5F82"/>
+            </g>
+            <g class="dk-coffee-mug">
+            <path d="M1402 711C1431.27 711 1455 705.627 1455 699C1455 692.373 1431.27 687 1402 687C1372.73 687 1349 692.373 1349 699C1349 705.627 1372.73 711 1402 711Z" fill="#06090F"/>
+            <path d="M1431 638H1444C1458.67 638 1465 644.333 1463 657C1461.67 669 1452.33 674 1435 672" stroke-width="12" stroke="#E2B45C"/>
+            <path d="M1367 625H1437L1432 683C1412 699 1392 699 1372 683L1367 625Z" fill="#EFE6D2" stroke-width="4" stroke="#06090F"/>
+            <path d="M1402 635C1421.33 635 1437 630.523 1437 625C1437 619.477 1421.33 615 1402 615C1382.67 615 1367 619.477 1367 625C1367 630.523 1382.67 635 1402 635Z" fill="#E2B45C" stroke-width="4" stroke="#06090F"/>
+            <path d="M1402 632C1416.36 632 1428 629.761 1428 627C1428 624.239 1416.36 622 1402 622C1387.64 622 1376 624.239 1376 627C1376 629.761 1387.64 632 1402 632Z" fill="#0C1119"/>
+            <path class="dk-steam" d="M1392 607C1377 594 1405 589 1392 575M1411 605C1401 596 1422 589 1414 578" stroke-width="4" stroke-linecap="round" stroke="#9DB7CC"/>
+            <path d="M1382 650H1389V677H1382V650Z" fill="#E2B45C"/>
+            </g>
+            <g class="dk-notebook">
+            <path d="M1090 712L1232 734L1178 786L1034 759L1090 712Z" fill="#06090F"/>
+            <path d="M1085 705L1223 729V741L1174 778L1039 754V743L1085 705Z" fill="#EFE6D2" stroke-width="3" stroke-linejoin="round" stroke="#06090F"/>
+            <path d="M1085 698L1224 722L1175 764L1039 740L1085 698Z" fill="#3D5F82" stroke-width="4" stroke-linejoin="round" stroke="#06090F"/>
+            <path d="M1098 701L1054 742" stroke-width="4" stroke="#9DB7CC"/>
+            <path d="M1144 713L1147 725L1165 730L1148 735L1142 747L1133 737L1115 735L1129 726L1127 715L1138 720L1144 713Z" fill="#E2B45C"/>
+            <path d="M1190 744L1180 752V775L1188 771L1195 777L1190 744Z" fill="#E2B45C"/>
+            </g>
+            <g class="dk-pilot-chair">
+            <path d="M605 977C735 947 865 947 995 977V1000H605V977Z" fill="#06090F"/>
+            <path d="M645 857L595 837C579 831 566.667 835.667 558 851L544 886C542 896.667 548.333 904.667 563 910L640 930L645 857ZM955 857L1005 837C1021 831 1033.33 835.667 1042 851L1056 886C1058 896.667 1051.67 904.667 1037 910L960 930L955 857Z" fill="#3D5F82" stroke-width="8" stroke="#06090F"/>
+            <path d="M550 850C552.667 837.333 560.334 831.667 573 833L634 854L626 879L553 863C548.334 861.667 547.334 857.333 550 850ZM1050 850C1047.33 837.333 1039.67 831.667 1027 833L966 854L974 879L1047 863C1051.67 861.667 1052.67 857.333 1050 850Z" fill="#121925" stroke-width="8" stroke-linejoin="round" stroke="#06090F"/>
+            <path d="M681 709C760.333 692.333 839.667 692.333 919 709C938.333 713.667 949.667 726.333 953 747L975 946C977 966 968.667 979.333 950 986C850 998.667 750 998.667 650 986C631.333 979.333 623 966 625 946L647 747C650.333 726.333 661.667 713.667 681 709Z" fill="#3D5F82" stroke-width="9" stroke="#06090F"/>
+            <path d="M693 731C764.333 717.667 835.667 717.667 907 731C920.333 733.667 928 743 930 759L948 946C949.333 954.667 944 960.333 932 963C844 973.667 756 973.667 668 963C656 960.333 650.667 954.667 652 946L670 759C672 743 679.667 733.667 693 731Z" fill="#121925" stroke-width="4" stroke="#9DB7CC"/>
+            <path d="M695 752C765 740 835 740 905 752L912 824C837.333 810.667 762.667 810.667 688 824L695 752Z" fill="#0C1119"/>
+            <path d="M684 847C761.333 836.333 838.667 836.333 916 847M678 920C759.333 930.667 840.667 930.667 922 920" stroke-width="4" stroke-linecap="round" stroke="#3D5F82"/>
+            <path d="M780 950H820V957H780V950Z" fill="#E2B45C"/>
+            </g>
+            <g class="dk-hanging-headset">
+            <path d="M729 792L725 760C717 692 812 676 830 741L837 774" stroke-width="23" stroke-linecap="round" stroke="#06090F"/>
+            <path d="M729 784L725 760C717 692 812 676 830 741L837 774" stroke-width="12" stroke-linecap="round" stroke="#E2B45C"/>
+            <path d="M735 737C745.667 713 762.667 705 786 713" stroke-width="5" stroke-linecap="round" stroke="#EFE6D2"/>
+            <path d="M732.482 764.687L724.56 765.8C717.45 766.799 712.496 773.373 713.496 780.483L717.114 806.23C718.113 813.34 724.687 818.293 731.797 817.294L739.719 816.181C746.829 815.181 751.782 808.608 750.783 801.498L747.165 775.751C746.165 768.641 739.592 763.687 732.482 764.687Z" fill="#0C1119" stroke-width="4" stroke="#06090F"/>
+            <path d="M719.505 772.314L715.544 772.871C711.715 773.409 709.048 776.949 709.586 780.777L712.926 804.544C713.464 808.372 717.004 811.039 720.832 810.501L724.793 809.945C728.622 809.407 731.289 805.867 730.751 802.038L727.411 778.272C726.873 774.444 723.333 771.776 719.505 772.314Z" fill="#9DB7CC" stroke-width="3" stroke="#06090F"/>
+            <path d="M837.472 756.547L829.55 757.661C822.44 758.66 817.487 765.234 818.486 772.344L822.104 798.091C823.103 805.2 829.677 810.154 836.787 809.155L844.709 808.041C851.819 807.042 856.773 800.468 855.773 793.359L852.155 767.612C851.156 760.502 844.582 755.548 837.472 756.547Z" fill="#0C1119" stroke-width="4" stroke="#06090F"/>
+            <path d="M847.446 763.479L843.485 764.036C839.657 764.574 836.99 768.114 837.528 771.942L840.868 795.709C841.406 799.537 844.946 802.204 848.774 801.666L852.735 801.109C856.563 800.571 859.231 797.032 858.693 793.203L855.353 769.437C854.814 765.609 851.275 762.941 847.446 763.479Z" fill="#9DB7CC" stroke-width="3" stroke="#06090F"/>
+            <path d="M850 797L862 818C863.333 824.667 859.333 829.333 850 832L821 837" stroke-width="5" stroke-linecap="round" stroke="#E2B45C"/>
+            <path d="M820.958 830.094L808.084 831.903C804.803 832.364 802.516 835.398 802.978 838.68L803.256 840.66C803.717 843.942 806.751 846.228 810.033 845.767L822.906 843.958C826.188 843.497 828.474 840.462 828.013 837.181L827.734 835.201C827.273 831.919 824.239 829.633 820.958 830.094Z" fill="#9DB7CC" stroke-width="3" stroke="#06090F"/>
+            <path d="M729 816C714 846 754 858 736 883" stroke-width="5" stroke-linecap="round" stroke="#06090F"/>
+            </g>
+            </g>
+            <defs>
+            <clipPath id="deck-clip-0">
+            <rect width="1600" height="1000" fill="white"/>
+            </clipPath>
+            </defs>
+            </svg>
+              <button class="deck-spot" type="button" data-view="missions" style="--x: 64.4%; --y: 27%" aria-label="Planet: browse the missions"><i aria-hidden="true"></i><span aria-hidden="true">Missions</span></button>
+              <button class="deck-spot" type="button" data-view="skills" style="--x: 28.8%; --y: 21.5%" aria-label="Moon: skills"><i aria-hidden="true"></i><span aria-hidden="true">Skills</span></button>
+              <button class="deck-spot" type="button" data-view="ask" style="--x: 12.3%; --y: 59%" aria-label="Robot: ask mission control"><i aria-hidden="true"></i><span aria-hidden="true">Ask mission control</span></button>
+              <button class="deck-spot" type="button" data-view="activity" style="--x: 26.9%; --y: 59.5%" aria-label="Chart screen: recent activity"><i aria-hidden="true"></i><span aria-hidden="true">Recent activity</span></button>
+              <button class="deck-spot" type="button" data-view="activity" style="--x: 50%; --y: 57.5%" aria-label="Code screen: repositories"><i aria-hidden="true"></i><span aria-hidden="true">Repositories</span></button>
+              <button class="deck-spot" type="button" data-view="builds" style="--x: 73.1%; --y: 59.5%" aria-label="Checklist screen: build status"><i aria-hidden="true"></i><span aria-hidden="true">Build status</span></button>
+              <button class="deck-spot" type="button" data-view="now" style="--x: 88.1%; --y: 64.5%" aria-label="Coffee mug: right now in Karachi"><i aria-hidden="true"></i><span aria-hidden="true">Right now</span></button>
+              <button class="deck-spot" type="button" data-view="crew" style="--x: 70.6%; --y: 73.5%" aria-label="Notebook: crew record"><i aria-hidden="true"></i><span aria-hidden="true">Crew record</span></button>
+              <button class="deck-spot" type="button" data-action="sound" style="--x: 48.8%; --y: 74%" aria-label="Headset: turn sound on"><i aria-hidden="true"></i><span aria-hidden="true">Turn sound on</span></button>
+              <button class="deck-spot" type="button" data-action="contact" style="--x: 50%; --y: 89%" aria-label="Pilot's chair: get in touch"><i aria-hidden="true"></i><span aria-hidden="true">Get in touch</span></button>
+            </div>
+          </div>
+          <div class="deck-console">
+            <div class="deck-tabs" role="tablist" aria-label="Flight deck views">
+              <button type="button" role="tab" id="deckTab-now" data-view="now" aria-controls="deckReadout" aria-selected="true">Now</button>
+              <button type="button" role="tab" id="deckTab-builds" data-view="builds" aria-controls="deckReadout" aria-selected="false" tabindex="-1">Builds</button>
+              <button type="button" role="tab" id="deckTab-activity" data-view="activity" aria-controls="deckReadout" aria-selected="false" tabindex="-1">Activity</button>
+              <button type="button" role="tab" id="deckTab-skills" data-view="skills" aria-controls="deckReadout" aria-selected="false" tabindex="-1">Skills</button>
+              <button type="button" role="tab" id="deckTab-missions" data-view="missions" aria-controls="deckReadout" aria-selected="false" tabindex="-1">Missions</button>
+              <button type="button" role="tab" id="deckTab-ask" data-view="ask" aria-controls="deckReadout" aria-selected="false" tabindex="-1">Ask</button>
+              <button type="button" role="tab" id="deckTab-crew" data-view="crew" aria-controls="deckReadout" aria-selected="false" tabindex="-1">Crew</button>
+            </div>
+            <div class="deck-readout" id="deckReadout" role="tabpanel" aria-labelledby="deckTab-now" tabindex="0">
+              <p class="dk-lead">This readout fills in from GitHub when the page's scripts run. <a class="dk-more" href="https://github.com/vrdarhmn" target="_blank" rel="noopener noreferrer">See my GitHub ↗</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLAY ============
+         Dark Relay: a space flight game. The rules are in assets/game.js, the
+         drawing in assets/game-view.js, and tests/game.test.mjs flies every sector. -->
+    <section class="section play-section" id="play">
+      <div class="section-shell">
+        <div class="section-heading">
+          <div class="title-block">
+            <h2 class="split">Play</h2>
+            <p class="section-tag"><span>07</span>Dark Relay<i></i></p>
+          </div>
+          <p class="section-intro">A solar storm took eight stations off the network. Each one runs a project I built. Fly out and bring them back. Short on time? Three stations are puzzles about the project itself: read a failed build's log at ci-doctor, find the page that answers at grounded-qa, or spot the trick at pr-triage.</p>
+        </div>
+        <div class="relay" id="game" data-mode="title">
+          <canvas id="gameCanvas" tabindex="0" role="application" aria-roledescription="game" aria-label="Dark Relay, a space flight game. Steer with the arrow keys, hold Space to shoot, hold Shift to boost, P to pause." aria-describedby="gameSay"></canvas>
+
+          <div class="relay-hud" id="gameHud" hidden>
+            <div class="relay-score"><b id="gameScore">0</b><span id="gameMult">×1</span></div>
+            <div class="relay-progress" id="gameProgress"><span id="gameGoal">PEARLSAQI</span><i></i></div>
+            <p class="relay-log-line" id="gameLog"></p>
+            <div class="relay-gauges">
+              <div class="relay-shield" id="gameShield" role="img" aria-label="Shield 4 of 4"></div>
+              <div class="relay-energy" id="gameEnergy"><span>Boost</span><i></i></div>
+              <div class="relay-cores" id="gameCores"><i></i><i></i><span>Data cores</span></div>
+            </div>
+          </div>
+          <div class="relay-tools">
+            <button type="button" id="gamePauseBtn" class="relay-pausebtn" aria-label="Pause" title="Pause (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+            <button type="button" id="gameSound" aria-pressed="false" aria-label="Turn sound on" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4z"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 10l4 4M21 10l-4 4"/></svg></button>
+            <button type="button" id="gameFull" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          </div>
+          <button type="button" class="relay-boost" id="gameBoost" tabindex="-1">Boost</button>
+
+          <div class="relay-banner" id="gameBanner"></div>
+          <p class="relay-say" id="gameSay" role="status" aria-live="polite"></p>
+
+          <div class="relay-title" id="gameTitle">
+            <p class="relay-logo">Dark Relay</p>
+            <p class="relay-net" id="gameNet">All 8 stations are offline</p>
+            <button type="button" class="button button-primary relay-start" id="gameStart">Start flying</button>
+            <ol class="relay-route" id="gameRoute" aria-label="Stations"></ol>
+          </div>
+          <div class="relay-pause" id="gamePause" hidden>
+            <h3>Paused</h3>
+            <p>Mouse, arrow keys or a finger to steer. Hold the button or Space to shoot. Shift or right button to boost.</p>
+            <div><button type="button" class="button button-primary" id="gameResume">Keep flying</button><button type="button" class="button button-secondary" id="gameAgain">Restart sector</button><button type="button" class="button button-secondary" id="gameQuit">Back to the map</button></div>
+          </div>
+          <div class="relay-card" id="gameCard" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHAT I TAKE ON ============ -->
+    <section class="section takeon-section" id="services">
+      <div class="section-shell">
+        <div class="section-heading">
+          <div class="title-block">
+            <h2 class="split">Services</h2>
+            <p class="section-tag"><span>08</span>What I can take on<i></i></p>
+          </div>
+          <p class="section-intro">Work I have already shipped in my own projects, so you can open each one and see how it was done.</p>
+        </div>
+        <div class="takeon-grid">
+          <article class="takeon-card">
+            <p class="takeon-num"><span class="status-dot"></span>Task 01</p>
+            <svg class="takeon-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h11l5 5v19H8z" /><path d="M19 4v5h5" /><path d="M12 15h8M12 19h8M12 23h5" /></svg>
+            <h3>Answers with sources</h3>
+            <p>Search and Q&amp;A over your documents with RAG. Every answer quotes its source, and says so when the documents don't cover the question.</p>
+            <div class="takeon-proof"><span>Shipped in</span><button type="button" data-open-project="grounded-qa">grounded-qa</button><button type="button" data-ask>Mission control</button></div>
+            <button class="takeon-cta" type="button" data-topic="Answers with sources">Start a conversation <span aria-hidden="true">›</span></button>
           </article>
-          <article class="timeline-item reveal">
-            <div class="timeline-date">2025</div>
-            <div class="timeline-marker"></div>
-            <div class="timeline-content glow-card"><p>BOOST · CERTIFICATION</p><h3>Cloud Applied Generative AI</h3><span>PIAIC</span></div>
+          <article class="takeon-card">
+            <p class="takeon-num"><span class="status-dot"></span>Task 02</p>
+            <svg class="takeon-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="10" width="18" height="14" rx="3" /><path d="M16 5v5M12 16h.01M20 16h.01M12 20h8M4 15v4M28 15v4" /></svg>
+            <h3>Agents and automation</h3>
+            <p>Claude agents and MCP tools that do real work, with rules for what they may touch and a sandbox for everything else.</p>
+            <div class="takeon-proof"><span>Shipped in</span><button type="button" data-open-project="pr-triage-agent">pr-triage-agent</button><button type="button" data-open-project="ci-doctor-mcp">ci-doctor-mcp</button></div>
+            <button class="takeon-cta" type="button" data-topic="Agents and automation">Start a conversation <span aria-hidden="true">›</span></button>
           </article>
-          <article class="timeline-item reveal">
-            <div class="timeline-date">2026</div>
-            <div class="timeline-marker current"></div>
-            <div class="timeline-content glow-card"><p>IN ORBIT · CURRENT</p><h3>Building intelligent software</h3><span>AI · Python · Software Engineering</span></div>
+          <article class="takeon-card">
+            <p class="takeon-num"><span class="status-dot"></span>Task 03</p>
+            <svg class="takeon-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22a11 11 0 1 1 22 0" /><path d="M16 22l6-7" /><path d="M9 22h.01M23 22h.01M16 11v.01" /></svg>
+            <h3>Evals and quality checks</h3>
+            <p>Test sets and CI checks that catch it when a model or prompt change makes the answers worse, before it ships.</p>
+            <div class="takeon-proof"><span>Shipped in</span><button type="button" data-open-project="eval-toolkit">eval-toolkit</button><button type="button" data-open-project="grounded-qa">grounded-qa</button></div>
+            <button class="takeon-cta" type="button" data-topic="Evals and quality checks">Start a conversation <span aria-hidden="true">›</span></button>
+          </article>
+          <article class="takeon-card">
+            <p class="takeon-num"><span class="status-dot"></span>Task 04</p>
+            <svg class="takeon-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="8" rx="2" /><rect x="5" y="18" width="22" height="8" rx="2" /><path d="M9 10h.01M9 22h.01M14 10h8M14 22h8" /></svg>
+            <h3>Backends and dashboards</h3>
+            <p>APIs, data pipelines and the screens on top of them, from FastAPI and PostgreSQL to a React dashboard.</p>
+            <div class="takeon-proof"><span>Shipped in</span><button type="button" data-open-project="pearlsaqi">PEARLSAQI</button><button type="button" data-open-project="flycompare">FlyCompare</button></div>
+            <button class="takeon-cta" type="button" data-topic="Backends and dashboards">Start a conversation <span aria-hidden="true">›</span></button>
           </article>
         </div>
       </div>
@@ -465,30 +997,62 @@
     <!-- ============ CONTACT ============ -->
     <section class="section contact-section" id="contact">
       <div class="section-shell">
-        <div class="contact-card reveal">
-          <div class="contact-planet" aria-hidden="true"></div>
-          <div class="contact-index">05 / TRANSMISSION</div>
+        <div class="contact-card">
+          <div class="contact-planet" aria-hidden="true"><canvas class="planet-gl" data-planet="contact"></canvas></div>
           <div class="contact-main">
-            <p class="eyebrow">HAVE SOMETHING WORTH BUILDING?</p>
-            <h2>Let's make<br /><span class="gradient-text">something useful.</span></h2>
-            <p>I'm interested in opportunities where I can work with intelligent systems, software, AI and meaningful technical problems.</p>
+            <div class="title-block">
+              <h2 class="split">Contact</h2>
+              <p class="section-tag"><span>09</span>Transmission<i></i></p>
+            </div>
+            <p>I'm looking for a graduate or junior role as an AI engineer, machine learning engineer or Python developer. Email is the quickest way to reach me.</p>
+            <p class="contact-open"><span class="status-dot ping"></span>Open to graduate and junior roles</p>
             <div class="contact-actions">
               <button class="email-copy" id="copyEmail"><span>s.wardarehman22@gmail.com</span><span id="copyLabel">Copy</span></button>
-              <a href="mailto:s.wardarehman22@gmail.com" class="button button-primary">Send transmission <span>↗</span></a>
+            </div>
+            <div class="contact-links">
+              <a class="button button-secondary" href="https://github.com/vrdarhmn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="button button-secondary" href="https://www.linkedin.com/in/wrdarhmn/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="button button-secondary" href="Syeda-Warda-Rehman-CV.pdf" download>CV ↓</a>
             </div>
           </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="field-row">
+              <label class="field"><span>Your name</span><input id="cfName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Your name" /></label>
+              <label class="field"><span>About</span>
+                <select id="cfTopic" name="topic">
+                  <option value="A graduate or junior role">A graduate or junior role</option>
+                  <option value="Answers with sources">Answers with sources</option>
+                  <option value="Agents and automation">Agents and automation</option>
+                  <option value="Evals and quality checks">Evals and quality checks</option>
+                  <option value="Backends and dashboards">Backends and dashboards</option>
+                  <option value="Something else">Something else</option>
+                </select>
+              </label>
+            </div>
+            <label class="field"><span>Message</span><textarea id="cfMessage" name="message" rows="5" maxlength="2000" placeholder="What are you working on, and how could I help?"></textarea></label>
+            <div class="form-foot">
+              <button class="button button-primary" type="submit">Send by email <span aria-hidden="true">›</span></button>
+              <p class="form-note" id="cfNote">Opens your email app with this filled in. Nothing is sent from this page.</p>
+            </div>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-wordmark" aria-hidden="true">WARDA&nbsp;REHMAN</div>
     <div class="section-shell footer-inner">
-      <div>© <span id="currentYear"></span> Syeda Warda Rehman · Built among the stars</div>
+      <div class="footer-left">
+        <p class="footer-clock"><span class="status-dot ping"></span><span id="footerClock">00:00:00</span> GMT+5 · Karachi, Pakistan</p>
+        <p>© <span id="currentYear"></span> Syeda Warda Rehman · Built among the stars</p>
+      </div>
       <div class="footer-links">
         <a href="https://github.com/vrdarhmn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a href="https://linkedin.com/in/warda-rehman22" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://www.linkedin.com/in/wrdarhmn/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="mailto:s.wardarehman22@gmail.com">Email</a>
+        <a href="Syeda-Warda-Rehman-CV.pdf" download>CV ↓</a>
+        <button type="button" data-motion>Pause motion</button>
         <a href="#top">Back to top ↑</a>
       </div>
     </div>
@@ -524,22 +1088,80 @@
     <div class="command-backdrop" data-close-command></div>
     <div class="command-panel" role="dialog" aria-modal="true" aria-label="Command menu">
       <div class="command-search">
-        <span>⌘</span>
+        <span aria-hidden="true">›</span>
         <input id="commandInput" type="text" placeholder="Navigate the system..." autocomplete="off" />
         <kbd>ESC</kbd>
       </div>
       <div class="command-options">
-        <button data-command="#work"><span>01</span>Missions<kbd>↵</kbd></button>
-        <button data-command="#about"><span>02</span>About<kbd>↵</kbd></button>
+        <button data-command="#work"><span>01</span>Work<kbd>↵</kbd></button>
+        <button data-command="#experience"><span>02</span>Experience<kbd>↵</kbd></button>
         <button data-command="#skills"><span>03</span>Skills<kbd>↵</kbd></button>
-        <button data-command="#journey"><span>04</span>Journey<kbd>↵</kbd></button>
-        <button data-command="#contact"><span>05</span>Contact<kbd>↵</kbd></button>
+        <button data-command="#about"><span>04</span>About<kbd>↵</kbd></button>
+        <button data-command="#method"><span>05</span>Method<kbd>↵</kbd></button>
+        <button data-command="#deck"><span>06</span>Flight deck<kbd>↵</kbd></button>
+        <button data-command="#play"><span>07</span>Play Dark Relay<kbd>↵</kbd></button>
+        <button data-command="#services"><span>08</span>Services<kbd>↵</kbd></button>
+        <button data-command="#contact"><span>09</span>Contact<kbd>↵</kbd></button>
+        <button data-command="ask"><span>?</span>Ask mission control<kbd>↵</kbd></button>
+        <button data-command="cv"><span>CV</span>Download my CV (resume)<kbd>↵</kbd></button>
+        <button data-command="motion"><span>II</span><em data-motion-label>Pause motion</em><kbd>↵</kbd></button>
         <button data-command="github"><span>GH</span>Open GitHub<kbd>↵</kbd></button>
         <button data-command="email"><span>@</span>Send email<kbd>↵</kbd></button>
       </div>
     </div>
   </div>
 
-  <script src="script.js?v=8"></script>
+  <!-- ============ MISSION CONTROL (chat) ============ -->
+  <button class="chat-launcher" id="chatLauncher" aria-label="Ask mission control" aria-controls="chatPanel" aria-expanded="false" data-kb="assets/chat/kb.js?v=7" hidden>
+    <span class="chat-launcher-orb" aria-hidden="true"><i></i></span>
+    <span class="chat-launcher-text">Ask mission control</span>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="chat-greet" id="chatGreet" hidden>
+    <button class="chat-greet-text" type="button" data-ask>Hi, I'm mission control. Ask me about Warda's projects, skills or experience.</button>
+    <button class="chat-greet-close" type="button" id="chatGreetClose" aria-label="Dismiss">×</button>
+  </div>
+
+  <section class="chat-panel" id="chatPanel" role="dialog" aria-labelledby="chatTitle" hidden>
+    <header class="chat-head">
+      <div>
+        <p class="chat-kicker"><span class="status-dot"></span>Mission control</p>
+        <h2 id="chatTitle">Ask about my work</h2>
+      </div>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Close mission control">×</button>
+    </header>
+
+    <div class="chat-log" id="chatLog" aria-live="polite">
+      <div class="chat-msg bot">
+        <p>Ask about any of my 16 missions. Answers are quoted from my project docs, with a link to the source.</p>
+      </div>
+    </div>
+
+    <div class="chat-suggest" id="chatSuggest">
+      <div class="chat-chips">
+        <button type="button" class="chat-chip" data-q="How does the code reviewer handle prompt injection?">How does the code reviewer handle prompt injection?</button>
+        <button type="button" class="chat-chip" data-q="How accurate is the AQI forecast?">How accurate is the AQI forecast?</button>
+        <button type="button" class="chat-chip" data-q="How do price alerts work in FlyCompare?">How do price alerts work in FlyCompare?</button>
+        <button type="button" class="chat-chip" data-q="Where did Warda study?">Where did Warda study?</button>
+      </div>
+    </div>
+
+    <form class="chat-form" id="chatForm">
+      <label class="sr-only" for="chatInput">Your question</label>
+      <input id="chatInput" type="text" maxlength="300" autocomplete="off" placeholder="Ask about a project…" />
+      <button type="submit">Ask</button>
+    </form>
+    <p class="chat-foot">Runs in your browser. Nothing you type is sent anywhere.</p>
+  </section>
+
+  <script src="script.js?v=25"></script>
+  <script src="assets/planets.js?v=3"></script>
+  <script src="assets/telemetry.js?v=5"></script>
+  <script src="assets/chat/bot.js?v=3"></script>
+  <script src="assets/chat/chat.js?v=2"></script>
+  <script src="assets/game.js?v=10"></script>
+  <script src="assets/game-view.js?v=3"></script>
 </body>
 </html>

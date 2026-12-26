@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Syeda Warda Rehman — CV</title>
+<style>
+  @page { size: Letter; margin: 0.4in 0.55in 0.36in; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 9.9pt; line-height: 1.27; color: #1d2430; }
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; margin-bottom: 7pt; }
+  h1 { font-size: 21pt; letter-spacing: 0.06em; color: #1f3864; font-weight: 700; }
+  .role { margin-top: 1pt; font-size: 11pt; font-weight: 600; color: #2f4f7f; }
+  .contact { margin-top: 3pt; font-size: 9.4pt; color: #3a4556; }
+  .contact span + span::before { content: "|"; margin: 0 6pt; color: #9aa4b5; }
+  h2 {
+    margin: 7pt 0 3.5pt; padding-bottom: 1.5pt;
+    border-bottom: 1.2pt solid #1f3864;
+    font-size: 10.6pt; letter-spacing: 0.1em; text-transform: uppercase; color: #1f3864;
+  }
+  p.summary { text-align: justify; }
+  .skills { display: grid; grid-template-columns: 100pt 1fr; gap: 1.6pt 8pt; }
+  .skills dt { font-weight: 700; color: #1f3864; }
+  .item { margin-bottom: 5pt; }
+  .item:last-child { margin-bottom: 0; }
+  .line { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  .line b { font-size: 10.6pt; color: #1d2430; }
+  .line i { font-style: normal; color: #3a4556; white-space: nowrap; font-size: 9.6pt; }
+  .sub { color: #2f4f7f; font-weight: 600; font-size: 9.6pt; }
+  ul { margin: 1.5pt 0 0 13pt; }
+  li { margin-bottom: 1pt; }
+  li::marker { color: #2f4f7f; }
+  .proj { margin-bottom: 3.6pt; }
+  .proj b { color: #1d2430; }
+  .proj .tech { color: #2f4f7f; font-size: 9.4pt; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>SYEDA WARDA REHMAN</h1>
+    <p class="role">AI &amp; Machine Learning Engineer | Python | Generative AI | Computer Vision</p>
+    <p class="contact">
+      <span>Karachi, Pakistan</span><span><a href="mailto:s.wardarehman22@gmail.com">s.wardarehman22@gmail.com</a></span><span><a href="https://www.linkedin.com/in/wrdarhmn/">linkedin.com/in/wrdarhmn</a></span><span><a href="https://github.com/vrdarhmn">github.com/vrdarhmn</a></span>
+    </p>
+    <p class="contact"><span>Portfolio: vrdarhmn.github.io/warda-rehman-portfolio</span></p>
+  </header>
+
+  <h2>Summary</h2>
+  <p class="summary">Computer Science graduate (B.Sc., Iqra University, CGPA 3.58; convocation January 2027) who builds AI that shows its work. At 10Pearls I built an end-to-end air-quality forecasting pipeline (XGBoost, next-day R² 0.913 on held-out data); my own projects include Claude agents and retrieval systems that cite their sources and are tested in CI, and an on-device computer vision mirror on a Raspberry Pi 5. Looking for graduate or junior roles as an AI engineer, machine learning engineer or Python developer.</p>
+
+  <h2>Education</h2>
+  <div class="item">
+    <div class="line"><b>B.Sc. Computer Science, Iqra University, Karachi</b><i>2022 – 2026 | Convocation January 2027</i></div>
+    <p>CGPA 3.58 / 4.0. Coursework: AI, Machine Learning, Computer Vision, Data Structures and Algorithms, Embedded Systems.</p>
+  </div>
+  <div class="item">
+    <div class="line"><b>Cloud Applied Generative AI, PIAIC</b><i>2025</i></div>
+  </div>
+
+  <h2>Technical skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>Python (advanced), TypeScript, Java, C++, SQL</dd>
+    <dt>Machine learning</dt><dd>scikit-learn, XGBoost, TensorFlow, TensorFlow Lite, SHAP, pandas, NumPy, model evaluation</dd>
+    <dt>Generative AI</dt><dd>Claude API, Claude Agent SDK, MCP, RAG, LLM evals, LangChain, Hugging Face Transformers, Pinecone, pgvector, prompt engineering</dd>
+    <dt>Computer vision</dt><dd>OpenCV, MediaPipe, pose estimation, gesture recognition, edge inference on Raspberry Pi</dd>
+    <dt>Backend and tools</dt><dd>FastAPI, Flask, PostgreSQL, DuckDB, Supabase, REST APIs, React, Docker, Git, GitHub Actions (CI/CD), pytest, Streamlit, Jupyter</dd>
+  </dl>
+
+  <h2>Experience</h2>
+  <div class="item">
+    <div class="line"><b>AI &amp; Data Science Intern, 10Pearls</b><i>Jul 2026 – Oct 2026</i></div>
+    <p class="sub">SHINE Internship, Cohort 9. PEARLSAQI: air-quality forecasting for 12 Pakistani cities (pearlsaqi.vercel.app)</p>
+    <ul>
+      <li>Built an end-to-end pipeline that collects hourly air-quality and weather data and forecasts the AQI three days ahead.</li>
+      <li>Engineered 108 time-series features and benchmarked ridge regression, random forest, XGBoost and TensorFlow models; the deployed XGBoost model scores R² 0.913 (MAE 8.8 AQI) on held-out data for next-day forecasts.</li>
+      <li>Automated hourly ingestion and daily retraining with GitHub Actions, with a model registry that promotes a new model only when it beats the one in production.</li>
+      <li>Shipped a Flask API and React dashboard that explains every forecast with SHAP and flags hazardous AQI levels.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="line"><b>Operations Manager, DoubleSpeed</b><i>Sep 2025 – Present</i></div>
+    <ul>
+      <li>Run social media operations and account management across several platforms, tracking performance for each account.</li>
+      <li>Streamline processes and monitor productivity so operational work is delivered on time.</li>
+    </ul>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="proj"><b>Reflekt AI, smart mirror (final-year project)</b> <span class="tech">Raspberry Pi 5, MediaPipe, TensorFlow Lite, OpenCV</span>
+    <ul><li>Team project: on-device posture analysis with MediaPipe BlazePose (33 keypoints), skin analysis and hand-gesture control; no data leaves the device. We fine-tuned a MobileNetV2 for skin conditions; the public version uses OpenCV rules.</li></ul></div>
+  <div class="proj"><b>FlyCompare, flight comparison with fare prediction</b> <span class="tech">React, TypeScript, FastAPI, PostgreSQL</span>
+    <ul><li>Real fares from the Aviasales Data API, a log-ridge fare model trained on 3.3M fare observations, and emailed price alerts; about 200 backend tests run in GitHub Actions. Live at flycompare-ai.vercel.app.</li></ul></div>
+  <div class="proj"><b>pr-triage-agent, code-review agent</b> <span class="tech">Claude Agent SDK, Python, OpenTelemetry</span>
+    <ul><li>Runs a pull request's tests in an OS sandbox with no network and a policy hook on every tool call; rules set the risk score, which the model can raise but never lower. Measured on 16 PRs with planted bugs.</li></ul></div>
+  <div class="proj"><b>grounded-qa, answers that cite their sources</b> <span class="tech">Claude API, FastAPI, PostgreSQL, pgvector</span>
+    <ul><li>Hybrid BM25 and embedding retrieval merged with Reciprocal Rank Fusion; declines when the sources don't cover a question. A CI gate of 58 golden questions (48 answerable, 10 unanswerable) fails the build when quality drops.</li></ul></div>
+  <div class="proj"><b>Earlier:</b> PetSearchRAG (LangChain, Gemini and Pinecone search) and NovaDesk (GPT-4 voice desktop assistant).</div>
+
+</body>
+</html>
