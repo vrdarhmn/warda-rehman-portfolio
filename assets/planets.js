@@ -636,7 +636,7 @@ void main() {
       gl.useProgram(prog);
       gl.uniform1i(U.uZero, 0);
       gl.uniform1i(U.uNoise, 0);
-      programs.set(world, { prog, U });
+      programs.set(world, { prog, U, warm: false });
     }
     let current = null;
 
@@ -704,6 +704,7 @@ void main() {
       }
       const c = pl.cfg;
       const P = programs.get(c.type);
+      if (!P.warm) return 0;
       if (P !== current) { gl.useProgram(P.prog); current = P; }
       const U = P.U;
       gl.viewport(0, 0, pl.w, pl.h);
@@ -731,7 +732,7 @@ void main() {
       pl.ctx.drawImage(glCanvas, 0, glCanvas.height - pl.h, pl.w, pl.h, 0, 0, pl.w, pl.h);
       const took = performance.now() - began;
       if (!pl.drawn) {
-        // One planet taking almost a third of a second means this GPU cannot animate them
+        // One planet taking almost a third of a second means this GPU cannot animate them.
         if (took > 300) { stop(`first frame took ${Math.round(took)} ms`); return took; }
         pl.drawn = true;
         pl.el.parentElement.classList.add("gl-on"); // hides this planet's CSS version
@@ -833,6 +834,33 @@ void main() {
     document.addEventListener("visibilitychange", () => { if (!document.hidden) schedule(); });
 
     root.addEventListener("motionchange", schedule);
+
+    // Drivers finish compiling a program the first time it draws, which can take a second on a first
+    // visit. Each one draws a single pixel first, and its planets wait (in CSS) until the GPU reports
+    // that done, so the page never freezes and the slowness check only ever sees real drawing.
+    function warmUp(queue) {
+      const P = queue.shift();
+      if (!P || stopped) return;
+      gl.useProgram(P.prog);
+      current = null;
+      gl.viewport(0, 0, 1, 1);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
+      const poll = () => {
+        if (stopped || gl.isContextLost()) return;
+        if (fence && gl.getSyncParameter(fence, gl.SYNC_STATUS) !== gl.SIGNALED) { setTimeout(poll, 30); return; }
+        gl.deleteSync(fence);
+        P.warm = true;
+        planets.forEach((pl) => { if (pl.visible && programs.get(pl.cfg.type) === P) { size(pl); draw(pl, clock()); } });
+        schedule();
+        warmUp(queue);
+      };
+      setTimeout(poll, 30);
+    }
+    // the first screen's planet comes first
+    const first = programs.get(planets[0].cfg.type);
+    warmUp([first, ...[...programs.values()].filter((P) => P !== first)]);
 
     glCanvas.addEventListener("webglcontextlost", (e) => {
       e.preventDefault();
