@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 
 const require = createRequire(import.meta.url);
 const { PRESETS, orientation, hexToLinear, types, FRAG } = require("../assets/planets.js");
+const { STOPS } = require("../assets/film.js"); // the mission film has planets of its own
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const css = readFileSync(new URL("../style.css", import.meta.url), "utf8");
 
@@ -15,7 +16,8 @@ const close = (a, b, eps = 1e-9) => Math.abs(a - b) < eps;
 
 test("every planet on the page has settings, and every setting is used", () => {
   assert.equal(canvases.length, 10);
-  assert.deepEqual([...canvases].sort(), Object.keys(PRESETS).sort());
+  const used = new Set([...canvases, ...STOPS.map((s) => s.planet)]);
+  assert.deepEqual([...used].sort(), Object.keys(PRESETS).sort());
 });
 
 test("each card's planet is the project's own", () => {

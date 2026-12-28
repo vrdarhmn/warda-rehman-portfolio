@@ -433,6 +433,8 @@ if (document.getAnimations) {
   };
 
   function draw(now) {
+    // the mission film covers the page and has its own sky
+    if (!still() && document.documentElement.classList.contains("filming")) { requestAnimationFrame(draw); return; }
     ctx.clearRect(0, 0, w, h);
     const scroll = reduceMotion ? 0 : window.scrollY;
     const t = reduceMotion ? 0 : now / 1000;
@@ -580,7 +582,7 @@ onScroll();
 ========================================================= */
 
 function syncLayers() {
-  const top = [$("#commandOverlay"), $("#projectModal"), $("#mobileNav")].find((el) => el.classList.contains("open"));
+  const top = [$("#film:not([hidden])"), $("#commandOverlay"), $("#projectModal"), $("#mobileNav")].find((el) => el && (el.id === "film" || el.classList.contains("open")));
   for (const el of document.body.children) {
     if (el.tagName === "SCRIPT") continue;
     // the menu's own button lives in the header
@@ -798,6 +800,7 @@ function runCommand(btn) {
   if (cmd === "email") window.location.href = `mailto:${EMAIL}`;
   else if (cmd === "github") window.open("https://github.com/vrdarhmn", "_blank", "noopener");
   else if (cmd === "ask") window.openMissionChat?.();
+  else if (cmd === "film") window.openMissionFilm?.($("[data-film]"));
   else if (cmd === "cv") $(".header-cv").click();
   else if (cmd === "motion") toggleMotion();
   else $(cmd)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });

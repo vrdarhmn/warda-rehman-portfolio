@@ -88,6 +88,13 @@
       atmo: "#ff6b4a", atmoParams: [0.55, 0.11], ring: null,
       incline: 12, roll: 10, spin: 0.035, bump: 0.08, scale: 1 / 1.25,
     },
+    // PEARLSAQI, seen only in the mission film: a dusty world under thick, hazy air
+    pearlsaqi: {
+      type: OCEAN, seed: 3.9, param: 0.02,
+      pal: ["#1c2a30", "#5f7f80", "#7d7348", "#d0ad7a", "#f6e6cc"], accent: "#ffffff",
+      atmo: "#e8bd84", atmoParams: [1.0, 0.18], ring: null,
+      incline: 17, roll: 12, spin: 0.05, bump: 0.08, scale: 1 / 1.25,
+    },
     // Contact: a deep-blue giant rising from the corner of the card
     contact: {
       type: GAS, seed: 2.2, param: 5.0,
@@ -654,10 +661,11 @@ void main() {
       const o = orientation(cfg.incline, cfg.roll);
       // The canvas is centred on its host, whose box is the planet's disc; rings and air need room around it
       el.style.width = el.style.height = (100 / cfg.scale).toFixed(2) + "%";
-      const big = el.dataset.planet === "contact";
+      const inFilm = "film" in el.dataset; // assets/film.js: large, but only one or two at a time
+      const big = el.dataset.planet === "contact" && !inFilm;
       return {
-        el, cfg, ctx: el.getContext("2d"), visible: false, w: 0, h: 0, drawn: false,
-        res: big ? 0.7 : 1, every: big ? 2 : 1, // the large, slow contact planet gets fewer pixels and frames
+        el, cfg, inFilm, ctx: el.getContext("2d"), visible: false, w: 0, h: 0, drawn: false,
+        res: big ? 0.7 : inFilm ? 0.8 : 1, every: big ? 2 : 1, // the large, slow contact planet gets fewer pixels and frames
         M: new Float32Array(o.M), axis: new Float32Array(o.axis),
         pal: new Float32Array(cfg.pal.flatMap(hexToLinear)),
         accent: new Float32Array(hexToLinear(cfg.accent)),
@@ -732,8 +740,9 @@ void main() {
       pl.ctx.drawImage(glCanvas, 0, glCanvas.height - pl.h, pl.w, pl.h, 0, 0, pl.w, pl.h);
       const took = performance.now() - began;
       if (!pl.drawn) {
-        // One planet taking almost a third of a second means this GPU cannot animate them.
-        if (took > 300) { stop(`first frame took ${Math.round(took)} ms`); return took; }
+        // One planet taking almost a third of a second means this GPU cannot animate them. The film
+        // only opens after the page's own planets have passed this, so one late frame there is a hiccup.
+        if (took > 300 && !pl.inFilm) { stop(`first frame took ${Math.round(took)} ms`); return took; }
         pl.drawn = true;
         pl.el.parentElement.classList.add("gl-on"); // hides this planet's CSS version
         document.documentElement.classList.add("gl-planets");
@@ -791,7 +800,8 @@ void main() {
     function frame(now) {
       running = false;
       if (stopped || document.hidden) return;
-      const active = planets.filter((pl) => pl.visible);
+      const filming = document.documentElement.classList.contains("filming"); // the film covers the page
+      const active = planets.filter((pl) => pl.visible && pl.inFilm === filming);
       const moving = active.some((pl) => Math.abs(pl.dragVel) > 1e-4 || Math.abs(pl.boost - pl.boostTarget) > 0.01);
       if (still() && !moving) return; // still frames only, redrawn on resize and drag
       const gap = now - lastFrame;

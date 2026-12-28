@@ -36,6 +36,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="style.css?v=26" />
+  <link rel="stylesheet" href="assets/film.css?v=1" />
   <script>
     // Hide what will animate in before the first paint. If script.js never
     // starts the animations, show everything after three seconds.
@@ -143,7 +144,8 @@
         </p>
         <div class="hero-actions" data-enter>
           <a href="#work" class="button button-primary">See my work</a>
-          <a href="Syeda-Warda-Rehman-CV.pdf" class="button button-secondary" download>Download CV</a>
+          <button type="button" class="button button-secondary film-open" data-film hidden><i aria-hidden="true"></i>Play my story</button>
+          <a href="Syeda-Warda-Rehman-CV.pdf" class="button button-secondary" download aria-label="Download my CV as a PDF">CV <span aria-hidden="true">↓</span></a>
           <a href="https://github.com/vrdarhmn" class="button button-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/wrdarhmn/" class="button button-secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
@@ -1001,10 +1003,10 @@
           <div class="contact-planet" aria-hidden="true"><canvas class="planet-gl" data-planet="contact"></canvas></div>
           <div class="contact-main">
             <div class="title-block">
-              <h2 class="split">Contact</h2>
-              <p class="section-tag"><span>09</span>Transmission<i></i></p>
+              <h2 class="split">Next mission: unassigned</h2>
+              <p class="section-tag"><span>09</span>Contact<i></i></p>
             </div>
-            <p>I'm looking for a graduate or junior role as an AI engineer, machine learning engineer or Python developer. Email is the quickest way to reach me.</p>
+            <p>I'm looking for a graduate or junior role as an AI engineer, machine learning engineer or Python developer. Your team could be the next stop, and email is the quickest way to reach me.</p>
             <p class="contact-open"><span class="status-dot ping"></span>Open to graduate and junior roles</p>
             <div class="contact-actions">
               <button class="email-copy" id="copyEmail"><span>s.wardarehman22@gmail.com</span><span id="copyLabel">Copy</span></button>
@@ -1102,6 +1104,7 @@
         <button data-command="#play"><span>07</span>Play Dark Relay<kbd>↵</kbd></button>
         <button data-command="#services"><span>08</span>Services<kbd>↵</kbd></button>
         <button data-command="#contact"><span>09</span>Contact<kbd>↵</kbd></button>
+        <button data-command="film"><span>▶</span>Play my story<kbd>↵</kbd></button>
         <button data-command="ask"><span>?</span>Ask mission control<kbd>↵</kbd></button>
         <button data-command="cv"><span>CV</span>Download my CV (resume)<kbd>↵</kbd></button>
         <button data-command="motion"><span>II</span><em data-motion-label>Pause motion</em><kbd>↵</kbd></button>
@@ -1156,8 +1159,9 @@
     <p class="chat-foot">Runs in your browser. Nothing you type is sent anywhere.</p>
   </section>
 
-  <script src="script.js?v=25"></script>
-  <script src="assets/planets.js?v=4"></script>
+  <script src="script.js?v=26"></script>
+  <script src="assets/planets.js?v=5"></script>
+  <script src="assets/film.js?v=1"></script>
   <script src="assets/telemetry.js?v=5"></script>
   <script src="assets/chat/bot.js?v=3"></script>
   <script src="assets/chat/chat.js?v=2"></script>
