@@ -1,7 +1,7 @@
 /* =========================================================
    MISSION FILM (assets/film.js)
-   Six stops, one planet and a few words at each. The words
-   take the half of the screen the planet leaves free.
+   Five stops and a few words at each. The words take the half
+   of the screen the planets leave free.
 ========================================================= */
 
 .film {
@@ -13,7 +13,7 @@
 @keyframes film-in { from { opacity: 0; } }
 
 .film-sky, .film-space { position: absolute; inset: 0; width: 100%; height: 100%; }
-.film-space { overflow: hidden; pointer-events: none; }
+.film-space { z-index: 0; overflow: hidden; pointer-events: none; }
 .film-planet {
   position: absolute; left: 0; top: 0;
   border-radius: 50%;
@@ -22,6 +22,13 @@
   will-change: transform, opacity;
 }
 .film-planet.gl-on { background: none; }
+
+/* The name under each project's planet */
+.film-tags { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.film-tag { position: absolute; left: 0; top: 0; text-align: center; white-space: nowrap; font-size: 14px; line-height: 1.35; color: #c3cbd8; opacity: 0; transition: opacity 0.25s; }
+.film-tag.on { opacity: 1; }
+.film-tag b { display: block; font-size: 16px; font-weight: 600; color: var(--text); }
+.film-tag[hidden] { display: none; }
 
 /* ---------- Words ---------- */
 
@@ -149,6 +156,11 @@
   .film-pin { width: 32px; margin-left: -16px; }
   .film-pin span { display: none; }
   .film-close { right: 16px; top: 14px; }
+}
+/* Phones */
+@media (max-width: 760px), (max-height: 520px) {
+  .film-tag span { display: none; }
+  .film-tag b { font-size: 14px; }
 }
 /* Sideways phones */
 @media (max-height: 520px) {

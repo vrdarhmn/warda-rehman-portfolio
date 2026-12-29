@@ -88,6 +88,26 @@
       atmo: "#ff6b4a", atmoParams: [0.55, 0.11], ring: null,
       incline: 12, roll: 10, spin: 0.035, bump: 0.08, scale: 1 / 1.25,
     },
+    // FlyCompare, seen only in the mission film: a pale sky world, mostly cloud over blue
+    flycompare: {
+      type: OCEAN, seed: 7.7, param: 0.06,
+      pal: ["#0b2c55", "#4f9bd0", "#7ea08a", "#e6dcb8", "#ffffff"], accent: "#ffffff",
+      atmo: "#bfe4ff", atmoParams: [0.9, 0.15], ring: null,
+      incline: 15, roll: 16, spin: 0.06, bump: 0.08, scale: 1 / 1.25,
+    },
+    // DoubleSpeed, seen only in the mission film: a brick-red desert and a pale ice world that circle each other
+    doublespeed: {
+      type: DESERT, seed: 5.1, param: 0,
+      pal: ["#330c07", "#8a2c17", "#d4633a", "#ffc49a", "#ffffff"], accent: "#ffffff",
+      atmo: "#ff9d70", atmoParams: [0.6, 0.11], ring: null,
+      incline: 14, roll: -10, spin: 0.09, bump: 0.05, scale: 1 / 1.25,
+    },
+    "doublespeed-twin": {
+      type: ICE, seed: 1.9, param: 0,
+      pal: ["#a9bccb", "#f7fafc", "#d8ecf2", "#5a8fae", "#ffffff"], accent: "#ffffff",
+      atmo: "#dcedf6", atmoParams: [0.5, 0.1], ring: null,
+      incline: 18, roll: 12, spin: 0.11, bump: 0.08, scale: 1 / 1.25,
+    },
     // PEARLSAQI, seen only in the mission film: a dusty world under thick, hazy air
     pearlsaqi: {
       type: OCEAN, seed: 3.9, param: 0.02,
@@ -661,11 +681,11 @@ void main() {
       const o = orientation(cfg.incline, cfg.roll);
       // The canvas is centred on its host, whose box is the planet's disc; rings and air need room around it
       el.style.width = el.style.height = (100 / cfg.scale).toFixed(2) + "%";
-      const inFilm = "film" in el.dataset; // assets/film.js: large, but only one or two at a time
+      const inFilm = "film" in el.dataset; // assets/film.js
       const big = el.dataset.planet === "contact" && !inFilm;
       return {
         el, cfg, inFilm, ctx: el.getContext("2d"), visible: false, w: 0, h: 0, drawn: false,
-        res: big ? 0.7 : inFilm ? 0.8 : 1, every: big ? 2 : 1, // the large, slow contact planet gets fewer pixels and frames
+        res: big ? 0.7 : inFilm ? (maxQuality > 1 ? 0.8 : 1.25) : 1, every: big ? 2 : 1, // the large, slow contact planet gets fewer pixels and frames
         M: new Float32Array(o.M), axis: new Float32Array(o.axis),
         pal: new Float32Array(cfg.pal.flatMap(hexToLinear)),
         accent: new Float32Array(hexToLinear(cfg.accent)),
@@ -811,12 +831,14 @@ void main() {
       lastT = t;
       lastFrame = now;
       frameNo++;
-      for (const pl of active) {
+      // Flying past many worlds at once, the film redraws two a frame in turn; they spin too slowly to tell
+      const turns = filming ? Math.ceil(active.length / 2) : 1;
+      active.forEach((pl, i) => {
         pl.boost += (pl.boostTarget - pl.boost) * Math.min(1, dt * 4);
         if (!still()) pl.spin += pl.cfg.spin * pl.boost * dt;
         if (Math.abs(pl.dragVel) > 1e-4) { pl.drag += pl.dragVel; pl.dragVel *= 0.92; }
-        if (frameNo % pl.every === 0) draw(pl, t);
-      }
+        if (frameNo % pl.every === 0 && (!pl.drawn || (frameNo + i) % turns === 0)) draw(pl, t);
+      });
       // GPU work finishes after this function returns, so slowness shows as late frames. Sustained
       // late frames (about 3 seconds under 18 a second) get fewer pixels, down to a floor that still
       // looks sharp. Late frames can come from anything on the page or the machine, so they never

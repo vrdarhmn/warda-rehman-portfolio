@@ -16,7 +16,7 @@ const close = (a, b, eps = 1e-9) => Math.abs(a - b) < eps;
 
 test("every planet on the page has settings, and every setting is used", () => {
   assert.equal(canvases.length, 10);
-  const used = new Set([...canvases, ...STOPS.map((s) => s.planet)]);
+  const used = new Set([...canvases, ...STOPS.flatMap((s) => s.worlds.map((w) => w.planet))]);
   assert.deepEqual([...used].sort(), Object.keys(PRESETS).sort());
 });
 
