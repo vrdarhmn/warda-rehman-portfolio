@@ -577,7 +577,8 @@ if (typeTarget && !reduceMotion) {
    PROJECT REEL
    A row of projects moved by the visitor only: drag, swipe,
    arrow buttons, arrow keys, or a planet on the route below it.
-   The route names every project, so nothing is hidden behind
+   The route has one planet for each project and no names, so it
+   stays tidy however many there are, and nothing is hidden behind
    swiping. The browser does the scrolling and snapping.
 ========================================================= */
 
@@ -593,7 +594,7 @@ const reel = (() => {
     b.className = "reel-stop";
     b.style.cssText = card.style.cssText; // the card's planet colours
     b.setAttribute("aria-label", `Go to ${$("h3", card).textContent}`);
-    b.append(document.createElement("i"), Object.assign(document.createElement("span"), { textContent: card.dataset.short }));
+    b.append(document.createElement("i"));
     b.addEventListener("click", () => goTo(card));
     route.append(b);
     return [card, b];
