@@ -28,7 +28,7 @@
       label: "Iqra University", side: 1, x: 0, y: 0, hold: 4.8,
       when: "Karachi, 2022 to 2026", title: "It starts with a degree.",
       text: "B.Sc. Computer Science, with machine learning, computer vision and embedded systems.",
-      stat: "3.58", unit: "CGPA out of 4.0",
+      stat: "2026", unit: "B.Sc. complete",
       worlds: [{ planet: "hero", size: 0.25 }],
     },
     {
@@ -68,7 +68,7 @@
     },
     {
       label: "Your team?", side: 1, x: 0, y: 0,
-      when: "Convocation January 2027", title: "Next mission: unassigned",
+      when: "What comes next", title: "Next mission: unassigned",
       text: "I'm looking for a graduate or junior role in AI, machine learning or Python. Your team could be the next stop.",
       worlds: [{ planet: "contact", size: 0.44 }],
     },
@@ -199,10 +199,10 @@
   const link = (cls, text, href) => { const a = make("a", cls, text); a.href = href; return a; };
   const actions = make("div", "film-actions");
   const hire = link("button button-primary", "Get in touch", "#contact");
-  const cv = link("button button-secondary", "Download CV", "Syeda-Warda-Rehman-CV.pdf");
-  cv.setAttribute("download", "");
+  const resume = link("button button-secondary", "Download resume", "Syeda-Warda-Rehman-Resume.pdf");
+  resume.setAttribute("download", "");
   const work = link("button button-secondary", "See my work", "#work");
-  actions.append(hire, cv, work);
+  actions.append(hire, resume, work);
   scenes[LAST].append(actions);
 
   const closeBtn = button("film-close", "Close");

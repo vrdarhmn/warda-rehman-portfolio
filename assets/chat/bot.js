@@ -74,7 +74,6 @@
     study: ["education", "university", "degree"],
     university: ["education", "university"],
     degree: ["education", "university", "degree"],
-    gpa: ["cgpa"],
     certificate: ["certification", "piaic"],
     skill: ["skill", "toolkit"],
     internship: ["internship", "10pearls"],
@@ -136,7 +135,6 @@
     { kind: "thanks", test: /^\s*(thanks|thank you|thx|shukriya|jazakallah)\b/i },
     { kind: "list", test: /\b(what|which|list|show)\b.*\b(projects?|repos|repositories|missions?)\b(?!.*\b(use|uses|using|with|for)\b)|\bwhat (have|has|did) (you|she|warda) (built|made|build|make|worked on|work on)\s*\??\s*$|^\s*(projects?|missions?|portfolio)\s*\??\s*$/i },
     { kind: "note", id: "note:experience", test: /\b((your|warda'?s|her) (work |job |professional )?(experience|jobs?|career|work history)|(what|how much) (work |professional )?experience|where (does|did|has) (warda|she|you) work(ed)?|current(ly)? (job|role|work)|doublespeed|10 ?pearls)\b(?!.*\b(with|in) \w)/i },
-    { kind: "note", id: "note:education", test: /\bc?gpa\b/i },
     { kind: "note", id: "note:about", test: /\bwhere (is|are|does|do) (warda|she|you) (live|located|based|from)\b|\bwhere (is|are) (warda|she|you)\s*\??\s*$/i },
     { kind: "note", id: "note:contact", test: /\b(r[eé]sum[eé]|cv)\b/i },
     { kind: "note", id: "note:contact", test: /\b(contact|(your|warda'?s|her) e-?mail|e-?mail (address|you|warda|her)|hire|hiring|reach (you|her|warda)|get in touch|linkedin|available for|open to (work|opportunities|jobs?|offers?|roles?|internships?)|job offers?|looking for (a )?(job|work|role|internship))\b|\bwhere\b.*\b(code|github|repos?|repositories)\b/i },
@@ -146,7 +144,7 @@
   ];
 
   // Personal things the notes deliberately don't answer: better a plain no than a quote about something else.
-  const PRIVATE = /\b(salary|pay|ctc|compensation|how old|age|birthday|phone|whats ?app|mobile number|notice period|start date|when can (you|she|warda) (start|join)|married|religion|visa|relocat\w*|years of experience|(languages?|urdu|english) (does|do|can) (warda|she|you) speak|(does|do|can) (warda|she|you) speak)\b/i;
+  const PRIVATE = /\b(salary|pay|ctc|compensation|how old|age|birthday|phone|whats ?app|mobile number|notice period|c?gpa|convocation|start date|when can (you|she|warda) (start|join)|married|religion|visa|relocat\w*|years of experience|(languages?|urdu|english) (does|do|can) (warda|she|you) speak|(does|do|can) (warda|she|you) speak)\b/i;
   // "When was the 10Pearls internship?" asks for dates, even though 10Pearls also names a project.
   const JOB_DATES = /\b(when|how long|what (dates?|year|month)|which (year|month))\b.*\b(intern(ship|ed)?|10 ?pearls|double ?speed)\b/i;
   // "Does Warda know Kubernetes?", "Did you work at Google?": only the notes about Warda can say.
@@ -355,7 +353,23 @@
     return { ask, size: N };
   }
 
-  const api = { createBot, stem, words, tokens, sentences };
+  // Questions worth asking after an answer, by project. tests/bot.test.mjs asks every one of them.
+  const FOLLOW_UPS = {
+    pearlsaqi: ["How accurate is the AQI forecast?", "Which cities does PEARLSAQI cover?", "How often is the AQI model retrained?"],
+    flycompare: ["How was the FlyCompare fare model trained?", "Where do FlyCompare fares come from?", "How do price alerts work in FlyCompare?"],
+    "zen-ai-assistant": ["Which AI model does Zen use?", "Can Zen read my screen?", "Does Zen work offline?"],
+    "reflekt-ai": ["How does Reflekt AI analyse skin?", "Does Reflekt AI work with gestures?", "How does Reflekt AI count reps?"],
+    "pr-triage-agent": ["How does pr-triage-agent handle prompt injection?", "How does pr-triage-agent sandbox tests?", "How does pr-triage-agent score risk?"],
+    "ci-doctor-mcp": ["How does ci-doctor-mcp find flaky tests?", "Is ci-doctor-mcp safe with untrusted logs?"],
+    "grounded-qa": ["When does grounded-qa refuse to answer?", "How does grounded-qa search documents?"],
+    "bilingual-support-bot": ["Does the support bot understand Roman Urdu?", "What languages does the support bot speak?"],
+    "eval-toolkit": ["When is an LLM judge trusted?", "When does eval-toolkit fail a pull request?"],
+    "sheet-skills": ["How did sheet-skills do on its benchmark?", "How does sheet-skills match a bank statement?"],
+    shiptrack: ["How does ShipTrack track drivers?", "What happens in ShipTrack when billing is down?"],
+    about: ["What is Warda's work experience?", "What skills does Warda have?", "Can I see the resume?"],
+  };
+
+  const api = { createBot, stem, words, tokens, sentences, FOLLOW_UPS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.MissionBot = api;
 })(typeof window !== "undefined" ? window : globalThis);

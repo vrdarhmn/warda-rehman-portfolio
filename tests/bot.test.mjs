@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { anchor, chunk, missionFiles, sections } from "../scripts/build-kb.mjs";
 
 const require = createRequire(import.meta.url);
-const { createBot, sentences, stem, tokens } = require("../assets/chat/bot.js");
+const { createBot, FOLLOW_UPS, sentences, stem, tokens } = require("../assets/chat/bot.js");
 
 const text = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const json = (path) => JSON.parse(text(path));
@@ -184,7 +184,7 @@ test("README parsing skips code blocks and tables of contents, and turns tables 
 test("answers a recruiter's questions about Warda from the notes, and declines the rest", () => {
   const cases = {
     "What experience does she have?": "note:experience", "What is Warda's work experience?": "note:experience", "Did Warda work at 10Pearls?": "note:experience",
-    "Tell me about DoubleSpeed": "note:experience", "What is Warda's GPA?": "note:education", "Where is Warda located?": "note:about", "Can I see the resume?": "note:contact",
+    "Tell me about DoubleSpeed": "note:experience", "Where did Warda study?": "note:education", "Where is Warda located?": "note:about", "Can I see the resume?": "note:contact",
     "Does Warda know Python?": "note:skills", "How accurate is the AQI forecast?": "note:pearlsaqi-accuracy",
   };
   for (const [q, id] of Object.entries(cases)) assert.equal(bot.ask(q).source?.id, id, q);
@@ -193,7 +193,7 @@ test("answers a recruiter's questions about Warda from the notes, and declines t
     assert.equal(reply.source?.id, "note:experience", q);
     assert.match(reply.quote.map((s) => s.text).join(" "), /July to October 2026|September 2025/, q);
   }
-  for (const q of ["Did Warda work at Google?", "Does Warda know Kubernetes?", "Does Warda know Rust?", "What is Warda's phone number?", "Salary expectation?", "How old is Warda?", "What is your notice period?", "Does Warda speak Urdu?"]) assert.equal(bot.ask(q).kind, "personal", q);
+  for (const q of ["Did Warda work at Google?", "Does Warda know Kubernetes?", "Does Warda know Rust?", "What is Warda's phone number?", "Salary expectation?", "What is Warda's GPA?", "When is the convocation?", "How old is Warda?", "What is your notice period?", "Does Warda speak Urdu?"]) assert.equal(bot.ask(q).kind, "personal", q);
   for (const q of ["warda se rabta kaise karun?", "\u0648\u0631\u062f\u06c1 \u06a9\u0648\u0646 \u06c1\u06d2"]) assert.equal(bot.ask(q).kind, "urdu", q);
   assert.equal(bot.ask("Which projects use MCP?").source.id, "mission:ci-doctor-mcp");
   const python = bot.ask("Which projects use Python?");
@@ -202,4 +202,15 @@ test("answers a recruiter's questions about Warda from the notes, and declines t
 
 test("the notes in the knowledge base match content/notes.json", () => {
   for (const n of json("../content/notes.json").notes) assert.ok(kb.docs.some((d) => d.id === `note:${n.id}` && d.text === n.text), `${n.id}: run npm run kb`);
+});
+
+test("every suggested follow-up question gets an answer about the same project", () => {
+  for (const [id, questions] of Object.entries(FOLLOW_UPS)) {
+    for (const q of questions) {
+      const reply = bot.ask(q);
+      assert.equal(reply.kind, "answer", q);
+      assert.equal(reply.source.project, id, q);
+    }
+  }
+  for (const id of Object.keys(missions)) if (Number(missions[id].number.match(/\d+/)[0]) <= 11) assert.ok(FOLLOW_UPS[id], id);
 });

@@ -412,8 +412,9 @@ if (document.getAnimations) {
 /* =========================================================
    STARFIELD (canvas)
    White stars that twinkle and drift with the scroll, nearer
-   stars faster, and now and then a shooting star. One still
-   frame for anyone who asks for reduced motion.
+   stars faster. They stay points however fast the page moves,
+   so nothing draws lines across the text. One still frame for
+   reduced motion.
 ========================================================= */
 
 (function starfield() {
@@ -421,8 +422,7 @@ if (document.getAnimations) {
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let w = 0, h = 0, stars = [], shooters = [], nextShooter = 0, figures = [];
-  let lastScroll = window.scrollY, velocity = 0, queued = false;
+  let w = 0, h = 0, stars = [], shooters = [], queued = false;
 
   // A burst of shooting stars, for finding everything on the flight deck
   window.__starBurst = (count = 7) => {
@@ -438,59 +438,18 @@ if (document.getAnimations) {
     ctx.clearRect(0, 0, w, h);
     const scroll = reduceMotion ? 0 : window.scrollY;
     const t = reduceMotion ? 0 : now / 1000;
-    // Fast scrolling stretches the stars into streaks, nearer stars more
-    velocity = velocity * 0.82 + (scroll - lastScroll) * 0.18;
-    lastScroll = scroll;
-    const speed = Math.min(Math.abs(velocity), 90);
-    ctx.fillStyle = "#e9edf3";
-    ctx.strokeStyle = "#e9edf3";
     ctx.lineCap = "round";
-    // Constellations: a handful of joined stars that drift a little slower than the rest
-    ctx.lineWidth = 0.8;
-    for (const f of figures) {
-      const span = h + 320;
-      let oy = (f.y - scroll * 0.025) % span;
-      if (oy < 0) oy += span;
-      oy -= 160;
-      const glow = 0.1 + 0.05 * Math.sin(t * 0.4 + f.phase);
-      ctx.globalAlpha = glow;
-      ctx.strokeStyle = "#e2b45c";
-      ctx.beginPath();
-      f.points.forEach(([px, py], i) => (i ? ctx.lineTo(f.x + px, oy + py) : ctx.moveTo(f.x + px, oy + py)));
-      ctx.stroke();
-      ctx.globalAlpha = glow * 4;
-      ctx.fillStyle = "#efc777";
-      for (const [px, py] of f.points) {
-        ctx.beginPath();
-        ctx.arc(f.x + px, oy + py, 1.3, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
     ctx.fillStyle = "#e9edf3";
-    ctx.strokeStyle = "#e9edf3";
     for (const s of stars) {
       let y = (s.y - scroll * s.z * 0.06) % h;
       if (y < 0) y += h;
       ctx.globalAlpha = s.a * (0.7 + 0.3 * Math.sin(t * s.speed + s.phase));
-      const streak = speed * s.z * 1.6;
-      if (streak > 2) {
-        ctx.lineWidth = s.r * 1.6;
-        ctx.beginPath();
-        ctx.moveTo(s.x, y);
-        ctx.lineTo(s.x, y + Math.sign(velocity) * streak);
-        ctx.stroke();
-      } else {
-        ctx.beginPath();
-        ctx.arc(s.x, y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      ctx.beginPath();
+      ctx.arc(s.x, y, s.r, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     if (!reduceMotion) {
-      if (now > nextShooter) {
-        shooters.push({ x: w * (0.35 + Math.random() * 0.65), y: Math.random() * h * 0.35, vx: -(7 + Math.random() * 4), vy: 2.6 + Math.random() * 1.6, life: 0, max: 55 });
-        nextShooter = now + 5000 + Math.random() * 7000;
-      }
       shooters = shooters.filter((m) => m.life < m.max);
       ctx.lineWidth = 1.2;
       for (const m of shooters) {
@@ -527,31 +486,12 @@ if (document.getAnimations) {
       const z = Math.random();
       return { x: Math.random() * w, y: Math.random() * h, z, r: 0.35 + z * 0.75, a: 0.16 + z * 0.5, speed: 0.6 + Math.random() * 1.6, phase: Math.random() * 6.3 };
     });
-    // Each figure is a short random walk of five or six stars, kept in the right-hand
-    // margin so it never crosses text. Narrow screens have no margin, so no figures.
-    const margin = (w - Math.min(1200, w - 48)) / 2;
-    const count2 = w >= 1320 ? 3 : 0;
-    figures = Array.from({ length: count2 }, (_, i) => {
-      const x = w - margin + 16 + Math.random() * Math.max(0, margin - 100);
-      let px = 0, py = 0, angle = Math.random() * Math.PI * 2;
-      const points = [[0, 0]];
-      const n = 4 + Math.floor(Math.random() * 2);
-      for (let k = 0; k < n; k++) {
-        angle += (Math.random() - 0.5) * 1.6;
-        const step = 34 + Math.random() * 46;
-        px = Math.max(0, Math.min(Math.max(30, w - x - 20), px + Math.cos(angle) * step));
-        py += Math.abs(Math.sin(angle)) * step * 0.9 + 10;
-        points.push([px, py]);
-      }
-      return { x, y: (i / count2) * (h + 320) + Math.random() * 120, points, phase: Math.random() * 6.3 };
-    });
     if (still()) draw(0);
   }
 
   resize();
   window.addEventListener("resize", resize);
   if (!reduceMotion) {
-    nextShooter = performance.now() + 2500;
     if (!still()) requestAnimationFrame(draw);
   }
 })();
@@ -634,12 +574,136 @@ if (typeTarget && !reduceMotion) {
 }
 
 /* =========================================================
+   PROJECT REEL
+   A row of projects moved by the visitor only: drag, swipe,
+   arrow buttons, arrow keys, or a planet on the route below it.
+   The route names every project, so nothing is hidden behind
+   swiping. The browser does the scrolling and snapping.
+========================================================= */
+
+const cards = $$(".project-card");
+const reel = (() => {
+  const track = $("#reel");
+  if (!track) return null;
+  const route = $("#reelRoute"), count = $("#reelCount"), prev = $("#reelPrev"), next = $("#reelNext");
+  const all = $$(".project-card", track);
+  const stops = new Map(all.map((card) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "reel-stop";
+    b.style.cssText = card.style.cssText; // the card's planet colours
+    b.setAttribute("aria-label", `Go to ${$("h3", card).textContent}`);
+    b.append(document.createElement("i"), Object.assign(document.createElement("span"), { textContent: card.dataset.short }));
+    b.addEventListener("click", () => goTo(card));
+    route.append(b);
+    return [card, b];
+  }));
+  const shown = () => all.filter((card) => !card.classList.contains("hidden"));
+  const inset = () => parseFloat(getComputedStyle(track).paddingLeft);
+  const limit = () => track.scrollWidth - track.clientWidth;
+  const placeOf = (card) => Math.min(limit(), Math.max(0, card.offsetLeft - inset()));
+
+  let settle = 0;
+  function goTo(card, smooth = true) {
+    if (!card) return;
+    // Snapping waits until the glide is over, or the browser would jump to the end of it
+    track.classList.add("gliding");
+    clearTimeout(settle);
+    settle = setTimeout(() => track.classList.remove("gliding"), smooth && !reduceMotion ? 700 : 60);
+    track.scrollTo({ left: placeOf(card), behavior: smooth && !reduceMotion ? "smooth" : "instant" });
+  }
+  function step(dir) {
+    const list = shown(), at = track.scrollLeft;
+    goTo(dir > 0 ? list.find((c) => placeOf(c) > at + 12) : list.filter((c) => placeOf(c) < at - 12).pop());
+  }
+
+  let queued = false;
+  function update() {
+    queued = false;
+    const list = shown();
+    const box = track.getBoundingClientRect();
+    const on = list.filter((card) => {
+      const r = card.getBoundingClientRect();
+      return Math.min(r.right, box.right) - Math.max(r.left, box.left) > r.width * 0.9;
+    });
+    all.forEach((card) => {
+      card.classList.toggle("on", on.includes(card));
+      stops.get(card).classList.toggle("on", on.includes(card));
+      stops.get(card).hidden = card.classList.contains("hidden");
+    });
+    const first = list.indexOf(on[0]) + 1, last = list.indexOf(on[on.length - 1]) + 1;
+    const text = !on.length ? "" : first === last ? `${first} of ${list.length}` : `${first}–${last} of ${list.length}`;
+    if (text && count.textContent !== text) count.textContent = text;
+    // The gold part of the route runs under the projects on screen
+    if (on.length) {
+      const a = stops.get(on[0]), b = stops.get(on[on.length - 1]), w = route.clientWidth || 1;
+      route.style.setProperty("--from", ((a.offsetLeft + a.offsetWidth / 2) / w).toFixed(4));
+      route.style.setProperty("--to", ((b.offsetLeft + b.offsetWidth / 2) / w).toFixed(4));
+    }
+    prev.disabled = track.scrollLeft < 8;
+    next.disabled = track.scrollLeft > limit() - 8;
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  track.addEventListener("scroll", queue, { passive: true });
+  new ResizeObserver(queue).observe(track);
+  prev.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  track.addEventListener("keydown", (e) => {
+    if (e.target !== track) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); step(e.key === "ArrowRight" ? 1 : -1); }
+    if (e.key === "Home") { e.preventDefault(); goTo(shown()[0]); }
+    if (e.key === "End") { e.preventDefault(); goTo(shown().pop()); }
+  });
+
+  // Dragging with a mouse; touch already swipes on its own
+  let from = null, moved = false, lastX = 0, lastT = 0, speed = 0;
+  track.addEventListener("dragstart", (e) => e.preventDefault());
+  track.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    from = { x: e.clientX, left: track.scrollLeft };
+    moved = false; speed = 0; lastX = e.clientX; lastT = e.timeStamp;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!from) return;
+    if (!moved && Math.abs(e.clientX - from.x) < 6) return;
+    if (!moved) { moved = true; clearTimeout(settle); track.classList.add("gliding", "dragging"); }
+    const dt = Math.max(1, e.timeStamp - lastT);
+    speed = speed * 0.6 + ((lastX - e.clientX) / dt) * 0.4;
+    lastX = e.clientX; lastT = e.timeStamp;
+    track.scrollTo({ left: from.left - (e.clientX - from.x), behavior: "instant" });
+  });
+  const drop = (e) => {
+    if (!from) return;
+    const began = from.left;
+    from = null;
+    if (!moved) return;
+    track.classList.remove("dragging");
+    // It lands on the project nearest to where the throw was heading, and a short pull still moves one on
+    const aim = track.scrollLeft + (e.timeStamp - lastT < 90 ? speed * 220 : 0);
+    const list = shown();
+    let to = list.reduce((a, b) => (Math.abs(placeOf(b) - aim) < Math.abs(placeOf(a) - aim) ? b : a));
+    const pulled = track.scrollLeft - began;
+    if (Math.abs(placeOf(to) - began) < 12 && Math.abs(pulled) > 50) {
+      to = (pulled > 0 ? list.find((c) => placeOf(c) > began + 12) : list.filter((c) => placeOf(c) < began - 12).pop()) || to;
+    }
+    goTo(to);
+    setTimeout(() => { moved = false; }, 0); // after the click that ends a drag
+  };
+  window.addEventListener("pointerup", drop);
+  window.addEventListener("pointercancel", drop);
+  track.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+  update();
+  return { track, shown, goTo, update };
+})();
+
+/* =========================================================
    PROJECT FILTERS
 ========================================================= */
 
 const filters = $$(".filter");
-const cards = $$(".project-card");
 const emptyState = $("#emptyState");
+const earlier = $("#earlier");
 
 filters.forEach((btn) => {
   btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
@@ -650,13 +714,21 @@ filters.forEach((btn) => {
     cards.forEach((card) => {
       const match = key === "all" || card.dataset.category.split(" ").includes(key);
       card.classList.toggle("hidden", !match);
-      if (match) { shown++; card.classList.add("visible"); }
+      if (match) shown++;
     });
     // A tier with nothing left in it disappears, heading and all
     $$(".mission-group").forEach((group) => {
       group.hidden = !group.querySelector(".project-card:not(.hidden)");
     });
     emptyState.hidden = shown > 0;
+    const inReel = reel.shown().length, total = $$(".archive-row").length, old = $$(".archive-row:not(.hidden)").length;
+    $(".reel-nav").hidden = !inReel;
+    $("#earlierCount").textContent = old === total ? `${total} projects` : `${old} of ${total}`;
+    // The folded list opens by itself when the only matches are in it
+    if (!inReel) { earlier.open = true; earlier.dataset.auto = ""; }
+    else if ("auto" in earlier.dataset) { earlier.open = false; delete earlier.dataset.auto; }
+    reel.goTo(reel.shown()[0], false);
+    reel.update();
     if (!reduceMotion) {
       let n = 0;
       cards.forEach((card) => {
@@ -801,7 +873,7 @@ function runCommand(btn) {
   else if (cmd === "github") window.open("https://github.com/vrdarhmn", "_blank", "noopener");
   else if (cmd === "ask") window.openMissionChat?.();
   else if (cmd === "film") window.openMissionFilm?.($("[data-film]"));
-  else if (cmd === "cv") $(".header-cv").click();
+  else if (cmd === "resume") $(".header-resume").click();
   else if (cmd === "motion") toggleMotion();
   else $(cmd)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
 }
@@ -1004,12 +1076,11 @@ Promise.all([
 // Everything below the hero enters as it scrolls into view. Parts that
 // arrive together are staggered.
 const revealSelectors = [
-  ".section-tag", ".section-heading h2", ".section-intro", ".project-filters", ".group-head",
-  ".showcase", ".featured-project", ".project-tile", ".archive-row",
+  ".section-tag", ".section-heading h2", ".section-intro", ".reel-bar", ".group-head", ".reel", ".reel-route", ".archive-row",
   ".engineering-section h2", ".large-copy", ".stage",
   ".id-card", ".words-panel", ".cta-bar", ".skill-panel", ".journey-summary", ".timeline-item",
   ".takeon-card", ".contact-card", ".contact-main h2",
-  ".deck-frame", ".deck-tabs", ".xp-cv",
+  ".deck-frame", ".deck-tabs", ".xp-resume", ".footer-name",
 ];
 const revealed = [...new Set($$(revealSelectors.join(",")))];
 revealed.forEach((el) => { if (!el.classList.contains("split")) el.classList.add("rv"); });
@@ -1051,8 +1122,8 @@ if (typed && !reduceMotion) {
   }, 3600);
 }
 
-// Karachi time, for the tracking frame, the live status line and the footer
-const clockEls = [$("#hudClock"), $("#heroClock"), $("#footerClock")].filter(Boolean);
+// Karachi time, for the readout on the first screen and the footer
+const clockEls = [$("#heroClock"), $("#footerClock")].filter(Boolean);
 const liveStatus = $("#liveStatus");
 const karachiTime = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
 function guessActivity(hour) {
@@ -1067,7 +1138,7 @@ function guessActivity(hour) {
 function tickClocks() {
   const time = karachiTime.format(new Date());
   clockEls.forEach((el) => { el.textContent = time; });
-  if (liveStatus) liveStatus.textContent = `${time.slice(0, 5)} in Karachi · ${guessActivity(Number(time.slice(0, 2)))}`;
+  if (liveStatus) liveStatus.textContent = guessActivity(Number(time.slice(0, 2))).replace(/^p/, "P");
 }
 tickClocks();
 setInterval(tickClocks, 1000);
@@ -1091,7 +1162,10 @@ function spotlight(tech) {
   const cards = $$("[data-project]").filter((el) => ids.includes(el.dataset.project));
   cards.forEach((el) => el.classList.add("spot"));
   $$(".moon-picks button").forEach((b) => b.classList.toggle("on", b.dataset.moon === tech));
-  if (cards[0]) cards[0].scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  const first = reel && reel.shown().find((el) => ids.includes(el.dataset.project));
+  if (!first) { const old = $("#earlier"); old.open = true; }
+  if (first) reel.goTo(first);
+  (first ? $(".reel-bar") : cards[0])?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: first ? "start" : "center" });
   spotTimer = setTimeout(() => {
     cards.forEach((el) => el.classList.remove("spot"));
     $$(".moon-picks button.on").forEach((b) => b.classList.remove("on"));
@@ -1200,7 +1274,7 @@ if (words) {
 
   function render() {
     toggle.setAttribute("aria-pressed", String(on));
-    toggle.querySelector(".sfx-label").textContent = on ? "Sound on" : "Sound off";
+    toggle.querySelector(".sfx-label").textContent = toggle.title = on ? "Sound on" : "Sound off";
   }
   render();
   toggle.addEventListener("click", () => {
@@ -1478,7 +1552,7 @@ window.addEventListener("keydown", (event) => {
           offline ? row("Projects", el("button", { class: "dk-link", type: "button", text: `${ids.length} on this page`, onclick: () => show("missions") })) : row("Builds", builds
             ? el("button", { class: "dk-link", type: "button", text: builds, onclick: () => show("builds") })
             : gh ? el("span", { class: "dk-dim", text: "No recent runs" }) : waiting()),
-          row("Status", el("span", { class: "go", text: "Open to graduate and junior roles" })),
+          row("Status", el("span", { class: "go", text: "Open to AI, ML and Python roles" })),
         ]),
         el("div", { class: "dk-actions" }, [
           el("button", { class: "button button-primary", type: "button", text: "Copy my email", onclick: copyEmail }),

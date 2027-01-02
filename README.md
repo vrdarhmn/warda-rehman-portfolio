@@ -1,6 +1,6 @@
 # Syeda Warda Rehman — Portfolio
 
-The portfolio of Syeda Warda Rehman, an AI and machine learning engineer looking for graduate and junior roles. It is space-themed and lively: a twinkling starfield, a planet hero in a tracking frame, projects presented as missions and skills as constellations, with an Experience section, a one-page CV for recruiters and a space flight game. Each project card shows its **live build status** from GitHub, and **mission control**, a chat in the corner, answers questions about the projects by quoting their docs.
+The portfolio of Syeda Warda Rehman, an AI and machine learning engineer looking for graduate and junior roles. It is space-themed and lively: a twinkling starfield, a planet hero in a tracking frame, projects presented as missions and skills as constellations, with an Experience section, a one-page resume for recruiters and a space flight game. Each project card shows its **live build status** from GitHub, and **mission control**, a chat in the corner, answers questions about the projects by quoting their docs.
 
 Live: https://vrdarhmn.github.io/warda-rehman-portfolio/
 
@@ -24,17 +24,17 @@ Live: https://vrdarhmn.github.io/warda-rehman-portfolio/
 Project screenshots in `assets/projects/` come from each project's repository.
 
 ## Features
-- Sections in the order a recruiter reads: Work, Experience, Skills, About, Method, the flight deck, Play, Services and Contact, numbered 01 to 09, with a downloadable CV (`Syeda-Warda-Rehman-CV.pdf`) in the header, the hero, Experience, Contact, the footer and the mobile menu
+- Sections in the order a recruiter reads: Work, Experience, Skills, About, Method, the flight deck, Play, Services and Contact, numbered 01 to 09, with a downloadable resume (`Syeda-Warda-Rehman-Resume.pdf`) in the header, the hero, Experience, Contact, the footer and the mobile menu
 - The hero names the role it is aimed at, types a few more ways of saying it, links GitHub and LinkedIn, and says when I last pushed to GitHub (read live, shown only once GitHub answers)
 - Dark Relay (`assets/game.js`, `assets/game-view.js`): an original flight game you steer by hand. A solar storm knocked eight stations off the network, and each one runs one of the projects. You fly WREN-1 to each station, and what stands in the way comes from what the project does: smog for the air-quality forecaster, fare gates for FlyCompare, questions to match with the page that answers them for grounded-qa (or "Not in the docs" when none does), build logs to read for ci-doctor (each wall shows one line from a failed build, and only shooting the step that caused it opens the way), drones carrying requests for pr-triage (stop the ones that are a trick, let the honest ones through), a sector with no light for the voice assistant, a black hole for the support bot, and a rival that mirrors every move for the smart mirror. Reaching a station brings back the first line of its log, and the two data cores on the way bring back the rest, all facts from the project's own page. Mouse, keyboard or touch; pause, full screen and optional sound; progress saved in the browser; extra shields after two losses in the same sector; calmer effects with reduced motion
 - "Pause motion", in the hero, the footer, the phone menu and the command palette, stops everything that moves on its own and is remembered; the system's reduced-motion setting does the same without asking. Endless animations also pause in sections that are off screen
 - Screenshots in three sizes (`name.webp`, `-1200`, `-800`), loaded only when needed. When you replace one, make the smaller copies again
 - A skip link for keyboard users, and a `404.html` that sends lost visitors back home
-- Experience: the 10Pearls internship, the current role and the final-year project as a timeline, next to the degree, CGPA and convocation date
-- Projects in three tiers (in service, recent builds, earlier projects and coursework), filterable by area, each with a detail pop-up
+- Experience: the 10Pearls internship, the current role and the final-year project as a timeline, next to the degree and certification
+- Projects in one row that the visitor moves: drag, swipe, arrow buttons, arrow keys, or a planet on the route under it, which names every project. It never moves by itself. PEARLSAQI, FlyCompare AI and Zen get wide slides with their screenshots, the other eight are posters led by their 3D planet, and five earlier projects fold away below. Filterable by area, each with a detail pop-up
 - Live status on each card from the public GitHub API: the latest run of its CI or pipeline, and when it was last pushed
 - 3D planets drawn on the GPU (`assets/planets.js`): each project has its own invented world (gas giants, an ocean world, ice, lava, desert, crystal) with lighting, atmosphere and shadowed rings; drag the hero planet to spin it. Without WebGL2, or where the browser has no GPU to draw with, the CSS planets stay; on a slow machine they drop to fewer pixels instead of stuttering
-- Mission control: ask about any project and get a quote from its docs, with a link to the source
+- Mission control: ask about any project and get a quote from its docs, with a link to the source, buttons to open the project, and what to ask next. Or paste a job post: it lists the skills the post names, which projects show each one, and which aren't shown here (`assets/chat/match.js`)
 - A short launch countdown (about a second) on the first page load of a visit (click or any key skips it), a live Karachi status line under the hero planet, and moons you can click to light up the missions that use that tool
 - Mission control says hello once a visit, only after the visitor has scrolled past the first screen
 - "What I can take on": four kinds of work, each linked to the projects that already do it
@@ -44,8 +44,8 @@ Project screenshots in `assets/projects/` come from each project's repository.
 - An engineering section that names where each practice is enforced, linking to those projects
 - Command palette (`Ctrl/⌘ + K`); type a question in the palette to ask mission control
 - Two typefaces: Chakra Petch, an angular face from aerospace lettering, for the name, titles, tags and buttons, and Archivo for reading; one gold accent on flat panels. The hero name arrives with two gold outlines trailing behind it, and on wide screens a ruler on the left edge shows which numbered section you are in
-- Motion: headings rise word by word, sections slide in as you scroll, the timeline fills as you pass it, and constellations draw themselves. Stars stretch into streaks when you scroll fast, a few faint constellations drift in the right-hand margin, and project cards settle back in when you change the filter. All of it is off for visitors who ask for reduced motion
-- Link previews (Open Graph image and tags) and structured data for search engines. `assets/og.png` shows the hero lettering next to the ringed planet
+- Motion: headings rise word by word, sections slide in as you scroll, the timeline fills as you pass it, and constellations draw themselves. Stars stay points however fast the page moves, so nothing draws lines across the text, and project cards settle back in when you change the filter. All of it is off for visitors who ask for reduced motion
+- Link previews (Open Graph image and tags) and structured data for search engines. `assets/og.png` shows the logo and the hero lettering next to the ringed planet. The logo (`assets/logo.svg`) is a folded W whose middle is a craft on its way up; on the page an orbit runs round it, and hovering sends its moon round
 - Fully responsive, keyboard accessible, respects `prefers-reduced-motion`
 
 ## Live status
@@ -81,11 +81,11 @@ Two files. `assets/game.js` holds the rules: the sectors, their radio lines and 
 
 `tests/game.test.mjs` flies every sector with an autopilot (`pilot()`, which also flies behind the title screen) and fails if one can no longer be finished with both data cores. It also checks that doing nothing never recovers a full log, that no rock blocks the safe line, that exactly one opening in each source wall answers its question and only that one is safe, that stopping an honest request or letting a trick through costs a shield, that shooting everything or nothing loses, that holding fire never wins a sector, that build walls open only at the step their log line points to, and that the Echo can only be hit from near the middle.
 
-## CV
-`Syeda-Warda-Rehman-CV.pdf` is printed from `cv/cv.html` (US Letter, one page). After editing the HTML, print it again from Chrome or Edge with headers and footers turned off, or headless:
+## Resume
+`Syeda-Warda-Rehman-Resume.pdf` is printed from `resume/resume.html` (US Letter, one page). After editing the HTML, print it again from Chrome or Edge with headers and footers turned off, or headless:
 
 ```bash
-msedge --headless=new --no-pdf-header-footer --print-to-pdf="$PWD/Syeda-Warda-Rehman-CV.pdf" "file://$PWD/cv/cv.html"
+msedge --headless=new --no-pdf-header-footer --print-to-pdf="$PWD/Syeda-Warda-Rehman-Resume.pdf" "file://$PWD/resume/resume.html"
 ```
 
 ## Run
