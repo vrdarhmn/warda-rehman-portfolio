@@ -1,0 +1,31 @@
+{
+  "note": "Written before any tuning on this content and not used for it. Run once at the end; the first result is recorded in tests/bot.test.mjs.",
+  "answerable": [
+    { "q": "Does PEARLSAQI explain its predictions?", "project": "pearlsaqi" },
+    { "q": "How far ahead does the AQI forecast go?", "project": "pearlsaqi" },
+    { "q": "Is there a what-if simulator for smog?", "project": "pearlsaqi" },
+    { "q": "Where is the PEARLSAQI dashboard hosted?", "project": "pearlsaqi" },
+    { "q": "Will FlyCompare email me when a flight gets cheaper?", "project": "flycompare" },
+    { "q": "Does FlyCompare make up prices?", "project": "flycompare" },
+    { "q": "How many backend tests does FlyCompare have?", "project": "flycompare" },
+    { "q": "Which project uses speech recognition and GPT-4?", "project": "novadesk" },
+    { "q": "What embeddings does the pet search use?", "project": "petsearch" },
+    { "q": "Was the vending machine written in C++?", "project": "vending" },
+    { "q": "What did Warda study at university?", "project": "about" },
+    { "q": "Which programming languages does Warda know?", "project": "about" },
+    { "q": "Is Warda open to job offers?", "project": "about" },
+    { "q": "Can I talk to a real person in the support bot?", "project": "bilingual-support-bot" },
+    { "q": "What risk labels can a pull request get?", "project": "pr-triage-agent" },
+    { "q": "Does the triage agent need network access to run tests?", "project": "pr-triage-agent" },
+    { "q": "What does the MCP server return for a failed job?", "project": "ci-doctor-mcp" },
+    { "q": "Does grounded qa use embeddings?", "project": "grounded-qa" },
+    { "q": "What happens after three wrong phone digits?", "project": "bilingual-support-bot" },
+    { "q": "Which date formats can the cleaner read?", "project": "sheet-skills" }
+  ],
+  "unanswerable": [
+    "How do I bake a chocolate cake?",
+    "What time is it in Tokyo?",
+    "Who is the prime minister of Pakistan?",
+    "Recommend a good movie for tonight"
+  ]
+}

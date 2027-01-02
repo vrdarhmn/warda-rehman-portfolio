@@ -1,0 +1,66 @@
+{
+  "owner": "vrdarhmn",
+  "site_repo": "warda-rehman-portfolio",
+  "note": "One entry per project in script.js (same key). `readme` is read from that git ref by scripts/build-kb.mjs; private projects contribute only their mission file and the notes in content/notes.json.",
+  "projects": {
+    "pearlsaqi": {
+      "aliases": ["pearlsaqi", "pearls aqi", "pearls", "aqi", "air quality", "aqi forecasting", "10pearls"],
+      "readme": { "repo": "PEARLSAQI", "ref": "origin/main", "branch": "main" }
+    },
+    "flycompare": {
+      "aliases": ["flycompare ai", "flycompare", "fly compare", "flight", "flights", "fare", "fares", "airfare"],
+      "readme": { "repo": "flycompare-ai", "ref": "origin/main", "branch": "main" }
+    },
+    "zen-ai-assistant": {
+      "aliases": ["zen-ai-assistant", "zen ai assistant", "zen assistant", "zen ai", "zen", "z.e.n", "zero-effort navigator", "zero effort navigator", "hey zen"],
+      "readme": { "repo": "zen-ai-assistant", "ref": "origin/main", "branch": "main" }
+    },
+    "reflekt-ai": {
+      "aliases": ["reflekt-ai", "reflekt ai", "reflekt", "smart mirror", "mirror", "final-year project", "final year project", "fyp"],
+      "readme": { "repo": "reflekt-ai", "ref": "origin/main", "branch": "main" }
+    },
+    "shiptrack": {
+      "aliases": ["shiptrack", "ship track", "logistics backend", "logistics", "shipment tracking", "microservices"],
+      "readme": { "repo": "ShipTrack", "ref": "origin/main", "branch": "main" }
+    },
+    "novadesk": {
+      "aliases": ["novadesk", "nova desk", "desktop assistant"]
+    },
+    "pr-triage-agent": {
+      "aliases": ["pr-triage-agent", "pr triage agent", "pr triage", "triage agent", "pr reviewer", "code reviewer", "review agent"],
+      "readme": { "repo": "pr-triage-agent", "ref": "origin/main", "branch": "main" }
+    },
+    "ci-doctor-mcp": {
+      "aliases": ["ci-doctor-mcp", "ci doctor mcp", "ci doctor", "ci-doctor", "cidoctor", "build failure", "mcp server"],
+      "readme": { "repo": "ci-doctor-mcp", "ref": "origin/main", "branch": "main" }
+    },
+    "grounded-qa": {
+      "aliases": ["grounded-qa", "grounded qa", "grounded q&a", "groundedqa", "gqa", "pep", "peps"],
+      "readme": { "repo": "grounded-qa", "ref": "origin/main", "branch": "main" }
+    },
+    "bilingual-support-bot": {
+      "aliases": ["bilingual-support-bot", "bilingual support bot", "bilingual bot", "support bot", "support chatbot", "stylist", "shopping bot", "rang bazaar"],
+      "readme": { "repo": "bilingual-support-bot", "ref": "origin/stylist-chatbot", "branch": "stylist-chatbot" }
+    },
+    "eval-toolkit": {
+      "aliases": ["eval-toolkit", "eval toolkit", "evaltk", "eval kit", "evals toolkit"],
+      "private": true
+    },
+    "sheet-skills": {
+      "aliases": ["sheet-skills", "sheet skills", "spreadsheet skills", "sheet-clean", "sheet-reconcile", "sheet-report", "skillbench"],
+      "private": true
+    },
+    "petsearch": {
+      "aliases": ["petsearchrag", "petsearch rag", "petsearch", "pet search"]
+    },
+    "vocamate": {
+      "aliases": ["vocamate", "voca mate"]
+    },
+    "vending": {
+      "aliases": ["vending machine", "vending"]
+    },
+    "bank": {
+      "aliases": ["bank management system", "bank management", "banking system", "bank system"]
+    }
+  }
+}

@@ -1,0 +1,181 @@
+/* =========================================================
+   MISSION FILM (assets/film.js)
+   Five stops and a few words at each. The words take the half
+   of the screen the planets leave free.
+========================================================= */
+
+.film {
+  position: fixed; inset: 0; z-index: 350;
+  overflow: hidden;
+  background: var(--space);
+  animation: film-in 0.5s var(--ease);
+}
+@keyframes film-in { from { opacity: 0; } }
+
+.film-sky, .film-space { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film-space { z-index: 0; overflow: hidden; pointer-events: none; }
+.film-planet {
+  position: absolute; left: 0; top: 0;
+  border-radius: 50%;
+  background: var(--ball);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+.film-planet.gl-on { background: none; }
+
+/* The name under each project's planet */
+.film-tags { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.film-tag { position: absolute; left: 0; top: 0; text-align: center; white-space: nowrap; font-size: 14px; line-height: 1.35; color: #c3cbd8; opacity: 0; transition: opacity 0.25s; }
+.film-tag.on { opacity: 1; }
+.film-tag b { display: block; font-size: 16px; font-weight: 600; color: var(--text); }
+.film-tag[hidden] { display: none; }
+
+/* ---------- Words ---------- */
+
+.film-words { position: absolute; inset: 0; pointer-events: none; }
+.film-scene {
+  position: absolute; top: 47%;
+  width: min(600px, 43vw);
+  transform: translateY(-50%);
+  visibility: hidden; opacity: 0;
+  transition: opacity 0.3s, visibility 0s 0.3s;
+}
+.film-scene.left { left: clamp(24px, 7vw, 120px); }
+.film-scene.right { right: clamp(24px, 7vw, 120px); }
+.film-scene.on { visibility: visible; opacity: 1; transition: opacity 0.3s; pointer-events: auto; }
+
+.film-when { margin-bottom: 18px; font-size: 16px; font-weight: 600; color: var(--foil); }
+.film-title {
+  margin-bottom: 22px;
+  font-family: "Chakra Petch", var(--font); font-weight: 700;
+  font-size: clamp(36px, 5vw, 76px); line-height: 1.02; letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.film-title .fw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.1em; }
+.film-title .fw > span { display: inline-block; }
+.film-text { max-width: 30em; font-size: clamp(16px, 1.35vw, 20px); line-height: 1.55; color: #c3cbd8; }
+.film-stat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin-top: 26px; color: var(--muted); font-size: 15px; }
+.film-stat b { font-family: "Chakra Petch", var(--font); font-size: clamp(34px, 3.4vw, 50px); font-weight: 700; line-height: 1; color: var(--foil); }
+.film-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+.film-scene.on .film-title .fw > span { animation: film-word 0.75s var(--ease) calc(var(--w) * 60ms) backwards; }
+.film-scene.on .film-when, .film-scene.on .film-text, .film-scene.on .film-stat, .film-scene.on .film-actions { animation: film-rise 0.7s var(--ease) backwards; }
+.film-scene.on .film-text { animation-delay: 0.32s; }
+.film-scene.on .film-stat, .film-scene.on .film-actions { animation-delay: 0.5s; }
+@keyframes film-word { from { transform: translateY(110%); } }
+@keyframes film-rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* ---------- Controls ---------- */
+
+.film-close {
+  position: absolute; right: 24px; top: 20px;
+  height: 44px; padding: 0 18px;
+  border: 1px solid var(--rule-strong); border-radius: 2px;
+  background: var(--space);
+  font-size: 14px; font-weight: 600;
+}
+.film-close:hover, .film-play:hover, .film-step:hover:not(:disabled) { border-color: var(--foil); color: var(--foil); }
+
+.film-bar {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 clamp(16px, 4vw, 64px) 30px;
+}
+.film-play, .film-step {
+  position: relative; flex: 0 0 44px; height: 44px;
+  border: 1px solid var(--rule-strong); border-radius: 2px;
+  background: var(--space);
+  font-size: 22px; line-height: 1;
+}
+.film-step:disabled { opacity: 0.35; cursor: default; }
+.film-play { border-color: var(--foil); color: var(--foil); }
+.film-play::before {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  border: solid transparent; border-width: 7px 0 7px 12px; border-left-color: currentColor;
+  transform: translate(-40%, -50%);
+}
+.film[data-state="pause"] .film-play::before {
+  width: 12px; height: 14px; border: solid currentColor; border-width: 0 4px;
+  transform: translate(-50%, -50%);
+}
+.film[data-state="again"] .film-play::before {
+  width: 16px; height: 16px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.film.by-hand .film-play { display: none; }
+
+.film-route { position: relative; flex: 1; height: 44px; margin: 0 clamp(40px, 5vw, 76px); }
+.film-line, .film-flown { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; }
+.film-line { background: repeating-linear-gradient(90deg, var(--rule-strong) 0 6px, transparent 6px 12px); }
+.film-flown { background: var(--foil); transform: scaleX(0); transform-origin: 0 50%; }
+.film-ship {
+  position: absolute; top: 50%; z-index: 2;
+  width: 0; height: 0; margin: -7px 0 0 -4px;
+  border: solid transparent; border-width: 7px 0 7px 14px; border-left-color: var(--text);
+  pointer-events: none;
+}
+.film-pin {
+  position: absolute; top: 0;
+  width: 44px; height: 44px; margin-left: -22px;
+}
+.film-pin i {
+  position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px;
+  border: 2px solid var(--dim); border-radius: 50%; background: var(--space);
+  transition: border-color 0.2s, background 0.2s;
+}
+.film-pin span {
+  position: absolute; left: 50%; top: 38px; transform: translateX(-50%);
+  white-space: nowrap; font-size: 13px; color: var(--muted);
+}
+.film-pin.past i, .film-pin.on i { border-color: var(--foil); background: var(--foil); }
+.film-pin:hover i { border-color: var(--foil); }
+.film-pin:hover span, .film-pin.on span { color: var(--text); }
+
+/* ---------- Opening it ---------- */
+
+.button.film-open { gap: 10px; border-color: var(--foil); color: var(--foil); }
+.button.film-open:hover { background: var(--hull-2); }
+.film-open i { width: 0; height: 0; border: solid transparent; border-width: 6px 0 6px 10px; border-left-color: currentColor; }
+
+/* Five buttons in one row on a laptop */
+@media (min-width: 1200px) { .hero-actions { gap: 10px; } .hero-actions .button { padding: 0 16px; } }
+
+/* The page's own last section ends on the same words */
+.contact-section .title-block h2 { font-size: clamp(42px, 5.2vw, 70px); line-height: 1; }
+
+/* ---------- Upright phones: planet above, words below ---------- */
+
+.film.tall .film-scene { left: 20px; right: 20px; top: auto; bottom: 118px; width: auto; transform: none; }
+.film.tall .film-title { font-size: clamp(32px, 9.4vw, 60px); margin-bottom: 14px; }
+.film.tall .film-when { margin-bottom: 12px; }
+.film.tall .film-stat { margin-top: 18px; }
+.film.tall .film-actions { margin-top: 22px; }
+@media (max-width: 760px) {
+  .film-bar { gap: 6px; padding: 0 16px 34px; }
+  .film-route { margin: 0 18px; }
+  .film-pin { width: 32px; margin-left: -16px; }
+  .film-pin span { display: none; }
+  .film-close { right: 16px; top: 14px; }
+}
+/* Phones */
+@media (max-width: 760px), (max-height: 520px) {
+  .film-tag span { display: none; }
+  .film-tag b { font-size: 14px; }
+}
+/* Sideways phones */
+@media (max-height: 520px) {
+  .film-scene { top: 43%; width: 47vw; }
+  .film-title { font-size: 30px; margin-bottom: 10px; }
+  .film-when { margin-bottom: 8px; font-size: 14px; }
+  .film-text { font-size: 15px; line-height: 1.45; }
+  .film-stat { margin-top: 10px; }
+  .film-stat b { font-size: 28px; }
+  .film-actions { margin-top: 14px; }
+  .film-bar { padding-bottom: 12px; }
+  .film-pin span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film, .film * { animation: none !important; transition: none !important; }
+}
+html.still .film-scene * { animation: none !important; }
+@media print { .film { display: none; } }
