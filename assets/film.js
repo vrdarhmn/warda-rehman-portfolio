@@ -69,7 +69,7 @@
     {
       label: "Your team?", side: 1, x: 0, y: 0,
       when: "What comes next", title: "Next mission: unassigned",
-      text: "I'm looking for a graduate or junior role in AI, machine learning or Python. Your team could be the next stop.",
+      text: "I'm looking for a role in AI, machine learning or Python. Your team could be the next stop.",
       worlds: [{ planet: "contact", size: 0.44 }],
     },
   ];
